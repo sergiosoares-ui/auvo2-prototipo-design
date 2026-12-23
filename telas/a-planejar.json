@@ -1,0 +1,652 @@
+{
+ "id": "a-planejar",
+ "redireciona": "hoje?ind=a-planejar",
+ "redirecionaNota": "13/11 (#1113-discovery-60, /discovery): a tela saiu; #a-planejar e abreTela(\"a-planejar\") abrem a Agenda › Hoje com o indicador ligado. O resto do arquivo fica como histórico, sem uso.",
+ "titulo": "Agenda",
+ "item": "A planejar",
+ "menu": [
+  "Agenda",
+  "A planejar"
+ ],
+ "modo": "Lista",
+ "pedidos": "v142 itens 2 e 3 (Maira, 10/11, #1110-discovery-22): só tarefa sem agendamento, projeto sem tarefa e PMOC/Manutenção «A planejar» sem card de tarefa; ⋮ com Agendar, sem Relatório e Novo contrato",
+ "focoMais": false,
+ "focoMaisNota": "na v142 o foco não volta ao ⋮ do card ao fechar o menu nesta tela (robô, 11/11); bloco «foco» do motor",
+ "barra": {
+  "busca": "Buscar OS, cliente ou técnico",
+  "periodo": "Todo o período",
+  "periodoTexto": "Período"
+ },
+ "fontes": [
+  {
+   "tipo": "projeto",
+   "de": "projetos",
+   "onde": {
+    "st": {
+     "em": [
+      "Rascunho",
+      "A planejar"
+     ]
+    },
+    "visitas": 0
+   }
+  },
+  {
+   "tipo": "tarefa",
+   "de": "areas.Agenda.cards",
+   "onde": {
+    "obj": "Tarefa",
+    "status": "Sem agenda"
+   },
+   "ordem": {
+    "campo": "risco",
+    "valores": [
+     "risco",
+     "aten",
+     null
+    ]
+   }
+  },
+  {
+   "tipo": "recorrente",
+   "de": "recorrentes",
+   "onde": {
+    "tipo": {
+     "em": [
+      "PMOC",
+      "Manutenção"
+     ]
+    },
+    "st": "A planejar",
+    "n": {
+     "fora": {
+      "lista": "areas.Agenda.cards",
+      "campo": "id",
+      "modelo": "g{n}"
+     }
+    }
+   }
+  }
+ ],
+ "tipos": {
+  "projeto": {
+   "objeto": "Projeto",
+   "status": "A Planejar",
+   "cor": "amarelo",
+   "icone": "ponta-agenda",
+   "grupo": "Projeto",
+   "grade": "44px 104px minmax(0px,1fr) 432px 112px 36px 16px",
+   "titulo": "Projeto {cod} · {titulo}",
+   "sub": [
+    {
+     "texto": "{cliente} · {Contrato}",
+     "link": "discreto"
+    }
+   ],
+   "celulas": [
+    {
+     "v": "{Tarefas}",
+     "r": "OS feitas",
+     "w": 96,
+     "tipo": "contagem"
+    },
+    {
+     "v": "{Período}",
+     "r": "Período",
+     "w": 96,
+     "tipo": "data"
+    },
+    {
+     "v": "{resp}",
+     "r": "Técnico",
+     "w": 96,
+     "tipo": "pessoa"
+    },
+    {
+     "v": "{Valor total}",
+     "r": "Valor",
+     "w": 96,
+     "tipo": "moeda"
+    }
+   ],
+   "principal": "Abrir",
+   "mais": [
+    "Editar",
+    "Vincular",
+    "-",
+    "Excluir"
+   ],
+   "aberto": {
+    "curtos": [
+     {
+      "v": "{tipo}",
+      "r": "Tipo"
+     },
+     {
+      "v": "{Repetição}",
+      "r": "OS"
+     },
+     {
+      "v": "{criado}",
+      "r": "Criado por"
+     }
+    ],
+    "blocos": [
+     {
+      "titulo": "Contrato",
+      "texto": "{Contrato}"
+     }
+    ]
+   }
+  },
+  "tarefa": {
+   "objeto": "Tarefa",
+   "status": "A planejar",
+   "cor": "amarelo",
+   "icone": "ponta-agenda",
+   "grupo": [
+    {
+     "se": {
+      "tags": {
+       "contem": "PMOC"
+      }
+     },
+     "v": "PMOC"
+    },
+    {
+     "se": {
+      "origemTipo": "Orçamento aceito"
+     },
+     "v": "Orçamento"
+    },
+    {
+     "se": {
+      "origemTipo": "Contrato"
+     },
+     "v": "Manutenção"
+    },
+    {
+     "se": {
+      "origemTipo": "Projeto"
+     },
+     "v": "Projeto"
+    },
+    {
+     "v": "Tarefas"
+    }
+   ],
+   "origem": [
+    {
+     "se": {
+      "tags": {
+       "contem": "PMOC"
+      }
+     },
+     "v": "PMOC"
+    },
+    {
+     "v": "Avulsa"
+    }
+   ],
+   "grade": "44px 96px 120px minmax(0px,1fr) 208px 112px 36px 16px",
+   "etiquetas": "etiquetas",
+   "titulo": "{item|tira:^Tarefa \\d+ · }",
+   "tituloTipo": "{tipo}",
+   "dica": "#{id|tira:^g} · {item|tira:^Tarefa \\d+ · }",
+   "sub": [
+    {
+     "texto": "{origem} · "
+    },
+    {
+     "texto": "{cliente}",
+     "link": true
+    }
+   ],
+   "celulas": [
+    {
+     "v": "{tec|ou:—}",
+     "r": "Técnico",
+     "w": 96,
+     "tipo": "pessoa"
+    },
+    {
+     "v": "{quando|ou:—}",
+     "r": "Dia e hora",
+     "w": 96,
+     "tipo": "data"
+    }
+   ],
+   "principal": "Abrir",
+   "mais": [
+    {
+     "se": {
+      "tags": {
+       "contem": "PMOC"
+      }
+     },
+     "v": [
+      "Agendar",
+      "Editar",
+      "Comprar peças ↗",
+      "Adicionar lembrete",
+      "Vincular",
+      "Ver no mapa",
+      "-",
+      "Excluir"
+     ]
+    },
+    {
+     "v": [
+      "Agendar",
+      "Editar",
+      "Adicionar lembrete",
+      "Vincular",
+      "Ver no mapa",
+      "-",
+      "Excluir"
+     ]
+    }
+   ],
+   "aberto": {
+    "curtos": [
+     {
+      "v": "{tipo}",
+      "r": "Tipo de OS"
+     },
+     {
+      "v": "{prio}",
+      "r": "Prioridade"
+     },
+     {
+      "v": "Valmir Dias em 08/10",
+      "r": "Criada por"
+     }
+    ],
+    "blocos": [
+     {
+      "titulo": "Endereço",
+      "texto": "{local.nome} · {local.end} · Como entrar: {local.entrar}",
+      "se": {
+       "local.nome": {
+        "vazio": false
+       },
+       "local.entrar": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "titulo": "Endereço",
+      "texto": "{local.nome} · {local.end}",
+      "se": {
+       "local.nome": {
+        "vazio": false
+       },
+       "local.entrar": {
+        "vazio": true
+       }
+      }
+     },
+     {
+      "titulo": "Endereço",
+      "texto": "{local.end} · Como entrar: {local.entrar}",
+      "se": {
+       "local.nome": {
+        "vazio": true
+       },
+       "local.entrar": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "titulo": "Endereço",
+      "texto": "{local.end}",
+      "se": {
+       "local.nome": {
+        "vazio": true
+       },
+       "local.entrar": {
+        "vazio": true
+       }
+      }
+     },
+     {
+      "titulo": "Orientação",
+      "texto": "{orient}",
+      "se": {
+       "orient": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "titulo": "Orientação",
+      "texto": "{item|tira:^Tarefa \\d+ · }. Falar com {contato.nome} ({contato.papel}) ao chegar.",
+      "se": {
+       "orient": {
+        "vazio": true
+       },
+       "contato.nome": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "titulo": "Orientação",
+      "texto": "{item|tira:^Tarefa \\d+ · }",
+      "se": {
+       "orient": {
+        "vazio": true
+       },
+       "contato.nome": {
+        "vazio": true
+       }
+      }
+     },
+     {
+      "titulo": "Contato",
+      "texto": "{contato.nome} · {contato.papel} · {contato.fone}",
+      "lado": "dir",
+      "se": {
+       "contato.nome": {
+        "vazio": false
+       }
+      }
+     }
+    ],
+    "nota": "07/12 (refino 4): Endereço, Orientação e Contato com «se» por linha, como a hoje.json (refino 2): a OS sem contato não monta «Falar com () ao chegar»."
+   },
+   "etiquetasNeutras": [
+    "App sem registro"
+   ]
+  },
+  "recorrente": {
+   "objeto": "Tarefa",
+   "status": "A planejar",
+   "cor": "amarelo",
+   "icone": "ponta-agenda",
+   "grupo": [
+    {
+     "se": {
+      "tipo": "PMOC"
+     },
+     "v": "PMOC"
+    },
+    {
+     "v": "Manutenção"
+    }
+   ],
+   "grade": "44px 104px minmax(0px,1fr) 352px 112px 36px 16px",
+   "titulo": "{titulo}",
+   "dica": "Tarefa {n} · {titulo}",
+   "sub": [
+    {
+     "texto": "{cli|de:tabelas.clientes:nome} · Contrato {ct}",
+     "link": "discreto"
+    }
+   ],
+   "celulas": [
+    {
+     "v": "{feitas}",
+     "r": "OS feitas",
+     "w": 88,
+     "tipo": "contagem"
+    },
+    {
+     "v": "{prox}",
+     "r": "Próxima OS",
+     "w": 120,
+     "tipo": "data"
+    },
+    {
+     "v": "{tec}",
+     "r": "Técnico",
+     "w": 112,
+     "tipo": "pessoa"
+    }
+   ],
+   "principal": "Abrir",
+   "mais": [
+    "Agendar",
+    "Editar",
+    "Editar o PMOC",
+    "Lembrar depois",
+    "Vincular",
+    "Estender a recorrência",
+    "Ver o PMOC"
+   ],
+   "aberto": {
+    "curtos": [
+     {
+      "v": "{tipo}",
+      "r": "Tipo"
+     },
+     {
+      "v": "{rec}",
+      "r": "Repetição"
+     },
+     {
+      "v": "{stRec}",
+      "r": "Situação do contrato"
+     }
+    ],
+    "blocos": [
+     {
+      "titulo": "Contrato",
+      "texto": "Contrato {ct} · de {inicio|data} a {fim|data}"
+     }
+    ]
+   }
+  }
+ },
+ "indicadores": {
+  "campo": "grupo",
+  "quebra": [
+   "PMOC",
+   "Tarefas",
+   "Manutenção",
+   "Orçamento",
+   "Projeto"
+  ],
+  "cores": [
+   "#5B45B0",
+   "#8E7BC9",
+   "#3D2C80",
+   "#C9C1EA",
+   "#60606C"
+  ],
+  "todas": {
+   "rotulo": "Todas",
+   "uni": [
+    "item",
+    "itens"
+   ],
+   "per": "a planejar",
+   "dica": "A planejar por tipo: {quebra}. Clique para ver todos, sem o filtro dos indicadores."
+  },
+  "itens": [
+   {
+    "rotulo": "PMOC",
+    "icone": "pmoc",
+    "onde": {
+     "grupo": "PMOC"
+    },
+    "uni": [
+     "tarefa",
+     "tarefas"
+    ],
+    "dica": "Tarefas de PMOC a planejar"
+   },
+   {
+    "rotulo": "Manutenção",
+    "icone": "manutencao",
+    "onde": {
+     "grupo": "Manutenção"
+    },
+    "uni": [
+     "tarefa",
+     "tarefas"
+    ],
+    "dica": "Tarefas de manutenção recorrente (contrato) a planejar"
+   },
+   {
+    "rotulo": "Projetos",
+    "icone": "projetos",
+    "onde": {
+     "grupo": "Projeto"
+    },
+    "uni": [
+     "item",
+     "itens"
+    ],
+    "dica": "Projetos a planejar e tarefas de projeto"
+   },
+   {
+    "rotulo": "Tarefas avulsas",
+    "icone": "tarefa",
+    "onde": {
+     "grupo": "Tarefas"
+    },
+    "uni": [
+     "tarefa",
+     "tarefas"
+    ],
+    "dica": "Tarefas avulsas (pedido do cliente ou sem origem) a planejar"
+   }
+  ]
+ },
+ "verComo": {
+  "nota": "Ver como da v142 (v1-agenda-modos-r109.js, r123, r124; Mapa de partes/13b-mapa.html): Calendário abre na semana (Maira, v138), grade técnico × dia, manhã e tarde; Mapa voltou na v139; Linha do tempo oculta (v137).",
+  "vista": "plan",
+  "opcoes": [
+   "Lista",
+   "Calendário",
+   "Mapa"
+  ],
+  "cores": {
+   "A planejar": "#A16207",
+   "Planejada": "#4A4458",
+   "Atrasada": "var(--risco-texto)",
+   "Em andamento": "#1D4ED8",
+   "Em pausa": "#1D4ED8",
+   "Finalizada": "#15803D"
+  },
+  "tecnicos": [
+   "Paulo Antunes",
+   "Ana Silveira",
+   "Carlos Mendes",
+   "Rafael Souza",
+   "Lucas Machado",
+   "Bruno Rocha"
+  ],
+  "volume": {
+   "servicos": [
+    [
+     "Projeto",
+     "Visita de projeto · retrofit"
+    ],
+    [
+     "Preventiva",
+     "Preventiva mensal"
+    ],
+    [
+     "PMOC",
+     "Preventiva PMOC"
+    ],
+    [
+     "Higienização",
+     "Higienização de split"
+    ],
+    [
+     "Corretiva",
+     "Corretiva de split"
+    ],
+    [
+     "Limpeza de dutos",
+     "Limpeza de dutos"
+    ],
+    [
+     "Visita técnica",
+     "Visita técnica"
+    ],
+    [
+     "Instalação",
+     "Instalação de split"
+    ],
+    [
+     "Corretiva",
+     "Troca de capacitor"
+    ],
+    [
+     "Preventiva",
+     "Troca de filtros"
+    ]
+   ]
+  },
+  "mapa": {
+   "titulo": "Tarefas de hoje",
+   "pos": [
+    [
+     268,
+     168
+    ],
+    [
+     300,
+     214
+    ],
+    [
+     356,
+     196
+    ],
+    [
+     210,
+     186
+    ],
+    [
+     330,
+     120
+    ],
+    [
+     312,
+     290
+    ]
+   ],
+   "desloc": [
+    [
+     18,
+     -26
+    ],
+    [
+     -26,
+     14
+    ],
+    [
+     12,
+     24
+    ],
+    [
+     -24,
+     -22
+    ],
+    [
+     26,
+     8
+    ]
+   ],
+   "fundo": "<path d=\"M0 0 H150 C170 60 150 120 175 180 C150 240 170 300 150 380 H0 Z\" fill=\"#EFEDE6\" stroke=\"#CFCABD\"/><path d=\"M300 18 C335 10 372 30 380 62 C392 92 372 112 384 140 C398 170 430 180 426 214 C422 252 392 262 396 300 C400 336 372 368 336 366 C306 364 296 330 288 304 C278 270 254 262 252 228 C250 196 270 184 266 152 C262 120 238 104 246 72 C254 42 272 24 300 18 Z\" fill=\"#F4F2EC\" stroke=\"#CFCABD\"/><path d=\"M175 168 L252 176 M176 192 L252 200\" stroke=\"#B9B3A6\" stroke-width=\"3\"/><path d=\"M340 150 C352 170 344 196 352 214\" stroke=\"#9CC3DE\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><g font-family=\"Inter, sans-serif\" font-size=\"9\" fill=\"#60606C\"><text x=\"226\" y=\"212\">Centro</text><text x=\"252\" y=\"238\">Trindade</text><text x=\"352\" y=\"150\">Lagoa</text><text x=\"330\" y=\"312\">Campeche</text><text x=\"318\" y=\"48\">Ingleses</text><text x=\"298\" y=\"250\">Saco dos Limões</text></g>"
+  },
+  "semAgenda": {
+   "de": "areas.Agenda.cards",
+   "onde": {
+    "obj": "Tarefa",
+    "quando": {
+     "vazio": true
+    },
+    "status": {
+     "nao": "Finalizada"
+    }
+   }
+  }
+ }
+}

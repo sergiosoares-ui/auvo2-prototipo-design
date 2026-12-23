@@ -1,0 +1,538 @@
+{
+ "id": "painel",
+ "titulo": "Painel",
+ "menu": [
+  "Painel"
+ ],
+ "fonte": "v142: organismo PNL-HOJE (v1-painel-r4.js + bloco 8 de v1-indicadores-r122.js), faixa do Fluxo de caixa (v1-menuportal-r117.js) e sino (partes/02-sino.html)",
+ "topo": {
+  "novo": false,
+  "modo": {
+   "icone": "sol",
+   "rotulo": "Agora",
+   "aria": "Ver como",
+   "opcoes": [
+    {
+     "rotulo": "Agora",
+     "icone": "sol",
+     "dica": "O que precisa de você agora",
+     "visao": "agora"
+    },
+    {
+     "rotulo": "Sistema",
+     "icone": "info",
+     "dica": "Se a conta está funcionando: app da equipe, sincronização e assinatura",
+     "visao": "sistema"
+    },
+    {
+     "rotulo": "Financeiro",
+     "icone": "financeiro",
+     "dica": "Saldo, contas a receber e a pagar, o que faturar e notas fiscais",
+     "visao": "financeiro",
+     "tela": "dashboard-financeira",
+     "nota": "08/12 D-89 (PM do Financeiro): visão em tela própria. «tela» = a tela que a opção abre (a Dashboard financeira, #dashboard-financeira); ela aparece como visão do Painel: título «Painel», este «Ver como» com a opção marcada e o Painel marcado no menu (motor/06-painel.js, pnlOpTela). Sem o módulo Financeiro, abre a tela de vantagens, como pelo menu (15c-conta). Ícone: o mesmo desenho de notificacoes.icones.Financeiro."
+    }
+   ]
+  }
+ },
+ "visoes": {
+  "sistema": {
+   "vazio": "A visão Sistema do Painel ainda está em migração para o protótipo novo.",
+   "desenho": "PNL-SIS",
+   "arquivo": "telas/acoes/acoes-PNL.json",
+   "vai": [
+    "config-canal-do-whatsapp?linha=Conex%C3%A3o%20e%20licen%C3%A7as",
+    "conciliacao",
+    "aba:B7|Certificado digital",
+    "aba:RE-09|Sincronização com o app dos técnicos",
+    "clientes?abre=cliente:bom-grao-panificadora",
+    "hoje?so=finalizada:g9925&rot=Finalizada%20sem%20fatura",
+    "hoje?abre=finalizada:g9944b"
+   ],
+   "nota": "26/11 PAI-AJ2 (Desenho W): cada ação leva ao item exato (?abre= card aberto; ?so= conjunto filtrado «Do Painel: …»; ?linha= a linha da configuração). O registro duplicado do texto passou a um que existe no exemplo (Bom Grão Panificadora × Padaria Bom Grão), para veto."
+  }
+ },
+ "cards": [
+  {
+   "chave": "agenda",
+   "tipo": "anel",
+   "titulo": "Agenda de hoje",
+   "link": "Agenda",
+   "vai": "hoje",
+   "valor": "30% finalizada",
+   "aria": "Tarefas de hoje: Finalizadas 3, Em andamento 3, Em pausa 2, Atrasadas 1, Planejadas 1",
+   "fatias": [
+    {
+     "rotulo": "Finalizadas",
+     "n": 3,
+     "cor": "#15803D"
+    },
+    {
+     "rotulo": "Em andamento",
+     "n": 3,
+     "cor": "#1D4ED8"
+    },
+    {
+     "rotulo": "Em pausa",
+     "n": 2,
+     "cor": "var(--status-azul-claro)"
+    },
+    {
+     "rotulo": "Atrasadas",
+     "n": 1,
+     "cor": "var(--risco-texto)"
+    },
+    {
+     "rotulo": "Planejadas",
+     "n": 1,
+     "cor": "var(--borda-campo)"
+    }
+   ],
+   "pe": [
+    {
+     "texto": "1 atrasada",
+     "risco": true,
+     "vai": "hoje?so=tarefa:g9921&rot=Atrasada"
+    },
+    {
+     "texto": "2 finalizadas com pendência",
+     "risco": false,
+     "vai": "hoje?so=finalizada:g9924,finalizada:g9944&rot=Finalizadas%20com%20pend%C3%AAncia"
+    }
+   ]
+  },
+  {
+   "chave": "end",
+   "tipo": "lista",
+   "critico": true,
+   "titulo": "Endereço inconsistente",
+   "link": "Agenda",
+   "vai": "hoje?so=tarefa:g9943,finalizada:g9944&rot=Endere%C3%A7o%20inconsistente",
+   "valor": "2 Endereços",
+   "nota": "12/11 (Maira, #1112-discovery-64): tarefas de hoje cujo endereço não permite o atendimento; vermelho porque nenhuma das duas pode ser cumprida sem saber aonde ir. Itens tirados da base (dados.json › areas.Agenda.cards: as tarefas 9943 e 9944 de hoje). 16/11 (Maira, #1116-discovery-89/-90): endereço é obrigatório, «Sem endereço» não existe; a linha do Condomínio diz o que torna o endereço inconsistente (exemplo proposto pela Desenho B: CEP não confere com o endereço); sem rótulo de exemplo na tela (regra da Maira de 25/10).",
+   "itens": [
+    {
+     "hora": "08:00",
+     "titulo": "Gelo na evaporadora",
+     "sub": "Rede Bom Preço Supermercados · 12 lojas, nenhuma escolhida · Lucas Machado",
+     "cliente": "Rede Bom Preço Supermercados (12 lojas)",
+     "vai": "hoje?abre=tarefa:g9943"
+    },
+    {
+     "hora": "10:00",
+     "titulo": "Termostato sem resposta",
+     "sub": "Condomínio Parque das Águas Claras · CEP não confere com o endereço · Carlos Mendes",
+     "cliente": "Condomínio Residencial Parque das Águas Claras Torre B",
+     "vai": "hoje?abre=finalizada:g9944"
+    }
+   ]
+  },
+  {
+   "chave": "caixa",
+   "tipo": "serie",
+   "titulo": "Saldo do caixa",
+   "link": "Financeiro",
+   "vai": "fluxo-de-caixa",
+   "valor": "R$ 10,3 mil",
+   "aria": "Saldo previsto nas próximas 4 semanas: Sem. 1 R$ 12,5 mil, Sem. 2 R$ 10,7 mil, Sem. 3 −R$ 1,2 mil, Sem. 4 R$ 22,1 mil. Negativo de 28/10 a 31/10",
+   "serie": [
+    52.6,
+    28.3,
+    39.4,
+    39.4,
+    39.4,
+    39.4,
+    39.4,
+    39.4,
+    39.4,
+    39.4,
+    39.4,
+    43.9,
+    43.9,
+    43.9,
+    45.2,
+    45.2,
+    45.2,
+    45.2,
+    45.2,
+    83.9,
+    83.9,
+    83.9,
+    83.9,
+    12.4,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0
+   ],
+   "limite": 80,
+   "semanas": [
+    [
+     "Sem. 1",
+     "R$ 12,5 mil"
+    ],
+    [
+     "Sem. 2",
+     "R$ 10,7 mil"
+    ],
+    [
+     "Sem. 3",
+     "−R$ 1,2 mil"
+    ],
+    [
+     "Sem. 4",
+     "R$ 22,1 mil"
+    ]
+   ],
+   "pe": [
+    {
+     "texto": "Negativo de 28/10 a 31/10 · menor −R$ 1,2 mil",
+     "vai": "fluxo-de-caixa"
+    }
+   ]
+  },
+  {
+   "chave": "sis",
+   "tipo": "semaforo",
+   "critico": true,
+   "titulo": "Status do sistema",
+   "link": "Ver tudo",
+   "visao": "sistema",
+   "valor": "7 em risco",
+   "linhas": [
+    {
+     "rotulo": "Canais conectados",
+     "valor": "3 em risco",
+     "pontos": [
+      [
+       "WhatsApp",
+       false
+      ],
+      [
+       "E-mail",
+       true
+      ],
+      [
+       "Banco do Brasil · 12345-6",
+       false
+      ],
+      [
+       "Certificado da nota fiscal",
+       false
+      ]
+     ]
+    },
+    {
+     "rotulo": "Sincronização de dados",
+     "valor": "1 em risco",
+     "pontos": [
+      [
+       "Clientes no app",
+       false
+      ],
+      [
+       "Tarefas no app",
+       true
+      ],
+      [
+       "Equipamentos no app",
+       true
+      ]
+     ]
+    },
+    {
+     "rotulo": "Cadastros duplicados",
+     "valor": "1 em risco",
+     "pontos": [
+      [
+       "Clientes",
+       false
+      ],
+      [
+       "Equipamentos",
+       true
+      ],
+      [
+       "Produtos",
+       true
+      ]
+     ]
+    },
+    {
+     "rotulo": "Fluxo quebrado",
+     "valor": "2 em risco",
+     "pontos": [
+      [
+       "Nota sem cliente",
+       true
+      ],
+      [
+       "Cobrança sem cliente",
+       true
+      ],
+      [
+       "Tarefa sem fatura",
+       false
+      ],
+      [
+       "Tarefa sem origem",
+       false
+      ]
+     ]
+    }
+   ],
+   "pe": [
+    {
+     "texto": "Banco do Brasil · 12345-6: desconectado há 3 dias",
+     "risco": true,
+     "vai": "conciliacao"
+    },
+    {
+     "texto": "Nota fiscal: certificado de Brisa Norte VENCIDO em 08/10/2026",
+     "risco": true,
+     "vai": "aba:B7|Certificado digital"
+    }
+   ]
+  },
+  {
+   "chave": "cont",
+   "tipo": "barras",
+   "titulo": "Contratos a vencer",
+   "link": "Comercial",
+   "vai": "contratos?ind=a-vencer",
+   "valor": "R$ 25,6 mil",
+   "sub": "6 contratos em até 90 dias",
+   "aria": "Contratos a vencer: Até 30 dias 5, 31 a 60 dias 1, 61 a 90 dias 0",
+   "barras": [
+    {
+     "rotulo": "Até 30 dias",
+     "n": 5,
+     "pct": 100,
+     "cor": "#5B45B0"
+    },
+    {
+     "rotulo": "31 a 60 dias",
+     "n": 1,
+     "pct": 20,
+     "cor": "#8E7BC9"
+    },
+    {
+     "rotulo": "61 a 90 dias",
+     "n": 0,
+     "pct": 0,
+     "cor": "#8E7BC9"
+    }
+   ],
+   "pe": [
+    {
+     "texto": "5 contratos · até 30 dias · R$ 25,1 mil",
+     "vai": "contratos?so=contrato:A-311,contrato:A-316,contrato:A-330,contrato:A-305,contrato:A-318&rot=Vencem%20em%20at%C3%A9%2030%20dias"
+    },
+    {
+     "texto": "1 contrato · 31 a 60 dias · R$ 480",
+     "vai": "contratos?so=contrato:A-290&rot=Vencem%20em%2031%20a%2060%20dias"
+    }
+   ]
+  },
+  {
+   "chave": "opor",
+   "vazioSe": "comercial.oportunidades",
+   "vazio": "Nenhuma oportunidade agora.",
+   "tipo": "barras",
+   "titulo": "Oportunidades",
+   "link": "Comercial",
+   "vai": "oportunidades?so=oportunidade:op1,oportunidade:op2&rot=Servi%C3%A7os%20para%20repetir",
+   "valor": "R$ 3,1 mil",
+   "sub": "2 oportunidades · serviço para repetir",
+   "barras": [
+    {
+     "rotulo": "A vencer",
+     "n": 1,
+     "pct": 100,
+     "cor": "var(--acao-primaria)"
+    },
+    {
+     "rotulo": "Até 30 dias",
+     "n": 0,
+     "pct": 0,
+     "cor": "var(--acao-primaria)"
+    },
+    {
+     "rotulo": "Mais de 30 dias",
+     "n": 1,
+     "pct": 100,
+     "cor": "var(--acao-primaria)"
+    }
+   ],
+   "pe": [
+    {
+     "texto": "1 vence em até 30 dias · R$ 2,4 mil",
+     "vai": "oportunidades?so=oportunidade:op2&rot=Vence%20em%20at%C3%A9%2030%20dias"
+    },
+    {
+     "texto": "1 passou do ciclo há mais de 30 dias · R$ 720",
+     "vai": "oportunidades?so=oportunidade:op1&rot=Passou%20do%20ciclo%20h%C3%A1%20mais%20de%2030%20dias"
+    }
+   ]
+  },
+  {
+   "chave": "onb",
+   "tipo": "resumo",
+   "titulo": "Primeiros passos",
+   "link": "Treinamentos",
+   "vai": "onboarding",
+   "passos": true,
+   "valor": "13 passos",
+   "sub": "6 obrigatórios, do CNPJ à primeira tarefa real",
+   "nota": "17/11 (NV-13, #1116-discovery-97: «(a) só nos 3 primeiros meses»; NV-7: o Onboarding fica no Painel, #1114-discovery-19): o card da cópia do estudo de navegação (passo 5b), com os textos de dados.json › ajustes.onboarding. Aparece só enquanto a conta tem menos de mesesDeConta meses (dados.json › conta.inicio × HOJE). No exemplo a conta é de 2024, então o card não aparece; ?conta=nova no endereço simula uma conta nova.",
+   "pe": [
+    {
+     "texto": "Ver todos os passos",
+     "passosTodos": true,
+     "vai": "onboarding"
+    }
+   ],
+   "mesesDeConta": 3
+  }
+ ],
+ "notificacoes": {
+  "dados": "notificacoes",
+  "matriz": {"_nota":"MATRIZ-DE-ESCOLHA (08/12): tipos e perfis da v142 (v1-notificacoes-r2.js, RB-149, exemplo). para = perfis que recebem no padrão, pela letra. O canal padrão é a CN-1 da Maira (#1116-discovery-93), calculado no motor (06b-notificacoes.js)","canais":["No sistema","E-mail","Push"],"meu":"Gestor","perfis":{"Administrador":{"letra":"A","pessoas":1},"Gestor":{"letra":"G","pessoas":1},"Técnico":{"letra":"T","pessoas":6},"Financeiro":{"letra":"F","pessoas":1}},"grupos":[{"t":"Monitoramento","tipos":[{"t":"GPS ligado","para":"AG"},{"t":"GPS desligado","para":"AG"},{"t":"Entrou no app","para":"AG"},{"t":"Saiu do app","para":"AG"}]},{"t":"Colaborador","tipos":[{"t":"Mudou o ponto base","para":"AG"}]},{"t":"Cliente","tipos":[{"t":"Mudou o endereço do cliente","para":"AGT"}]},{"t":"Tarefa","tipos":[{"t":"Check-in","para":"AG"},{"t":"Check-out","para":"AG"},{"t":"Reagendamento","para":"AGT"},{"t":"Saiu para o deslocamento","para":"AG"},{"t":"Resposta da pesquisa de satisfação","para":"AG"},{"t":"Atraso","para":"AGT","critico":true},{"t":"Exclusão de tarefa","para":"AGT"},{"t":"Aviso ao cliente não chegou","para":"AG"}]},{"t":"Orçamento","tipos":[{"t":"Orçamento aceito","para":"AGF"},{"t":"Orçamento recusado","para":"AG"},{"t":"Contrato a vencer","para":"AGF"}]},{"t":"Financeiro","tipos":[{"t":"Fatura paga","para":"AF"},{"t":"Fatura atrasada","para":"AF","critico":true},{"t":"Estoque abaixo do mínimo","para":"AG"}]},{"t":"Atendimento","tipos":[{"t":"Ticket novo","para":"AG"},{"t":"SLA perto de estourar","para":"AG","critico":true}]},{"t":"Download","tipos":[{"t":"Download pronto","para":"AGTF"},{"t":"Download com falha","para":"AGTF"}]},{"t":"Importações","tipos":[{"t":"Importação concluída","para":"AG"},{"t":"Importação com problema","para":"AG"}]}]},
+  "abre": {
+   "a4": [
+    "TA-008",
+    "Avisos com erro"
+   ],
+   "t2": [
+    "D11",
+    "Reconectar o canal do WhatsApp"
+   ],
+   "d1": [
+    "RE-15",
+    "Por que a nota foi rejeitada"
+   ],
+   "f1": null,
+   "i1": [
+    "FX-IMP-CORRIGIR",
+    "Importar só as linhas corrigidas"
+   ],
+   "s2": [
+    "RP-009",
+    "Resultado da importação"
+   ],
+   "s3": [
+    "CF-017",
+    "Alertas e mensagens"
+   ],
+   "cert-1": [
+    "B7",
+    "Certificado digital"
+   ],
+   "config": [
+    "RB-149-pessoa",
+    "Minhas notificações"
+   ]
+  },
+  "titulo": "Notificações",
+  "criticos": {
+   "titulo": "Avisos críticos",
+   "dica": "ficam até você resolver"
+  },
+  "vazio": "Nenhuma notificação.",
+  "icones": {
+   "Calendar": "<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/>",
+   "Financeiro": "<path d=\"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0zM16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 18V6\"/>",
+   "Clock": "<path d=\"M12 6v6l4 2\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>",
+   "Handshake": "<path d=\"m11 17 2 2a1 1 0 1 0 3-3\"/><path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\"/><path d=\"m21 3 1 11h-2\"/><path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\"/><path d=\"M3 4h8\"/>",
+   "Headset": "<path d=\"M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z\"/><path d=\"M21 16v2a4 4 0 0 1-4 4h-5\"/>",
+   "Download": "<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>",
+   "Upload": "<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>",
+   "Info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>",
+   "ListFilter": "<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>",
+   "Settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>",
+   "Check": "<path d=\"M20 6 9 17l-5-5\"/>"
+  },
+  "iconeDoTipo": {
+   "Agenda": "Calendar",
+   "Campo": "Calendar",
+   "Comercial": "Handshake",
+   "Atendimento": "Headset",
+   "Financeiro": "Financeiro",
+   "Download": "Download",
+   "Importações": "Upload",
+   "Sistema": "Info",
+   "Lembrete": "Clock"
+  },
+  "adiarRotulo": "Adiar",
+  "adiar": [
+   [
+    "1 hora",
+    "por 1 hora"
+   ],
+   [
+    "4 horas",
+    "por 4 horas"
+   ],
+   [
+    "Amanhã às 8h",
+    "até amanhã às 8h"
+   ]
+  ],
+  "nota_cn": "16/11 (#1116-discovery-93): CN-2 número só dos críticos + ponto sem número para aviso comum novo; CN-3 clicou = lido, título sem negrito; CN-4 crítico sem ×, com «Adiar» (1 hora, 4 horas, amanhã às 8h), adiado sai do sino e fica no card; CN-5 um item → página de detalhe, vários → lista filtrada, só com ação → tela de ação.",
+  "toast": {
+   "tempo": 5000,
+   "tempoLongo": 7000,
+   "longo": 90,
+   "max": 3,
+   "simulacao": {
+    "comum": [
+     {
+      "tipo": "Comercial",
+      "titulo": "Orçamento aceito · Padaria Bom Grão",
+      "corpo": "Falta agendar a instalação.",
+      "vai": "detalhe/orcamento/2077"
+     },
+     {
+      "tipo": "Agenda",
+      "titulo": "Paulo A. finalizou a tarefa",
+      "corpo": "Instalação 2 splits · Padaria Bom Grão.",
+      "vai": "hoje"
+     },
+     {
+      "tipo": "Atendimento",
+      "titulo": "Ticket novo · Clínica Vida Sul",
+      "corpo": "O split da recepção voltou a pingar.",
+      "vai": "atendimento"
+     }
+    ],
+    "critico": [
+     {
+      "tipo": "Agenda",
+      "area": "Campo",
+      "titulo": "Tarefa atrasada · Clínica Vida Sul",
+      "corpo": "Corretiva split da recepção não iniciou: 1h depois do horário marcado.",
+      "fixo": true,
+      "vai": "hoje"
+     },
+     {
+      "tipo": "Atendimento",
+      "area": "Atendimento",
+      "titulo": "Ticket sem resposta há 12 h · Hotel Vista da Lagoa",
+      "corpo": "O cliente pediu retorno sobre os splits do restaurante.",
+      "fixo": true,
+      "vai": "atendimento"
+     }
+    ]
+   }
+  },
+  "nota_toast": "16/11 (#1116-discovery-93, CN-7 e CN-8): cartão flutuante do aviso novo. Crítico não some sozinho; comum 5 s (7 s se longo, acima de 90 caracteres), pausa com o mouse, até três na tela. A simulação só existe no protótipo (?aviso=comum|critico|tres)."
+ },
+ "icones": {
+  "sol": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>",
+  "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>",
+  "seta": "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>",
+  "alerta": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>",
+  "financeiro": "<path d=\"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0zM16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 18V6\"/>"
+ }
+}

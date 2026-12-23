@@ -1,0 +1,71 @@
+{
+ "id": "atendimento",
+ "titulo": "Atendimento",
+ "item": "Tickets",
+ "menu": ["Atendimento"],
+ "nota": "Atendimento › Tickets, igual à v142 (Tela de área do Atendimento: areas-dados-v2.js, areas/tela-de-area.js). Id «atendimento» porque o menu e os avisos do sino (dados.json › notificacoes) já abrem esta tela por ele. Base em dados.json › areas.Atendimento.cards; status da lista, etiquetas, células, ⋮ e card aberto da v142 em dados.json › operacao.tickets, pelo id.",
+
+ "barra": { "busca": "Buscar ticket ou cliente", "periodo": "Todo o período", "periodoTexto": "Período" },
+ "neutras": ["Aguardando cliente", "Nova mensagem"],
+
+ "acesso": { "rotulo": "Acesso aos tickets", "usuario": "Valmir Dias", "equipe": "Equipe de Campo", "campoResp": "op.resp", "campoEquipe": "op.equipe", "opcoes": ["Meus", "Da equipe", "Todos"], "padrao": "Todos", "nota": "[PROVISÓRIO RB-108] Recorte por nível do usuário: filtra os tickets por responsável/equipe vs o usuário logado (exemplo: Valmir Dias, Equipe de Campo). A regra dura (quem PODE ver) é de Permissões / da /objeto; este filtro narra dentro do permitido." },
+
+ "fontes": [ { "tipo": "ticket", "de": "areas.Atendimento.cards", "onde": { "obj": "Ticket" } } ],
+ "ordenar": [ { "campo": "op.ordem", "valores": [0, 1, 2, 3, 4, 5, 12, 6, 7, 8, 9, 10, 11] } ],
+ "_ordenarNota": "04/12 (ATE-2, etapa 02): o ticket Pausado de exemplo (t5506, op.ordem 12) entra depois dos Aguardando e Em atendimento e antes dos Encaminhado, na ordem de status do padrão da regra «Ordem da lista de tickets» (atendimento.feature).",
+
+ "verModo": { "opcoes": ["Lista", "Kanban"], "colunasDe": "ajustes.cadastros.coluna-do-kanban", "colunaCampo": "op.col", "nota": "Ver como: Lista ou Kanban. [PROVISÓRIO RB-112] As colunas do Quadro são COLUNAS LIVRES do cadastro «Coluna do Kanban» (verModo.colunasDe), não os status; arrastar muda a «Coluna do Kanban» do ticket (op.col), não o status; ticket sem coluna fica em «Não vinculado». Os status (inclusive «Pausado») aparecem como rótulo no card e nos indicadores da lista. A /objeto firma o modelo (campo op.col, cadastro de colunas, automações coluna↔status)." },
+
+ "tipos": {
+  "ticket": {
+   "porItem": true,
+   "junta": { "de": "operacao.tickets", "campo": "id" },
+   "objeto": "Ticket", "status": "{op.st}",
+   "cor": [ { "se": { "op.critico": true }, "v": "vermelho" }, { "se": { "op.st": "Aguardando" }, "v": "amarelo" }, { "se": { "op.st": "Em atendimento" }, "v": "azul" },
+            { "se": { "op.st": "Encerrado" }, "v": "verde" }, { "se": { "op.st": "Encaminhado" }, "v": "azulclaro" },
+            { "se": { "op.st": "Resolvido" }, "v": "verde" }, { "se": { "op.st": "Cancelado" }, "v": "cinza" }, { "v": "cinza" } ],
+   "icone": [ { "se": { "op.critico": true }, "v": "agenda-ponta-critica" }, { "se": { "op.st": "Aguardando" }, "v": "st-aguardando" }, { "se": { "op.st": "Em atendimento" }, "v": "agenda-ponta-andamento" },
+              { "se": { "op.st": "Pausado" }, "v": "agenda-ponta-pausa" }, { "se": { "op.st": "Encerrado" }, "v": "st-concluida" }, { "se": { "op.st": "Encaminhado" }, "v": "op-ponta-encaminhado" },
+              { "se": { "op.st": "Resolvido" }, "v": "st-concluida" }, { "se": { "op.st": "Cancelado" }, "v": "fin-cancelada" }, { "v": "op-ponta-aguardando" } ],
+   "herdaStatus": { "nota": "04/12 STATUS-HERDA (Maira, #1204-discovery-12: os status criados «devem herdar as cores e os icones, da forma com que eles contarão»). Status sem regra própria em cor/icone pega o visual do status de fábrica do mesmo «Conta como» do cadastro (07-operacao.js, opHerda). De-para só aqui: Aberto → Em atendimento (ic-4, literal «Do Em atendimento: azul com o círculo de progresso.», #1204-discovery-16); Pausado → Pausado e Fechado → Encerrado (proposta do EST-ICONES-STATUS-TICKET, não vetada). Resolvido (ic-2 «Verde com check, igual ao Encerrado.») e Cancelado (ic-3 «Cinza com o ícone de cancelar, como a Nota fiscal Cancelada.») têm regra própria acima. A reserva das regras (cinza, glifo headphones) só sobra para status que não está no cadastro; a seta do Encaminhado deixou de ser reserva.",
+                    "campo": "op.st", "cadastro": "ajustes.cadastros.status-de-ticket.0.linhas", "nome": "t", "contaComo": "d.0",
+                    "de": { "Aberto": "Em atendimento", "Pausado": "Pausado", "Fechado": "Encerrado" } },
+   "grade": "44px 152px 120px minmax(0px,1fr) 208px 112px 36px 16px",
+   "etiquetas": "op.alertas",
+   "titulo": "{item|tira:^Ticket \\d+ · }",
+   "dica": "{item}",
+   "sub": [ { "texto": "{op.tipo} · " }, { "texto": "{cliente}", "link": true } ],
+   "celulas": [
+    { "v": "{op.cel.0.v}", "r": [{ "se": { "op.cel.0.r": "Encaminhado para" }, "v": "Encaminhado para" }, { "se": { "op.cel.0.r": "Chegou há" }, "v": "Chegou há" }, { "se": { "op.cel.0.r": "Pausado há" }, "v": "Pausado há" }, { "se": { "op.cel.0.r": "Aguardando cliente há" }, "v": "Última mensagem há" }, { "se": { "op.cel.0.r": "Última mensagem há" }, "v": "Última mensagem há" }, { "se": { "op.cel.0.r": "Cliente respondeu" }, "v": "Cliente respondeu" }, { "se": { "op.cel.0.r": "Encerrado em" }, "v": "Encerrado em" } ], "w": 96, "tipo": "{op.cel.0.t}",
+      "dica": [ { "se": { "op.st": "Pausado" }, "v": "Pausado há {op.cel.0.v} · Motivo da pausa: {op.motivo}" } ] },
+    { "se": { "op.cel.1": { "vazio": false }, "op.cel.1.r": "Há" }, "v": "{op.cel.1.v}", "r": "Há", "w": 96, "tipo": "{op.cel.1.t}" }
+   ],
+   "principal": "Abrir",
+   "maisDe": "op.mais",
+   "aberto": { "de": "op.ab" },
+   "abertoBlocos": [
+    { "b": "Motivo da pausa", "v": [ { "se": { "op.st": "Pausado" }, "v": "{op.motivo}" } ], "antes": "Descrição" },
+    { "b": "OS", "os": { "de": "ticket", "campo": "tarefa", "vazio": "Nenhuma OS neste ticket. Para criar, use «Criar OS»." } }
+   ],
+   "_abertoBlocosNota": "04/12 (ATE-2, etapa 02; PM 03/12, «em parte» das linhas 5 a 7 da paridade): o card aberto do ticket mostra a lista de OS do ticket (o mesmo componente de lista de OS do projeto, 13-aberto.js losLista), lida de areas.Atendimento.cards[].tarefa, e, no Pausado, o motivo da pausa (op.motivo; ficha card-aberto-blocos.md, 06/11). A frase do vazio é a da aba Ordens de Serviço (OS) da página do ticket."
+  }
+ },
+
+ "indicadores": {
+  "estilo": "operacao",
+  "campo": "op.st",
+  "quebra": ["Aguardando", "Em atendimento", "Pausado", "Encaminhado", "Encerrado"],
+  "anel": [["Aguardando", "var(--status-amarelo)"], ["Em atendimento", "#1D4ED8"], ["Pausado", "var(--texto-secundario)"], ["Encaminhado", "#027AB8"], ["Encerrado", "#15803D"]],
+  "zero": "nenhum agora",
+  "todas": { "rotulo": "Todos", "uni": ["ticket", "tickets"], "per": "agora", "rodTexto": "sem filtro", "pct": { "op.st": "Encerrado" },
+             "dica": "Tickets da lista: {quebra}. Mostra a lista toda, sem filtros." },
+  "itens": [
+   { "rotulo": "Aguardando", "st": "Aguardando", "icone": "op-ind-aguardando", "cor": "var(--status-amarelo)", "onde": { "op.st": "Aguardando" }, "per": "agora",
+     "rodHtml": "o mais antigo <span class=\"r122-crit\">há 1 dia</span>", "dica": "{rotulo}: {k} de {n}. Clique para filtrar a lista; de novo, para desfazer." },
+   { "rotulo": "Em atendimento", "st": "Em atendimento", "icone": "agenda-ind-andamento", "cor": "#1D4ED8", "onde": { "op.st": "Em atendimento" }, "pessoa": "cliente", "dica": "{rotulo}: {k} de {n}. Clique para filtrar a lista; de novo, para desfazer." },
+   { "rotulo": "Pausado", "st": "Pausado", "icone": "agenda-ind-pausa", "cor": "var(--texto-secundario)", "onde": { "op.st": "Pausado" }, "per": "agora", "dica": "{rotulo}: {k} de {n}. Clique para filtrar a lista; de novo, para desfazer." },
+   { "rotulo": "Encaminhado", "st": "Encaminhado", "icone": "op-ind-encaminhado", "cor": "#60606C", "onde": { "op.st": "Encaminhado" }, "pessoa": "cliente", "dica": "{rotulo}: {k} de {n}. Clique para filtrar a lista; de novo, para desfazer." },
+   { "rotulo": "Encerrado", "st": "Encerrado", "icone": "agenda-ind-finalizada", "cor": "#15803D", "onde": { "op.st": "Encerrado" }, "pessoa": "cliente", "dica": "{rotulo}: {k} de {n}. Clique para filtrar a lista; de novo, para desfazer." }
+  ]
+ }
+}

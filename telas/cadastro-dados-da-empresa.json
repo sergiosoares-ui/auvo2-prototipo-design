@@ -1,0 +1,61 @@
+{
+ "id": "cadastro-dados-da-empresa",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Sua empresa"
+ ],
+ "fonte": "v142: Ajustes › Cadastro › Sua empresa › Dados da empresa (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Sua empresa",
+  "item": "Dados da empresa",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "Dados da empresa",
+    "n": "1",
+    "tela": "cadastro-dados-da-empresa"
+   },
+   {
+    "t": "Assinatura da Auvo",
+    "n": "3",
+    "tela": "cadastro-assinatura-da-auvo"
+   },
+   {
+    "t": "Ferramentas",
+    "n": "4",
+    "tela": "cadastro-ferramentas"
+   }
+  ],
+  "topo": [
+   {
+    "t": "?",
+    "tipo": "ajuda"
+   },
+   {
+    "t": "Configurações",
+    "tipo": "sec"
+   },
+   {
+    "t": "⋮",
+    "tipo": "mais"
+   }
+  ],
+  "tipo": "lista",
+  "barra": {
+   "busca": "Buscar",
+   "filtros": true,
+   "ordenar": [
+    "Ordenar: padrão",
+    "Nome A–Z",
+    "Nome Z–A"
+   ]
+  },
+  "antes": [],
+  "de": "ajustes.cadastros.dados-da-empresa",
+  "depois": []
+ }
+}

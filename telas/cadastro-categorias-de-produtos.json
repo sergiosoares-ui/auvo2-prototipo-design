@@ -1,0 +1,197 @@
+{
+ "id": "cadastro-categorias-de-produtos",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Inventários e serviços"
+ ],
+ "fonte": "v142: Ajustes › Cadastro › Inventários e serviços › Categorias de produtos, que eram abas do cadastro; AJC-1 (#1124-discovery-7): a navegação é só pela coluna (MIG-AJUSTES-026)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Inventários e serviços",
+  "item": "Categorias de produtos",
+  "indice": "ajustes-cadastro",
+  "topo": [
+   {
+    "t": "?",
+    "tipo": "ajuda"
+   },
+   {
+    "t": "+ Novo ▾",
+    "tipo": "pri"
+   },
+   {
+    "t": "⋮",
+    "tipo": "mais"
+   }
+  ],
+  "tipo": "lista",
+  "barra": {
+   "busca": "Buscar",
+   "filtros": true,
+   "ordenar": [
+    "Ordenar: padrão",
+    "Nome A–Z",
+    "Nome Z–A"
+   ]
+  },
+  "usado": "usado no Produto e no Modelo de especificação",
+  "criado": {
+   "Criar produto": {
+    "em": "cadastro-produtos",
+    "s": "{Unidade}",
+    "d": [
+     "{NCM=Fiscal completo}|Falta NCM",
+     "Produto"
+    ]
+   },
+   "Criar categoria de produto": {
+    "em": "cadastro-categorias-de-produtos",
+    "op": "tela|cadastro-produtos|+ Novo ▾|Categoriaagrupa os produtos e peças",
+    "s": "=0 produtos",
+    "d": [
+     "Categoria de produto"
+    ]
+   },
+   "Criar estoque": {
+    "em": "cadastro-estoques",
+    "op": "tela|cadastro-produtos|+ Novo ▾|Estoqueum lugar com nome livre onde ficam produtos: depósito, carro, colaborador ou cliente",
+    "s": "{Responsável}",
+    "d": [
+     "=0 produtos",
+     "Estoque"
+    ]
+   }
+  },
+  "criarDe": "cadastro-produtos",
+  "topoDe": true,
+  "de": "ajustes.cadastros.categorias-de-produtos",
+  "dados": [
+   {
+    "titulo": "Categorias de produtos",
+    "cols": [
+     "",
+     "Nome",
+     "Tipo",
+     "Ações"
+    ],
+    "grade": "28px minmax(0px, 1fr) minmax(120px, 180px) max-content",
+    "linhas": [
+     {
+      "t": "Cobre",
+      "s": "1 produto",
+      "d": [
+       "Categoria de produto"
+      ],
+      "acao": [
+       "Editar"
+      ],
+      "mais": true,
+      "v": {
+       "Nome": "Cobre",
+       "Modelo de especificação": ""
+      }
+     },
+     {
+      "t": "Consumíveis",
+      "s": "2 produtos",
+      "d": [
+       "Categoria de produto"
+      ],
+      "acao": [
+       "Editar"
+      ],
+      "mais": true,
+      "v": {
+       "Nome": "Consumíveis",
+       "Modelo de especificação": ""
+      }
+     },
+     {
+      "t": "Elétrica",
+      "s": "2 produtos",
+      "d": [
+       "Categoria de produto"
+      ],
+      "acao": [
+       "Editar"
+      ],
+      "mais": true,
+      "v": {
+       "Nome": "Elétrica",
+       "Modelo de especificação": ""
+      }
+     },
+     {
+      "t": "Filtros",
+      "s": "2 produtos",
+      "d": [
+       "Categoria de produto"
+      ],
+      "acao": [
+       "Editar"
+      ],
+      "mais": true,
+      "v": {
+       "Nome": "Filtros",
+       "Modelo de especificação": ""
+      }
+     },
+     {
+      "t": "Gases",
+      "s": "1 produto",
+      "d": [
+       "Categoria de produto"
+      ],
+      "acao": [
+       "Editar"
+      ],
+      "mais": true,
+      "v": {
+       "Nome": "Gases",
+       "Modelo de especificação": ""
+      }
+     },
+     {
+      "t": "Peças",
+      "s": "3 produtos",
+      "d": [
+       "Categoria de produto"
+      ],
+      "acao": [
+       "Editar"
+      ],
+      "mais": true,
+      "v": {
+       "Nome": "Peças",
+       "Modelo de especificação": ""
+      }
+     },
+     {
+      "t": "Serviços de climatização",
+      "s": "8 serviços",
+      "d": [
+       "Categoria de produto"
+      ],
+      "acao": [
+       "Editar"
+      ],
+      "mais": true,
+      "v": {
+       "Nome": "Serviços de climatização",
+       "Modelo de especificação": ""
+      }
+     }
+    ]
+   }
+  ],
+  "depois": [],
+  "_simulado": "itens de exemplo da v142 (cadastro-config-dados-v2.js: catequip, modespec, catprod e estoque; base-simulada-v2.js: ESTOQUES_SIM)",
+  "filtros": {
+   "Status": "ativos"
+  },
+  "filtrosDe": "cadastro-equipes"
+ }
+}

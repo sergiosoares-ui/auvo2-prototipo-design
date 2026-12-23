@@ -1,0 +1,108 @@
+{
+ "a-planejar": [
+  "Sem agrupar",
+  "Status",
+  "Técnico",
+  "Equipe",
+  "Cliente"
+ ],
+ "a-receber": [
+  "Sem agrupar",
+  "Cliente",
+  "Status"
+ ],
+ "atendimento": [
+  "Sem agrupar",
+  "Cliente",
+  "Atendente",
+  "Equipe"
+ ],
+ "clientes": [
+  "Sem agrupar",
+  "Cliente",
+  "Status"
+ ],
+ "colaboradores": [
+  "Sem agrupar",
+  "Equipe",
+  "Situação"
+ ],
+ "compras": [
+  "Sem agrupar",
+  "Fornecedor",
+  "Status"
+ ],
+ "contratos": [
+  "Sem agrupar",
+  "Cliente",
+  "Status"
+ ],
+ "despesas": [
+  "Sem agrupar",
+  "Cliente",
+  "Status"
+ ],
+ "equipamentos": [
+  "Sem agrupar",
+  "Categoria",
+  "Situação"
+ ],
+ "faturas": [
+  "Sem agrupar",
+  "Cliente",
+  "Status"
+ ],
+ "finalizadas": [
+  "Sem agrupar",
+  "Status",
+  "Técnico",
+  "Equipe",
+  "Cliente"
+ ],
+ "fluxo-de-caixa": [
+  "Sem agrupar",
+  "Cliente",
+  "Status"
+ ],
+ "fornecedores": [
+  "Sem agrupar",
+  "Situação"
+ ],
+ "hoje": [
+  "Sem agrupar",
+  "Status",
+  "Técnico",
+  "Equipe",
+  "Cliente",
+  "Origem"
+ ],
+ "oportunidades": [
+  "Sem agrupar",
+  "Cliente",
+  "Status"
+ ],
+ "orcamentos": [
+  "Sem agrupar",
+  "Cliente",
+  "Status"
+ ],
+ "produtos": [
+  "Sem agrupar",
+  "Categoria",
+  "Situação"
+ ],
+ "projetos": [
+  "Sem agrupar",
+  "Status",
+  "Responsável",
+  "Cliente"
+ ],
+ "_ini": {},
+ "planejamento": [
+  "Sem agrupar",
+  "Status",
+  "Técnico",
+  "Equipe",
+  "Cliente"
+ ]
+}

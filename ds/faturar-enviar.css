@@ -1,0 +1,172 @@
+/* Faturar e enviar (ramo maira-1212, 12/12/2026): decisões da Maira fe-1 a fe-6 (estudos/faturar-enviar-livre-2026-12-12) e ce-1 a ce-4
+   (estudos/casca-de-envio-2026-12-12, v2). Peças do DS: Aba de ação (.cr, criar.css), Botões segmentados (.ds-seg), Chip de filtro
+   (.ds-chip-filtro, barra.css), Estado vazio (.ds-vazio). O que falta no DS tem prefixo fe- (Painel de envios, indicador de passos):
+   ficha em estudos/faturar-enviar-livre-2026-12-12/aplicado/para-o-ds.md. Só tokens; ícones só de icones.json. */
+.fe-ic{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:20px;line-height:1;font-feature-settings:"liga";-webkit-font-smoothing:antialiased;display:inline-block;flex:none}
+/* véu: o do Diálogo do DS (.ds-dialogo-veu, criar.css, z 9100); a aba fica acima dele. Texto só para leitor de tela: .det-sr (detalhe.css) */
+#fe-aba{z-index:9101}
+.fe-simulado{font-size:var(--texto-tamanho-12);color:var(--texto-secundario);font-weight:600}
+
+/* ---------- indicador de passos (falta no DS) ---------- */
+.fe-passos{display:flex;gap:var(--espaco-8);align-items:center;padding:var(--espaco-12) var(--md-sys-padding-dialog);border-bottom:1px solid var(--borda-linha);flex:none;font-size:var(--texto-tamanho-13);color:var(--texto-secundario)}
+.fe-passos>span{display:flex;align-items:center;gap:var(--espaco-8)}
+.fe-passos .n{width:24px;height:24px;border-radius:999px;display:grid;place-items:center;border:1px solid var(--borda-campo);font-weight:700;font-size:var(--texto-tamanho-12)}
+.fe-passos .at{color:var(--texto-principal);font-weight:600}
+.fe-passos .at .n{background:var(--acao-primaria);border-color:var(--acao-primaria);color:var(--texto-sobre-acao)}
+.fe-passos .ok .n{background:var(--fundo-selecionado);border-color:var(--fundo-selecionado);color:var(--acao-primaria)}
+.fe-passos .tr{width:32px;height:1px;background:var(--borda-campo)}
+
+/* ---------- passo 1: a fatura ---------- */
+.fe-col{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:var(--espaco-24);align-items:start}
+.fe-h{margin:0 0 var(--espaco-8);font-size:var(--texto-tamanho-13);font-weight:600;letter-spacing:0;text-transform:none;color:var(--texto-secundario)}
+table.fe-it{width:100%;border-collapse:collapse;font-size:var(--texto-tamanho-13)}
+.fe-it th{text-align:left;font-weight:600;color:var(--texto-secundario);padding:var(--espaco-4) var(--espaco-8);border-bottom:1px solid var(--borda-linha)}
+.fe-it td{padding:var(--espaco-4) var(--espaco-8);border-bottom:1px solid var(--borda-linha);height:var(--altura-40)}
+.fe-it td.n,.fe-it th.n{text-align:right}
+.fe-it input,.fe-campos input,.fe-campos select{font:inherit;box-sizing:border-box;width:100%;height:var(--altura-32);border:1px solid var(--borda-campo);border-radius:var(--canto-campo);padding:0 var(--espaco-8);background:var(--fundo-superficie);color:var(--texto-principal);transition:border-color .14s,box-shadow .14s}
+.fe-it input.n{text-align:right}
+.fe-mais{all:unset;cursor:pointer;color:var(--acao-primaria);font-weight:600;font-size:var(--texto-tamanho-13);padding:var(--espaco-8) 0;display:inline-block}
+.fe-mais:focus-visible{outline:2px solid var(--borda-foco);outline-offset:2px}
+.fe-tot{display:grid;grid-template-columns:1fr auto;gap:var(--espaco-4) var(--espaco-16);margin-top:var(--espaco-8);font-size:var(--texto-tamanho-13)}
+.fe-tot .g{font-size:var(--texto-tamanho-16);font-weight:700}
+.fe-campos{display:grid;grid-template-columns:1fr 1fr;gap:var(--espaco-12)}
+.fe-campos label{display:flex;flex-direction:column;gap:var(--espaco-4);font-size:var(--texto-tamanho-13);font-weight:600}
+.fe-campos input,.fe-campos select{font-weight:400;height:var(--altura-36)}
+.fe-parc{margin:var(--espaco-8) 0 0;font-size:var(--texto-tamanho-12);color:var(--texto-secundario)}
+.fe-bloco{border:1px solid var(--borda-linha);border-radius:var(--canto-card);background:var(--fundo-superficie);box-shadow:var(--sombra-1);padding:var(--espaco-16);margin-bottom:var(--espaco-16)}
+.fe-bloco .ds-seg{margin:var(--espaco-4) 0 var(--espaco-8)}
+.fe-d{font-size:var(--texto-tamanho-12);color:var(--texto-secundario);margin:0;line-height:1.4;display:block}
+.fe-chk{display:flex;gap:var(--espaco-12);align-items:flex-start;padding:var(--espaco-12) 0;border-top:1px solid var(--borda-linha);cursor:pointer}
+.fe-chk:first-of-type{border-top:0}
+.fe-chk input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--acao-primaria);flex:none}
+.fe-chk b{display:block;font-size:var(--texto-tamanho-14)}
+.cr-rod .fe-rodtx{margin-right:auto;font-size:var(--texto-tamanho-12);color:var(--texto-secundario);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- passo 2: o envio (casca da v2, ce-1 A) ---------- */
+.cr .cr-corpo.fe-a{display:grid;grid-template-columns:360px minmax(0,1fr);column-gap:var(--espaco-24);overflow:hidden;padding-top:0;padding-bottom:0;align-items:stretch}
+.fe-esq{overflow-y:auto;min-height:0;padding:var(--espaco-16) 0 var(--espaco-24);display:flex;flex-direction:column;gap:var(--espaco-16)}
+.fe-dir{overflow-y:auto;min-height:0;padding:var(--espaco-16) var(--espaco-4) var(--espaco-24) 0}
+.fe-envio{border:1px solid var(--borda-sutil);border-radius:var(--canto-caixa);background:var(--fundo-superficie);padding:var(--espaco-12);display:flex;flex-direction:column;gap:var(--espaco-8)}
+.fe-lin{display:flex;align-items:center;gap:var(--espaco-8);min-height:var(--altura-32);min-width:0;flex-wrap:wrap}
+.fe-lin>.fe-rot{flex:none;width:40px;font-size:var(--texto-tamanho-13);color:var(--texto-secundario)}
+.fe-lin .ds-chip-filtro{height:var(--altura-32);white-space:nowrap}
+.fe-lin .ds-chip-filtro .fe-x{all:unset;position:relative;cursor:pointer;width:20px;text-align:center;color:var(--texto-secundario);font-size:var(--texto-tamanho-16);line-height:1}
+.fe-lin .ds-chip-filtro[role=checkbox]{border:1px solid var(--borda-secundaria);background:var(--fundo-superficie);padding:0 var(--espaco-12)}
+.fe-lin .ds-chip-filtro[role=checkbox][aria-checked=true]{background:var(--fundo-selecionado);border-color:var(--fundo-selecionado)}
+.fe-lin .ds-chip-filtro[role=checkbox][aria-checked=true]::before{content:"check";font-family:"Material Symbols Rounded";font-size:18px;line-height:1;color:var(--acao-primaria);font-feature-settings:"liga"}
+.fe-lin .fe-vazio{font-size:var(--texto-tamanho-13);color:var(--texto-secundario)}
+.fe-nota{margin:0;font-size:var(--texto-tamanho-12);color:var(--texto-secundario)}
+.fe-pecas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--espaco-4)}
+.fe-peca{box-sizing:border-box;min-height:52px;display:flex;align-items:center;gap:var(--espaco-8);padding:var(--espaco-8) var(--espaco-12);border:1px solid var(--borda-linha);border-radius:var(--canto-campo);background:var(--fundo-superficie);cursor:pointer;transition:border-color .14s,background-color .14s}
+.fe-peca:hover{background:var(--fundo-sutil);border-color:var(--borda-campo)}
+.fe-peca[aria-current=true]{background:var(--fundo-selecionado);border-color:var(--acao-primaria)}
+.fe-peca input{accent-color:var(--acao-primaria);width:16px;height:16px;flex:none;margin:0}
+.fe-peca .fe-ic{color:var(--texto-secundario);font-size:18px}
+.fe-tx{flex:1;min-width:0}
+.fe-tx b{display:block;font-size:var(--texto-tamanho-14);line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fe-tx small{display:block;font-size:var(--texto-tamanho-12);line-height:16px;color:var(--texto-secundario);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fe-ptt{display:flex;align-items:center;justify-content:space-between;gap:var(--espaco-12);margin:0 0 var(--espaco-12);min-height:var(--altura-36)}
+.fe-ptt h3{margin:0;font-size:var(--texto-tamanho-13);font-weight:600;letter-spacing:0;text-transform:none;color:var(--texto-secundario)}
+.fe-doc{border:1px solid var(--borda-linha);border-radius:var(--canto-caixa);background:var(--fundo-superficie);padding:var(--espaco-24);box-shadow:var(--sombra-1)}
+.fe-doc h4{margin:0 0 var(--espaco-4);font-size:var(--texto-tamanho-16)}
+.fe-doc .fe-sub{margin:0 0 var(--espaco-16);font-size:var(--texto-tamanho-12);color:var(--texto-secundario)}
+.fe-doc dl{display:grid;grid-template-columns:max-content 1fr;gap:var(--espaco-8) var(--espaco-16);margin:0 0 var(--espaco-16);font-size:var(--texto-tamanho-13)}
+.fe-doc dt{color:var(--texto-secundario)}.fe-doc dd{margin:0}
+.fe-doc table{width:100%;border-collapse:collapse;font-size:var(--texto-tamanho-13)}
+.fe-doc th,.fe-doc td{text-align:left;padding:var(--espaco-8) 0;border-bottom:1px solid var(--borda-linha)}
+.fe-doc .fe-os{border-top:1px solid var(--borda-secundaria);margin-top:var(--espaco-16);padding-top:var(--espaco-12);font-size:var(--texto-tamanho-13)}
+.fe-msg{width:100%;min-height:56px;font:inherit;font-size:var(--texto-tamanho-13);border:1px solid var(--borda-campo);border-radius:var(--canto-campo);padding:var(--espaco-8);box-sizing:border-box;color:var(--texto-principal);background:var(--fundo-superficie)}
+
+/* ---------- aviso «Envio iniciado» ---------- */
+.fe-av{position:fixed;z-index:9200;left:50%;top:50%;transform:translate(-50%,-50%);width:560px;max-width:calc(100vw - 48px);max-height:calc(100vh - 48px);overflow:auto;background:var(--fundo-superficie);border:1px solid var(--borda-linha);border-radius:var(--canto-card);box-shadow:var(--sombra-3);padding:var(--espaco-24);box-sizing:border-box;color:var(--texto-principal);font:var(--texto-tamanho-14)/1.45 Inter,system-ui,sans-serif}
+.fe-av h2{margin:0 0 var(--espaco-4);font-size:var(--texto-tamanho-18)}
+.fe-av>p{margin:0 0 var(--espaco-16);color:var(--texto-secundario);font-size:var(--texto-tamanho-13)}
+.fe-av ol{list-style:none;margin:0 0 var(--espaco-16);padding:0}
+.fe-av li{display:grid;grid-template-columns:28px 1fr;gap:var(--espaco-4) var(--espaco-8);padding:var(--espaco-12) 0;border-top:1px solid var(--borda-linha)}
+.fe-av li .fe-ic{color:var(--acao-primaria);grid-row:1/4}
+.fe-av li b{font-size:var(--texto-tamanho-14)}
+.fe-av li span{font-size:var(--texto-tamanho-13);line-height:1.45}
+.fe-av li em{font-style:normal;font-weight:600;color:var(--texto-secundario);font-size:var(--texto-tamanho-12);text-transform:none;letter-spacing:0;margin-right:var(--espaco-4)}
+.fe-av .rod{display:flex;align-items:center;gap:var(--espaco-12)}
+.fe-av .rod label{display:flex;align-items:center;gap:var(--espaco-8);margin-right:auto;font-size:var(--texto-tamanho-13);cursor:pointer}
+.fe-av .rod input{width:18px;height:18px;margin:0;accent-color:var(--acao-primaria)}
+.fe-av .onde{font-size:var(--texto-tamanho-12);color:var(--texto-secundario);margin:var(--espaco-12) 0 0}
+.fe-av .cr-b1{height:var(--altura-36);padding:0 var(--espaco-16);border-radius:var(--canto-botao);cursor:pointer;font:inherit;font-weight:600}
+
+/* ---------- aviso curto depois de «Só faturar» ---------- */
+.fe-curto{position:fixed;z-index:8950;left:50%;bottom:var(--espaco-24);transform:translateX(-50%);background:var(--menu-fundo);color:var(--texto-sobre-acao);border-radius:var(--canto-botao);padding:var(--espaco-12) var(--espaco-16);font-size:var(--texto-tamanho-13);box-shadow:var(--sombra-3);max-width:calc(100vw - 48px)}
+
+/* ---------- COMPONENTE: Painel de envios (falta no DS) ---------- */
+.fe-pe{position:fixed;z-index:1;right:var(--espaco-16);bottom:var(--espaco-16);width:400px;max-width:calc(100vw - 32px);background:var(--fundo-superficie);color:var(--texto-principal);border-radius:var(--canto-card);box-shadow:var(--sombra-3);overflow:hidden;display:flex;flex-direction:column;max-height:min(480px,calc(100vh - 96px));font:var(--texto-tamanho-14)/1.45 Inter,system-ui,sans-serif}
+/* 16/12 (SVC-1216-100, main): o display:flex acima vence o [hidden] do navegador, e o painel não sumia nunca (nem no ×, nem 10 s depois do fim); achado levado à responsável pelo discovery */
+.fe-pe[hidden]{display:none}
+/* 16/12 (SVC-1216-100, revisões R2-F1 e R3-F1, main): o painel não cobre nada com que se possa interagir, em toda tela. z-index 1: acima só do conteúdo da
+   página; todo o resto que é fixo (menus, painel lateral, notificações, abas de ação, aba de criar, diálogos) fica por cima dele. E, aberto ou recolhido, o
+   #conteudo (a área que rola) termina 16 px acima do painel: o motor mede o topo do #conteudo e do painel e põe a altura como estilo da própria página
+   (13-faturar-async.js › fasDoca), que vence as alturas por tela (agenda-modos, ajustes, financeiro); sem o painel, o estilo sai */
+.fe-pe-cab{display:flex;align-items:center;gap:var(--espaco-8);min-height:48px;padding:0 var(--espaco-8) 0 var(--espaco-16);background:var(--menu-fundo);color:var(--texto-sobre-acao);flex:none}
+.fe-pe-cab h2{margin:0;font-size:var(--texto-tamanho-14);font-weight:700;white-space:nowrap}
+.fe-pe-cab .res{all:unset;cursor:pointer;font-size:var(--texto-tamanho-13);color:var(--menu-texto-secundario);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.fe-pe-cab .res b{color:var(--risco-sobre-escuro);font-weight:700}
+.fe-pe-cab .bt{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:var(--canto-botao);color:var(--texto-sobre-acao);font-size:var(--texto-tamanho-20);flex:none}
+.fe-pe-cab .bt:hover{background:var(--divisoria-sobre-escuro)}
+.fe-pe-cab .bt:focus-visible,.fe-pe-cab .res:focus-visible{outline:2px solid var(--borda-foco);outline-offset:1px}
+.fe-pe[data-estado=recolhido] .fe-pe-cab .rec .fe-ic{transform:rotate(180deg)}
+.fe-pe[data-estado=recolhido] .fe-pe-corpo{display:none}
+.fe-pe-barra{height:3px;background:var(--divisoria-sobre-escuro);flex:none}
+.fe-pe-barra i{display:block;height:100%;background:var(--realce-lilas);transition:width .3s}
+.fe-pe-corpo{overflow-y:auto;min-height:0}
+.fe-g{border-bottom:1px solid var(--borda-linha)}
+.fe-g-cab{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:var(--espaco-8);padding:var(--espaco-8) var(--espaco-16);min-height:48px;background:var(--fundo-sutil)}
+.fe-g-cab:focus-visible{outline:2px solid var(--borda-foco);outline-offset:-2px}
+.fe-g-cab .t{flex:1;min-width:0}
+.fe-g-cab .t b{display:block;font-size:var(--texto-tamanho-13);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fe-g-cab .t small{display:block;font-size:var(--texto-tamanho-12);color:var(--texto-secundario);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fe-g-cab .st{font-size:var(--texto-tamanho-12);color:var(--texto-secundario);white-space:nowrap}
+.fe-g-cab .fe-ic.ch{color:var(--texto-secundario);transition:transform .15s}
+.fe-g[data-aberto=false] .fe-g-cab .fe-ic.ch{transform:rotate(-90deg)}
+.fe-g[data-aberto=false] .fe-ls{display:none}
+.fe-ls{list-style:none;margin:0;padding:0}
+.fe-l{display:grid;grid-template-columns:24px 1fr auto;gap:0 var(--espaco-8);align-items:center;padding:var(--espaco-8) var(--espaco-16);min-height:48px;box-sizing:border-box}
+.fe-l+.fe-l{border-top:1px solid var(--borda-linha)}
+.fe-l .fe-ic.o{color:var(--texto-secundario);font-size:18px}
+.fe-l .nm{font-size:var(--texto-tamanho-13);font-weight:600}
+.fe-l .ds{font-size:var(--texto-tamanho-12);color:var(--texto-secundario);line-height:1.35}
+.fe-l .stt{display:flex;align-items:center;gap:var(--espaco-4);font-size:var(--texto-tamanho-12);font-weight:600;white-space:nowrap}
+.fe-l .stt .fe-ic{font-size:18px}
+.fe-l[data-st=fila] .stt{color:var(--texto-secundario)}
+.fe-l[data-st=gerando] .stt,.fe-l[data-st=prefeitura] .stt{color:var(--status-azul)}
+.fe-l[data-st=enviado] .stt{color:var(--sucesso-texto)}
+.fe-l[data-st=erro]{background:var(--risco-fundo)}
+.fe-l[data-st=erro] .stt{color:var(--risco-texto)}
+.fe-l .pg{grid-column:2/4;height:4px;border-radius:4px;background:var(--fundo-faixa);margin-top:var(--espaco-4);overflow:hidden}
+.fe-l .pg i{display:block;height:100%;width:40%;background:var(--status-azul);border-radius:4px;animation:fe-ind 1.4s ease-in-out infinite}
+@keyframes fe-ind{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+.fe-l .fe-ic.gira{animation:fe-gira 1s linear infinite}
+@keyframes fe-gira{to{transform:rotate(360deg)}}
+.fe-l .er{grid-column:2/4;font-size:var(--texto-tamanho-12);color:var(--risco-texto);line-height:1.4;margin-top:var(--espaco-4)}
+.fe-l .ac{grid-column:2/4;display:flex;gap:var(--espaco-8);margin-top:var(--espaco-8)}
+.fe-l .ac button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:var(--espaco-4);height:var(--altura-32);padding:0 var(--espaco-12);border-radius:var(--canto-botao);font-size:var(--texto-tamanho-13);font-weight:600;color:var(--acao-primaria);border:1px solid var(--borda-secundaria);background:var(--fundo-superficie)}
+.fe-l .ac button:focus-visible{outline:2px solid var(--borda-foco);outline-offset:1px}
+.fe-l .ac .fe-ic{font-size:18px}
+/* sem movimento: preferência do sistema */
+@media (prefers-reduced-motion: reduce){.fe-l .pg i,.fe-l .fe-ic.gira{animation:none}.fe-l .pg i{width:100%;opacity:.35;transform:none}.fe-g-cab .fe-ic.ch,.fe-pe-barra i{transition:none}}
+.fe-sem-mov .fe-l .pg i,.fe-sem-mov .fe-l .fe-ic.gira{animation:none}
+.fe-sem-mov .fe-l .pg i{width:100%;opacity:.35;transform:none}
+.fe-sem-mov .fe-g-cab .fe-ic.ch,.fe-sem-mov .fe-pe-barra i{transition:none}
+
+/* ---------- o andamento do envio fora do painel: card aberto da OS, aba Fatura e listas ---------- */
+.fe-env-os{list-style:none;margin:var(--espaco-8) 0;padding:0;display:flex;flex-direction:column;gap:var(--espaco-4)}
+.fe-env-os li{display:flex;align-items:center;gap:var(--espaco-8);font-size:var(--texto-tamanho-12)}
+.fe-env-os li .fe-ic{font-size:16px}
+.fe-env-os li[data-st=gerando],.fe-env-os li[data-st=prefeitura]{color:var(--status-azul)}
+.fe-env-os li[data-st=enviado]{color:var(--sucesso-texto)}
+.fe-env-os li[data-st=erro]{color:var(--risco-texto)}
+.fe-env-os li[data-st=fila]{color:var(--texto-secundario)}
+.fe-env-os li span.nm{color:var(--texto-principal);font-weight:600}
+.fe-env-cel{display:block;font-size:var(--texto-tamanho-12);font-weight:600;color:var(--status-azul);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fe-env-cel[data-st=enviado]{color:var(--sucesso-texto)}
+.fe-env-cel[data-st=erro]{color:var(--risco-texto)}
+/* a área de clique do DS (button::after, ds-correcoes) é absoluta: cada botão sem caixa própria segura a dele */
+.fe-mais,.fe-lin .fe-x,.fe-pe-cab .bt,.fe-pe-cab .res,.fe-g-cab,.fe-l .ac button,.fe-peca,.fe-av .cr-b1{position:relative}
+.fe-lin .ds-chip-filtro[role=checkbox]::before{position:static;inset:auto;width:auto;height:auto}

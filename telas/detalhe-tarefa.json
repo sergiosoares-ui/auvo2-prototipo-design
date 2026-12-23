@@ -1,0 +1,666 @@
+{
+ "id": "detalhe-tarefa",
+ "objeto": "Tarefa",
+ "nome": "OS {id|tira:^g}",
+ "buscaEm": [
+  "a-planejar",
+  "hoje",
+  "finalizadas",
+  "pmoc",
+  "manutencao"
+ ],
+ "cartao": {
+  "grade": "44px 96px 152px minmax(0,480px) fit-content(432px)",
+  "notaTitulo": "17/12 (frente design-pagina-os do PM do Service, SVC-1216-340): a coluna do título passa de minmax(0,1fr) a minmax(0,480px). Com 1fr ela ficava com toda a sobra da janela, e o técnico e a data iam para longe do título (vão de 582 px a 1920 e de 1222 px a 2560 entre o fim do texto e o técnico); com 480 (a medida de leitura, cerca de 50 caracteres na letra de 16 do título) o título, o cliente, o técnico e a data ficam juntos, e o «Mais opções» segue na ponta. Abaixo de 480 a coluna encolhe como antes (mínimo 0), e o título segue quebrando em linhas, nunca corta (DET-06)",
+  "notaTags": "16/12 (frente design-agenda do PM do Service, SVC-1216-206; telas gêmeas card da Lista × cartão da página): a coluna das etiquetas passa de 96 a 152 px, a mesma do card da Lista (AGE-9, SVC-1216-6). Com 96 a «Endereço inconsistente» quebrava dentro da etiqueta, em duas linhas, a 1920 e a 1366; com 152 cada etiqueta fica numa linha, como na Lista. O título segue quebrando em linhas, nunca corta (DET-06)",
+  "notaLargura": "08/12 SERVICE-ESTILO (/ds-codigo): a coluna das células tem a largura do que mostra, até os mesmos 432. Sem a Fatura sobravam 152 px, e a 1280 o título de uma OS com duas etiquetas quebrava em quatro linhas",
+  "nota": "04/12 (varredura da Agenda, parte página da OS; decisão do PM do Service): DET-06: a coluna das células tinha 464 px e usava no máximo 432 (Técnico 112 + Dia e hora 152 + Fatura 136 + vãos), a medida do card da Lista (telas/hoje.json). Em 1366 o título ficava com 138 px; o título e a linha do cliente do cartão da página quebram em linhas (ds/detalhe.css), nunca cortam."
+ },
+ "cartaoPor": {
+  "PMOC": {
+   "grade": "44px 96px fit-content(96px) minmax(0,1fr) fit-content(352px)",
+   "nota": "24/11, #1124-discovery-44 (3): o PMOC tem a grade do próprio objeto (as células do card do PMOC: OS feitas 104, Próxima OS 104, Técnico 112), não a da Tarefa"
+  },
+  "Manutenção preventiva": {
+   "grade": "44px 152px fit-content(96px) minmax(0,1fr) fit-content(352px)",
+   "notaLargura": "08/12 CARD-LINHA: as três células somam 352 com os vãos, e não 320; o nome do técnico saía cortado sem reticências. Vale também no PMOC",
+   "nota": "24/11: a Manutenção tem a grade do próprio objeto (as células do card dela: OS feitas 104, Próxima OS 104, Técnico 112), igual ao PMOC; a da Tarefa não muda · 26/11 (Desenho W2): a coluna do status passa a 152 px, para «Manutenção preventiva» (a linha do objeto) não cortar a 1280."
+  }
+ },
+ "abasPor": {
+  "_nota": "16/12, SVC-1216-23 (decisão do PM do Service; manutencao.feature «Página de detalhe da manutenção» e «Alto, abas e blocos da página da Manutenção preventiva», SVC-1215-27): saiu a aba «Plano de manutenção» da página da Manutenção (era a leitura da E3-2 feita pela Desenho W no MIG-MANUT-1, 04/12). O plano é a própria página, com as abas Resumo, Ordens de Serviço (OS), Equipamentos, Anexos e Atividades; Repetição, Início, Termina e Contrato ficam no «Dados do plano» (11s), OS feitas e Próxima OS em «Situação e números», e o técnico em «Dados do plano».",
+  "Tarefa": {
+   "nota": "18/12 (frente C «OS e cliente» do PM do Service, SVC-1216-622; vindo de maira-1212 56caca7bc, a aba «Fatura» da Maira, literal: «Na tarefa finalizada, no card aberto, deve aparecer o resumo automatico do tecnico, e a fatura, com botao de ver mais, que joga para a tela de detalhe, na aba fatura.»): aba «Fatura» da página da OS, logo depois de Valores. O conteúdo é montado por motor/13-aberto-finalizada.js: um bloco «Fatura» com «Enviar» e «Abrir a fatura» e as seções Fatura (número, valor, vencimento, status), Cobrança e nota e Envio (por peça, financeiro.envios); sem fatura, a frase do porquê e «Faturar». A aba Valores não muda. Endereço direto: #detalhe/tarefa/<id>/fatura",
+   "abas": [
+    [
+     "Fatura",
+     3
+    ]
+   ],
+   "conteudo": {
+    "Fatura": [
+     {
+      "tipo": "fatura"
+     }
+    ]
+   }
+  }
+ },
+ "abas": [
+  "Resumo",
+  "Equipamentos",
+  "Valores",
+  "Relatório da OS",
+  "Relatório do cliente",
+  "Anexos",
+  "Atividades"
+ ],
+ "resumo": {
+  "principal": [
+   {
+    "tipo": "vinculos",
+    "itens": [
+     {
+      "r": "Cliente",
+      "v": "{_cliCad}"
+     }
+    ]
+   },
+   {
+    "tipo": "campos",
+    "titulo": "Cadastro da OS",
+    "colunas": 3,
+    "campos": [
+     {
+      "r": "OS para",
+      "v": "{_osPara}",
+      "larg": 3
+     },
+     {
+      "r": "Cliente",
+      "v": "{_cliCad}",
+      "larg": 3,
+      "vao": true
+     },
+     {
+      "r": "Endereço",
+      "v": "{_endCad}",
+      "larg": 3,
+      "se": {
+       "local.end": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "r": "Endereço",
+      "v": "",
+      "larg": 3,
+      "se": {
+       "local.end": {
+        "vazio": true
+       }
+      },
+      "nota": "04/12 (varredura da Agenda, parte página da OS; decisão do PM do Service): a OS sem endereço no dado mostra «—»; antes saía « · (padrão)» solto"
+     },
+     {
+      "r": "Tipo de OS",
+      "v": "{_tipoOS}",
+      "vao": true
+     },
+     {
+      "r": "Prioridade",
+      "v": "{prio}",
+      "vao": true
+     },
+     {
+      "r": "Status",
+      "v": "{_status}",
+      "vao": true
+     },
+     {
+      "r": "Título",
+      "v": "{item|tira:^Tarefa \\d+ · }",
+      "larg": 3
+     },
+     {
+      "r": "Ticket de origem",
+      "v": ""
+     },
+     {
+      "r": "Ordem de serviço",
+      "v": "{codExt}",
+      "larg": 2
+     }
+    ],
+    "dobras": [
+     {
+      "r": "Questionário",
+      "v": "{_dobQuest}"
+     },
+     {
+      "r": "Avisos ao cliente",
+      "v": "{_dobAvisos}"
+     },
+     {
+      "r": "Campos da sua empresa",
+      "v": "{_dobCampos}"
+     },
+     {
+      "r": "Palavras-chave",
+      "v": "{_dobPc}",
+      "nota": "17/12 (frente design-pagina-os, SVC-1216-341): era «Palavra-chave» aqui e «Palavras-chave» na cópia das outras OS; vale o nome da regra (detalhe-tarefa.feature «Resumo da OS: blocos e coluna de apoio»)"
+     }
+    ],
+    "nota": "04/12 (varredura da Agenda, parte página da OS; decisão do PM do Service): DET-10: «Tipo de OS» lê o tipo de verdade (_tipoOS, 11-detalhe › detTipoOS); a fórmula antiga cortava o título e mostrava «Retorno cassete do salão» na OS 9924, que é Garantia/retorno."
+   },
+   {
+    "tipo": "texto",
+    "titulo": "Orientação",
+    "someVazio": true,
+    "v": "{item|tira:^Tarefa \\d+ · }. Falar com {contato.nome} ({contato.papel}) ao chegar.",
+    "se": {
+     "contato.nome": {
+      "vazio": false
+     }
+    }
+   },
+   {
+    "tipo": "texto",
+    "titulo": "Orientação",
+    "someVazio": true,
+    "se": {
+     "contato.nome": {
+      "vazio": true
+     }
+    },
+    "v": "{item|tira:^Tarefa \\d+ · }",
+    "nota": "26/11 (Desenho W2): sem contato na OS, a orientação não monta «Falar com () ao chegar»; sem descrição, o bloco some (someVazio)"
+   }
+  ],
+  "apoio": [
+   {
+    "tipo": "agenda",
+    "titulo": "Agendamento",
+    "sem": {
+     "quando": {
+      "vazio": true
+     }
+    },
+    "vazio": "Sem agendamento.",
+    "botao": "Agendar",
+    "campos": [
+     {
+      "r": "Executada por",
+      "v": "{_tecAux}",
+      "se": {
+       "quando": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "r": "Técnico",
+      "v": "{tec|ou:—}",
+      "se": {
+       "quando": {
+        "vazio": true
+       }
+      },
+      "nota": "26/11 L-AGE-DET (Desenho W2; card-modelo.feature «Status na página de detalhe é o status do card»): a OS a planejar sem técnico mostra «—» no técnico, na página como no card; antes o campo sumia"
+     },
+     {
+      "r": "Início",
+      "v": "{_ini}",
+      "se": {
+       "quando": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "r": "Fim",
+      "v": "{_fim}",
+      "se": {
+       "quando": {
+        "vazio": false
+       },
+       "_fim": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "r": "Duração",
+      "v": "{_dur}"
+     },
+     {
+      "r": "Repetição",
+      "v": "{_rep}",
+      "se": {
+       "_rep": {
+        "vazio": false
+       }
+      }
+     }
+    ],
+    "botaoCom": "Reagendar",
+    "botaoComSe": {
+     "_status": {
+      "nao": "Finalizada"
+     }
+    },
+    "nota": "04/12 (varredura da Agenda, parte página da OS; decisão do PM do Service): DET-01 e DET-10: o bloco montado do dado (OS criada ou sem página copiada, OS finalizada) mostra o mesmo que a página copiada: Executada por, Início, Fim, Duração e «Reagendar» (fora da finalizada). A duração vem de _dur (11-detalhe › detDur); antes lia «detalhe.antes.0.1», que na 9924 é «Garantia»."
+   },
+   {
+    "tipo": "pares",
+    "titulo": "Situação e números",
+    "itens": [
+     {
+      "r": "Remarcações",
+      "v": "0"
+     }
+    ],
+    "de": "analise"
+   },
+   {
+    "tipo": "contato",
+    "titulo": "Contato",
+    "r": "{_ctR}",
+    "v": "{_ctV}"
+   },
+   {
+    "tipo": "atividades",
+    "titulo": "Últimas atividades",
+    "link": "Ver todas as atividades",
+    "itens": [
+     {
+      "t": "Editada",
+      "quem": "gestor · Agora",
+      "se": {
+       "_editada": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "t": "{_agVerbo}",
+      "quem": "gestor · Agora",
+      "se": {
+       "_agVerbo": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "t": "Comentário",
+      "quem": "gestor · 07/10 10:42",
+      "se": {
+       "_criadaAgora": {
+        "vazio": true
+       }
+      }
+     },
+     {
+      "t": "Criada",
+      "quem": "Automático · 07/10 10:12",
+      "se": {
+       "_criadaAgora": {
+        "vazio": true
+       }
+      }
+     },
+     {
+      "t": "Criada",
+      "quem": "gestor · Agora",
+      "se": {
+       "_criadaAgora": {
+        "vazio": false
+       }
+      }
+     }
+    ],
+    "nota": "04/12 (varredura da Agenda, parte página da OS; decisão do PM do Service): a OS criada na sessão (_criadaAgora) mostra as atividades dela («Agendada», «Criada», agora); antes mostrava o comentário e a criação de exemplo, de 07/10"
+   }
+  ]
+ },
+ "conteudo": {
+  "Equipamentos": [
+   {
+    "tipo": "lista",
+    "titulo": "Equipamentos",
+    "de": "equipLista"
+   }
+  ],
+  "Valores": [
+   {
+    "tipo": "lista",
+    "titulo": "Itens",
+    "de": "_itensLista",
+    "se": {
+     "_itensLista": {
+      "vazio": false
+     }
+    }
+   },
+   {
+    "tipo": "pares",
+    "titulo": "Custos adicionais",
+    "de": "_custosPares",
+    "se": {
+     "_custosPares": {
+      "vazio": false
+     }
+    }
+   },
+   {
+    "tipo": "pares",
+    "titulo": "Totais",
+    "de": "_totaisPares",
+    "se": {
+     "_totaisPares": {
+      "vazio": false
+     }
+    },
+    "nota": "07/12 (refino 2; decisão 3 do PM do Service, «o que o usuário fez tem de aparecer»): a página lê o que a Nova OS guarda (11-detalhe › detOsLe): itens, custos adicionais e totais na aba Valores; «OS para», Cliente, Endereço, as sanfonas do Cadastro e «Executada por» (com os auxiliares) no Resumo. A OS que não guarda nada (a da base) segue com os textos de antes"
+   },
+   {
+    "tipo": "aviso",
+    "titulo": "Valores",
+    "se": {
+     "_status": {
+      "nao": "Finalizada"
+     }
+    },
+    "linhas": [
+     "A OS ainda não foi finalizada: o executado chega pelo Relatório da OS, e o «Faturar» aparece quando ela for finalizada.",
+     "Orçado: o que foi combinado (orçamento vinculado ou valores lançados na OS). Executado: o que o técnico lançou no Relatório da OS."
+    ]
+   },
+   {
+    "tipo": "aviso",
+    "titulo": "Valores",
+    "se": {
+     "_status": "Finalizada"
+    },
+    "linhas": [
+     "Orçado: o que foi combinado (orçamento vinculado ou valores lançados na OS). Executado: o que o técnico lançou no Relatório da OS."
+    ],
+    "link": {
+     "x": "Faturar",
+     "se": {
+      "sit": {
+       "nao": "Faturada"
+      }
+     }
+    }
+   },
+   {
+    "tipo": "pares",
+    "titulo": "",
+    "se": {
+     "_status": "Finalizada"
+    },
+    "itens": [
+     {
+      "r": "Cobrança",
+      "v": "{sit}"
+     }
+    ]
+   }
+  ],
+  "Relatório da OS": [
+   {
+    "tipo": "aviso",
+    "titulo": "Relatório da OS",
+    "se": {
+     "_status": {
+      "nao": "Finalizada"
+     }
+    },
+    "linhas": [
+     "O Relatório da OS sai quando a OS é finalizada. Hoje a OS está {_status}."
+    ]
+   },
+   {
+    "tipo": "aviso",
+    "titulo": "Relatório da OS",
+    "se": {
+     "_status": "Finalizada"
+    },
+    "linhas": [
+     "A OS foi finalizada: o Relatório da OS está pronto."
+    ],
+    "link": {
+     "x": "Abrir para baixar, copiar o link ou enviar"
+    }
+   },
+   {
+    "tipo": "pares",
+    "titulo": "Execução comprovada",
+    "se": {
+     "_status": "Finalizada"
+    },
+    "itens": [
+     {
+      "r": "Fotos",
+      "v": "4 fotos · 2 antes e 2 depois do serviço"
+     },
+     {
+      "r": "Check-in",
+      "v": "Feito no local"
+     },
+     {
+      "r": "Assinatura",
+      "v": "Coletada no local"
+     }
+    ],
+    "nota": "04/12 (varredura da Agenda, parte página da OS; decisão do PM do Service): DET-13: fotos, check-in e assinatura só aparecem na OS finalizada (antes a OS Planejada mostrava «4 fotos»); a assinatura diz o mesmo nas duas abas de relatório (a OS finalizada de exemplo tem «Remover assinatura» no Mais opções)."
+   }
+  ],
+  "Relatório do cliente": [
+   {
+    "tipo": "pares",
+    "titulo": "Relatório do cliente",
+    "itens": [
+     {
+      "r": "Andamento",
+      "v": "Fica completo na finalização · a OS está {_status}",
+      "se": {
+       "_status": {
+        "nao": "Finalizada"
+       }
+      }
+     },
+     {
+      "r": "Andamento",
+      "v": "Pronto para o cliente",
+      "se": {
+       "_status": "Finalizada"
+      }
+     },
+     {
+      "r": "Serviço",
+      "v": "{item|tira:^Tarefa \\d+ · }"
+     },
+     {
+      "r": "Feito em",
+      "v": "{quando|data}",
+      "se": {
+       "_status": "Finalizada"
+      }
+     },
+     {
+      "r": "Técnico",
+      "v": "{tec}"
+     },
+     {
+      "r": "Fotos",
+      "v": "3 fotos do antes e depois",
+      "se": {
+       "_status": "Finalizada"
+      }
+     },
+     {
+      "r": "Assinatura",
+      "v": "Coletada no local",
+      "se": {
+       "_status": "Finalizada"
+      }
+     },
+     {
+      "r": "Como chega",
+      "v": "Pelo «Enviar» da OS finalizada, em linguagem do cliente"
+     },
+     {
+      "r": "Não vai ao cliente",
+      "v": "Custo interno e anotação da equipe (ficam no Relatório da OS)"
+     }
+    ],
+    "nota": "18/12 (SVC-1216-661; pedido do Sérgio, literal: «informação acumulada», com a captura desta aba): eram dois parágrafos empilhados (o que é o relatório, a quem vai, o que não leva e, colado, que a OS não foi finalizada) e, na finalizada, o parágrafo numa caixa e os pares em outra. Passa a ser um bloco só, em pares: o andamento primeiro, depois o que vai ao cliente, como chega e o que não vai. Nenhuma informação sai. DET-13 segue: «Feito em», fotos e assinatura só na OS finalizada."
+   }
+  ],
+  "Anexos": [
+   {
+    "tipo": "lista",
+    "titulo": "Anexos",
+    "botao": "+ Anexar arquivo",
+    "itens": []
+   }
+  ],
+  "Atividades": [
+   {
+    "tipo": "atividades",
+    "titulo": "Atividades",
+    "comTexto": true,
+    "itens": [
+     {
+      "t": "Editada",
+      "quem": "gestor · Agora",
+      "se": {
+       "_editada": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "t": "{_agVerbo}",
+      "quem": "gestor · Agora",
+      "txt": "{_agTxt}",
+      "se": {
+       "_agVerbo": {
+        "vazio": false
+       }
+      },
+      "nota": "04/12 (varredura da Agenda, parte página da OS; decisão do PM do Service): DET-01: o agendamento confirmado na sessão aparece nas Atividades"
+     },
+     {
+      "chave": "ex-wpp-atend-g9919",
+      "t": "Enviado pelo WhatsApp do atendente · entrega não confirmada",
+      "quem": "Paula Ramos · atendente · 18/11 09:16",
+      "txt": "nova data e técnico enviados do WhatsApp do atendente; o sistema não recebe a confirmação de entrega",
+      "se": {
+       "id": "g9919"
+      }
+     },
+     {
+      "chave": "ex-reag-g9919",
+      "t": "Reagendada",
+      "quem": "Paula Ramos · atendente · 18/11 09:14",
+      "txt": "de 19/11 09:00 para 25/11 14:00 · a pedido do cliente",
+      "det": {
+       "Data da tarefa": {
+        "antes": "19/11/2026 09:00",
+        "depois": "25/11/2026 14:00"
+       },
+       "quem": "Paula Ramos · atendente",
+       "motivo": "Cliente pediu outra data: academia fechada para reforma",
+       "Fotos do serviço": []
+      },
+      "se": {
+       "id": "g9919"
+      }
+     },
+     {
+      "chave": "ex-sinc-g9919",
+      "t": "Aguardando o app sincronizar",
+      "quem": "Bruno Rocha · técnico · 18/11 08:40",
+      "txt": "check-in feito no app sem internet; o registro entra quando o app sincronizar",
+      "se": {
+       "id": "g9919"
+      }
+     },
+     {
+      "t": "WhatsApp automático · Enviada",
+      "quem": "Automático · Hoje 10:02",
+      "txt": "aviso da política de notificação",
+      "se": {
+       "_titulo": "Retorno cassete do salão · ruído no motor novo"
+      }
+     },
+     {
+      "t": "Relatório da OS · e-mail enviado",
+      "quem": "Automático · Hoje 10:01",
+      "txt": "para Carla Menezes · aceito pelo provedor",
+      "se": {
+       "_titulo": "Retorno cassete do salão · ruído no motor novo"
+      }
+     },
+     {
+      "t": "Enviado pelo app",
+      "quem": "Carlos Mendes · técnico · Hoje 10:00",
+      "se": {
+       "_titulo": "Retorno cassete do salão · ruído no motor novo"
+      }
+     },
+     {
+      "t": "Recebida no app",
+      "quem": "Carlos Mendes · técnico · Ontem 18:02",
+      "txt": "o técnico abriu a OS",
+      "se": {
+       "_titulo": "Retorno cassete do salão · ruído no motor novo"
+      }
+     },
+     {
+      "t": "WhatsApp automático · Enviada",
+      "quem": "Automático · 07/10 16:21",
+      "txt": "aviso da política de notificação (data e técnico); status do envio: Enviada",
+      "se": {
+       "_titulo": "Retorno cassete do salão · ruído no motor novo"
+      }
+     },
+     {
+      "t": "Comentário",
+      "quem": "gestor · 07/10 10:42",
+      "txt": "Cliente pediu para chegar pela entrada lateral.",
+      "se": {
+       "_criadaAgora": {
+        "vazio": true
+       }
+      }
+     },
+     {
+      "t": "Criada",
+      "quem": "Automático · 07/10 10:12",
+      "txt": "a partir de {origemTipo}",
+      "se": {
+       "_criadaAgora": {
+        "vazio": true
+       }
+      }
+     },
+     {
+      "t": "Criada",
+      "quem": "gestor · Agora",
+      "txt": "pela Nova OS",
+      "se": {
+       "_criadaAgora": {
+        "vazio": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

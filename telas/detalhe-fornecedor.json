@@ -1,0 +1,65 @@
+{
+ "id": "detalhe-fornecedor",
+ "objeto": "Fornecedor",
+ "nome": "{_titulo}",
+ "buscaEm": [
+  "fornecedores"
+ ],
+ "cartao": {
+  "grade": "44px 120px 96px minmax(0,1fr) 0px"
+ },
+ "_nota": "Página de detalhe (3ª passada, 10/11). O conteúdo de cada item vem da cópia da v142 em dados.json › detalhe.paginas; o resumo abaixo só vale para item sem cópia.",
+ "abas": [
+  "Resumo",
+  "Dados",
+  "Compras",
+  "Anexos",
+  "Atividades"
+ ],
+ "resumo": {
+  "principal": [
+   {
+    "tipo": "vinculos",
+    "itens": []
+   }
+  ],
+  "apoio": [
+   {
+    "tipo": "atividades",
+    "titulo": "Últimas atividades",
+    "link": "Ver todas as atividades",
+    "itens": []
+   }
+  ]
+ },
+ "conteudo": {
+  "Anexos": [
+   {
+    "tipo": "lista",
+    "titulo": "Anexos",
+    "botao": "+ Anexar arquivo",
+    "itens": []
+   }
+  ],
+  "Atividades": [
+   {
+    "tipo": "atividades",
+    "titulo": "Atividades",
+    "itens": []
+   }
+  ]
+ },
+ "cadastro": {
+  "titulo": "Cadastro do fornecedor",
+  "campos": [
+   {
+    "r": "Nome",
+    "v": "{titulo}"
+   },
+   {
+    "r": "Detalhe",
+    "v": "{sub}"
+   }
+  ]
+ }
+}

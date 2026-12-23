@@ -1,0 +1,105 @@
+{
+ "id": "config-financeiro",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Financeiro"
+ ],
+ "fonte": "v142: Ajustes › Configurações › Financeiro › Financeiro (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Financeiro",
+  "item": "Financeiro",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "Financeiro",
+    "n": "15",
+    "tela": "config-financeiro"
+   },
+   {
+    "t": "Centro de custo",
+    "n": "3",
+    "tela": "config-centro-de-custo"
+   },
+   {
+    "t": "AuvoPay",
+    "n": "1",
+    "tela": "config-conta-digital-auvobank"
+   },
+   {
+    "t": "Nota fiscal",
+    "n": "10",
+    "tela": "config-nota-fiscal"
+   }
+  ],
+  "topo": [],
+  "tipo": "config",
+  "de": "ajustes.config.financeiro",
+  "editar": {
+   "Série da nota no padrão nacional": {
+    "tipo": "valor",
+    "un": "série",
+    "padrao": "1"
+   },
+   "Prazo para enviar a fatura (dias)": {
+    "tipo": "valor",
+    "un": "dias",
+    "padrao": "5"
+   },
+   "Parcela vencida vira risco": {
+    "tipo": "valor",
+    "un": "dias",
+    "padrao": "30"
+   },
+   "Forma de pagamento padrão": {
+    "tipo": "escolha",
+    "opcoes": [
+     "Boleto",
+     "Pix",
+     "Cartão",
+     "Transferência"
+    ],
+    "padrao": "Boleto"
+   }
+  },
+  "vai": {
+   "Formas de pagamento ›": "ajustes-cadastro",
+   "Contas bancárias ›": "ajustes-cadastro"
+  },
+  "secoes": [
+   {
+    "t": "Emissão da nota fiscal",
+    "linhas": [
+     "Minha cidade já aderiu à nota de serviço nacional",
+     "Série da nota no padrão nacional",
+     "Emitir nota fiscal automaticamente",
+     "Emissão da nota fiscal",
+     "Configuração automática da nota",
+     "Provedor da nota (PlugNotas)"
+    ]
+   },
+   {
+    "t": "Faturas e cobrança",
+    "linhas": [
+     "Prazo para enviar a fatura (dias)",
+     "Exigir destinatários da cobrança na fatura",
+     "Exigir CPF/CNPJ na fatura",
+     "Parcela vencida vira risco",
+     "Forma de pagamento padrão",
+     "Lembrete de fatura",
+     "Pix e \"Marcar como pago\" na tarefa"
+    ]
+   },
+   {
+    "t": "Km e outros ajustes",
+    "linhas": [
+     "Nota, estoque, boleto e cobrança",
+     "Km rodado"
+    ]
+   }
+  ]
+ }
+}

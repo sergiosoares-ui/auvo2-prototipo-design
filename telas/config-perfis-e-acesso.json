@@ -1,0 +1,36 @@
+{
+ "id": "config-perfis-e-acesso",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": ["Configurações", "Cadastro", "Sistema"],
+ "fonte": "v142: Ajustes › Configurações › Administrativo › Perfis e acesso (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Sistema",
+  "item": "Perfis e acesso",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "Estoque",
+    "n": "2",
+    "tela": "config-estoque"
+   },
+   {
+    "t": "Perfis e acesso",
+    "n": "5",
+    "tela": "config-perfis-e-acesso"
+   },
+   {
+    "t": "Monitoramento do app",
+    "n": "6",
+    "tela": "config-monitoramento-do-app"
+   }
+  ],
+  "topo": [],
+  "tipo": "config",
+  "de": "ajustes.config.perfis-e-acesso",
+  "vai": {
+   "Colaboradores ›": "ajustes-cadastro"
+  }
+ }
+}

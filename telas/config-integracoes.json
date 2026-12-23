@@ -1,0 +1,48 @@
+{
+ "id": "config-integracoes",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": ["Configurações", "Cadastro", "Sistema"],
+ "fonte": "v142: Ajustes › Configurações › Sua empresa › Integrações (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Sistema",
+  "item": "Integrações",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "Configurações da conta",
+    "n": "19",
+    "tela": "config-configuracoes-da-conta"
+   },
+   {
+    "t": "Notificações",
+    "n": "1",
+    "tela": "config-notificacoes"
+   },
+   {
+    "t": "Avisos",
+    "n": "8",
+    "tela": "config-avisos"
+   },
+   {
+    "t": "Integrações",
+    "n": "7",
+    "tela": "config-integracoes"
+   },
+   {
+    "t": "Jonas, o agente de IA",
+    "n": "2",
+    "tela": "config-jonas-o-agente-de-ia"
+   },
+   {
+    "t": "Erros registrados",
+    "n": "1",
+    "tela": "config-erros-registrados"
+   }
+  ],
+  "topo": [],
+  "tipo": "config",
+  "de": "ajustes.config.integracoes"
+ }
+}

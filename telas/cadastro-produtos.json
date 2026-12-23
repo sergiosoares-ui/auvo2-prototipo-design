@@ -1,0 +1,87 @@
+{
+ "id": "cadastro-produtos",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Inventários e serviços"
+ ],
+ "fonte": "v142: Ajustes › Cadastro › Inventários e serviços › Produtos (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "icLinha": "@ajustes.icLinha",
+  "_icLinha": "o ícone das linhas, uma vez só (estava repetido em cada linha do dados.json, que pesa no primeiro carregamento; D-146 parte 4, D-109); quem põe nas linhas é o sob-demanda/produto-editar.js (prodLista.antes)",
+  "lado": "Cadastro",
+  "grupo": "Inventários e serviços",
+  "item": "Produtos",
+  "indice": "ajustes-cadastro",
+  "importa": "PS-009",
+  "abas": [
+   {
+    "t": "Centros de custo",
+    "n": "4",
+    "tela": "cadastro-centros-de-custo"
+   },
+   {
+    "t": "Equipamentos",
+    "n": "12",
+    "tela": "cadastro-equipamentos"
+   },
+   {
+    "t": "Produtos",
+    "n": "6",
+    "tela": "cadastro-produtos"
+   },
+   {
+    "t": "Serviços",
+    "n": "8",
+    "tela": "cadastro-servicos"
+   },
+   {
+    "t": "Formas de pagamento",
+    "n": "5",
+    "tela": "cadastro-formas-de-pagamento"
+   },
+   {
+    "t": "Custos adicionais",
+    "n": "3",
+    "tela": "cadastro-custos-adicionais"
+   }
+  ],
+  "topo": [
+   {
+    "t": "?",
+    "tipo": "ajuda"
+   },
+   {
+    "t": "Configurações",
+    "tipo": "sec"
+   },
+   {
+    "t": "+ Novo ▾",
+    "tipo": "pri"
+   },
+   {
+    "t": "⋮",
+    "tipo": "mais"
+   }
+  ],
+  "tipo": "lista",
+  "barra": {
+   "busca": "Buscar",
+   "filtros": true,
+   "ordenar": [
+    "Ordenar: padrão",
+    "Nome A–Z",
+    "Nome Z–A"
+   ]
+  },
+  "antes": [],
+  "criado": {"Criar produto": {"em": "cadastro-produtos", "s": "{Unidade}", "d": ["{NCM=Fiscal completo}|Falta NCM", "Produto"]}, "Criar categoria de produto": {"em": "cadastro-categorias-de-produtos", "op": "tela|cadastro-produtos|+ Novo ▾|Categoriaagrupa os produtos e peças", "s": "=0 produtos", "d": ["Categoria de produto"]}, "Criar estoque": {"em": "cadastro-estoques", "op": "tela|cadastro-produtos|+ Novo ▾|Estoqueum lugar com nome livre onde ficam produtos: depósito, carro, colaborador ou cliente", "s": "{Responsável}", "d": ["=0 produtos", "Estoque"]}},
+  "de": "ajustes.cadastros.produtos",
+  "meio": [
+   "<div style=\"display: flex; align-items: center; gap: var(--md-sys-space-12); flex-wrap: wrap; background: var(--fundo-selecionado); border-radius: var(--md-sys-shape-corner-small); padding: var(--md-sys-space-8) var(--md-sys-space-12); font-size: var(--md-sys-typescale-body-medium-size); color: var(--texto-principal);\">\n              <span style=\"font-size: var(--texto-tamanho-13); font-weight: 600; color: var(--acao-primaria);\">Sugestão</span><span style=\"flex: 1 1 0%; min-width: 0px;\">3 peças sem NCM</span>\n              <button style=\"cursor: pointer; font-family: inherit; font-size: var(--md-sys-typescale-label-large-size); font-weight: 700; color: var(--acao-primaria); background: none; border: 0px; padding: 0px;\">Preencher</button>\n            </div>"
+  ],
+  "corrigir": {}
+ }
+}

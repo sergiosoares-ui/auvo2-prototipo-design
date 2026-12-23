@@ -1,0 +1,56 @@
+{
+ "id": "cadastro-etapas-do-orcamento",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Sua operação"
+ ],
+ "fonte": "v142: Ajustes › Cadastro › Sua operação › Etapas do orçamento (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Sua operação",
+  "item": "Etapas do orçamento",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "Etapas do orçamento",
+    "n": "5",
+    "tela": "cadastro-etapas-do-orcamento"
+   }
+  ],
+  "topo": [
+   {
+    "t": "?",
+    "tipo": "ajuda"
+   },
+   {
+    "t": "Configurações",
+    "tipo": "sec"
+   },
+   {
+    "t": "+ Nova etapa do orçamento",
+    "tipo": "pri"
+   },
+   {
+    "t": "⋮",
+    "tipo": "mais"
+   }
+  ],
+  "tipo": "lista",
+  "barra": {
+   "busca": "Buscar",
+   "filtros": true,
+   "ordenar": [
+    "Ordenar: padrão",
+    "Nome A–Z",
+    "Nome Z–A"
+   ]
+  },
+  "antes": [],
+  "criado": {"s": "{Posição}", "d": ["{Movimenta estoque}"]},
+  "de": "ajustes.cadastros.etapas-do-orcamento",
+  "depois": []
+ }
+}

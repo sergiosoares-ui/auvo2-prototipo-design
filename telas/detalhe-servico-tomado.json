@@ -1,0 +1,117 @@
+{
+ "id": "detalhe-servico-tomado",
+ "objeto": "Serviço tomado",
+ "nome": "Serviço tomado #{cod}",
+ "buscaEm": [
+  "compras"
+ ],
+ "cartao": {
+  "grade": "44px 136px 0px minmax(0,1fr) 336px"
+ },
+ "_nota": "Página do serviço tomado (08/12/2026, D-72 e D-83 do PM do Financeiro; regra: regras/compras.feature, cenário «Página do serviço tomado: o que se edita e o que é só leitura»). Os blocos Cadastro do serviço tomado, Nota fiscal de serviço (NFS-e), Informações do serviço tomado, Parcelas, Valores e Arquivo usado na importação entram pelo motor/08m-financeiro-servico-tomado.js, com o dado de exemplo (fictício) de lá.",
+ "abas": [
+  "Resumo",
+  "Anexos",
+  "Atividades"
+ ],
+ "mais": [
+  {
+   "se": {
+    "origem": "manual"
+   },
+   "v": [
+    "Editar",
+    "Ver conta a pagar",
+    "Excluir"
+   ]
+  },
+  {
+   "se": {
+    "origem": "xml"
+   },
+   "v": [
+    "Editar",
+    "Ver conta a pagar",
+    "Baixar XML da nota",
+    "Excluir"
+   ]
+  },
+  {
+   "se": {
+    "origem": "pdf"
+   },
+   "v": [
+    "Editar",
+    "Ver conta a pagar",
+    "Baixar PDF da nota",
+    "Excluir"
+   ]
+  },
+  {
+   "se": {
+    "origem": "auto"
+   },
+   "v": [
+    "Editar",
+    "Ver conta a pagar",
+    "Baixar XML da nota",
+    "Baixar PDF da nota",
+    "Excluir"
+   ]
+  }
+ ],
+ "resumo": {
+  "principal": [
+   {
+    "tipo": "vinculos",
+    "itens": [
+     {
+      "r": "Fornecedor",
+      "v": "{sub}",
+      "rota": "#detalhe/fornecedor/{fornId}",
+      "se": {
+       "fornId": {
+        "vazio": false
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "apoio": [
+   {
+    "tipo": "atividades",
+    "titulo": "Últimas atividades",
+    "link": "Ver todas as atividades",
+    "itens": [
+     {
+      "t": "{ativT}",
+      "quem": "{ativQuem}"
+     }
+    ]
+   }
+  ]
+ },
+ "conteudo": {
+  "Anexos": [
+   {
+    "tipo": "lista",
+    "titulo": "Anexos",
+    "botao": "+ Anexar arquivo",
+    "itens": []
+   }
+  ],
+  "Atividades": [
+   {
+    "tipo": "atividades",
+    "titulo": "Atividades",
+    "itens": [
+     {
+      "t": "{ativT}",
+      "quem": "{ativQuem}"
+     }
+    ]
+   }
+  ]
+ }
+}

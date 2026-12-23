@@ -1,0 +1,219 @@
+{
+ "id": "ajustes-cadastro",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro"
+ ],
+ "fonte": "CFG-CAD (Desenho W, 02/12; opção C do estudo da /estudos de 27/11, aprovada em #1201-discovery-18): casca de cadastro abrindo no status de saúde; dado de exemplo (Simulado), gerado por lotes/cfg-cad-1202/gera-saude.mjs",
+ "ajustes": {
+  "tipo": "lista",
+  "lado": "Cadastro",
+  "grupo": "Saúde dos dados e das configurações",
+  "item": "Saúde dos dados e das configurações",
+  "topo": [
+   {
+    "t": "?",
+    "tipo": "ajuda"
+   }
+  ],
+  "barra": {
+   "busca": "Buscar em Cadastro",
+   "filtros": false,
+   "ordenar": []
+  },
+  "de": "ajustes.cadastros.saude",
+  "antes": [
+   "<div data-r122-linha=\"saude\" role=\"group\" aria-label=\"Indicadores da tela\" class=\"r122l\" data-ds=\"Linha de indicadores\" data-ds-variante=\"D3 Régua\" data-comp=\"P\"><section data-r122-i=\"0\" data-ds=\"Indicador visual\" class=\"r122k pai\" title=\"Cadastros e configurações por grupo\" data-r122-tipo=\"P1\"><span hidden=\"\"></span><div class=\"r122-cab\"><span class=\"r122-rot\"><span>Por grupo</span></span></div><div class=\"r122-num\"><b>56</b><span class=\"r122-uni\">cadastros e configurações</span><span class=\"r122-per\">em 10 grupos</span></div><div class=\"r122-corpo\"><ul class=\"r122-leg dupla\"><li><i style=\"background:var(--borda-secundaria)\"></i><span>Colaboradores</span><b>4</b></li><li><i style=\"background:var(--borda-secundaria)\"></i><span>Clientes e fornecedores</span><b>5</b></li><li><i style=\"background:var(--borda-secundaria)\"></i><span>Inventários e serviços</span><b>8</b></li><li><i style=\"background:var(--borda-secundaria)\"></i><span>Tarefas</span><b>6</b></li><li><i style=\"background:var(--borda-secundaria)\"></i><span>Atendimento</span><b>7</b></li><li><i style=\"background:var(--borda-secundaria)\"></i><span>Sua operação</span><b>3</b></li><li><i style=\"background:var(--borda-secundaria)\"></i><span>Financeiro</span><b>8</b></li><li><i style=\"background:var(--borda-secundaria)\"></i><span>Modelos</span><b>4</b></li><li><i style=\"background:var(--borda-secundaria)\"></i><span>Sua empresa</span><b>5</b></li><li><i style=\"background:var(--borda-secundaria)\"></i><span>Sistema</span><b>6</b></li></ul></div></section><section data-r122-i=\"1\" data-ds=\"Indicador visual\" class=\"r122k pai crit\" title=\"O que falta nos dados e nas configurações\" data-r122-tipo=\"P4\"><span hidden=\"\"></span><div class=\"r122-cab\"><span class=\"r122-rot\"><span>A corrigir</span></span></div><div class=\"r122-num\"><b>11</b><span class=\"r122-uni\">itens</span><span class=\"r122-per\">agora</span></div><div class=\"r122-hb\"><span>Trava a operação</span><div class=\"r122-graf\"><svg viewBox=\"0 0 200 6\" preserveAspectRatio=\"none\" style=\"height:6px\" aria-hidden=\"true\"><rect x=\"0\" width=\"72.73\" height=\"6\" rx=\"3\" style=\"fill:var(--risco-texto)\"></rect><rect x=\"74.73\" width=\"125.27\" height=\"6\" rx=\"3\" style=\"fill:var(--fundo-sutil)\"></rect></svg></div><b>4</b><span>Pede atenção</span><div class=\"r122-graf\"><svg viewBox=\"0 0 200 6\" preserveAspectRatio=\"none\" style=\"height:6px\" aria-hidden=\"true\"><rect x=\"0\" width=\"72.73\" height=\"6\" rx=\"3\" style=\"fill:var(--acao-primaria)\"></rect><rect x=\"74.73\" width=\"125.27\" height=\"6\" rx=\"3\" style=\"fill:var(--fundo-sutil)\"></rect></svg></div><b>4</b><span>A configurar</span><div class=\"r122-graf\"><svg viewBox=\"0 0 200 6\" preserveAspectRatio=\"none\" style=\"height:6px\" aria-hidden=\"true\"><rect x=\"0\" width=\"54.55\" height=\"6\" rx=\"3\" style=\"fill:var(--acao-primaria)\"></rect><rect x=\"56.55\" width=\"143.45\" height=\"6\" rx=\"3\" style=\"fill:var(--fundo-sutil)\"></rect></svg></div><b>3</b></div></section></div>"
+  ],
+  "corrigir": {
+   "Trava a operação": [
+    "Certificado digital da nota fiscal vencido",
+    "Banco do Brasil · 12345-6 desconectado",
+    "Canal do WhatsApp desconectado",
+    "2 clientes incompletos"
+   ],
+   "Pede atenção": [
+    "2 clientes duplicados",
+    "2 clientes sem WhatsApp",
+    "6 técnicos sem custo da hora",
+    "3 peças sem NCM"
+   ],
+   "A configurar": [
+    "Canal de e-mail não configurado",
+    "Custo da hora e do km no padrão da Auvo",
+    "Treinamentos: 7 de 13 passos"
+   ],
+   "_simulado": "dado de exemplo do estudo CFG-CAD (27/11), tirado do que o protótipo já mostra"
+  },
+  "dados": [
+   {
+    "titulo": "O que falta · 11",
+    "cols": [
+     "",
+     "Item",
+     "Situação",
+     "Ações"
+    ],
+    "grade": "28px minmax(0px, 1fr) minmax(120px, 180px) max-content",
+    "linhas": [
+     {
+      "t": "Certificado digital da nota fiscal vencido",
+      "s": "Brisa Norte · venceu em 08/10/2026 · sem ele nenhuma nota é emitida · Financeiro",
+      "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><text x=\"0\" y=\"24\" font-family=\"Material Symbols Rounded\" font-size=\"24\" fill=\"currentColor\" stroke=\"none\" style=\"letter-spacing:0;word-spacing:0;font-weight:400;font-style:normal;text-transform:none;font-feature-settings:'liga'\">warning</text></svg>",
+      "d": [
+       "Trava a operação"
+      ],
+      "acao": [
+       "Renovar",
+       ""
+      ],
+      "mais": false,
+      "vai": "#config-nota-fiscal?linha=Certificado%20digital"
+     },
+     {
+      "t": "Banco do Brasil · 12345-6 desconectado",
+      "s": "Há 3 dias · a conciliação e a baixa automática pararam · Financeiro",
+      "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><text x=\"0\" y=\"24\" font-family=\"Material Symbols Rounded\" font-size=\"24\" fill=\"currentColor\" stroke=\"none\" style=\"letter-spacing:0;word-spacing:0;font-weight:400;font-style:normal;text-transform:none;font-feature-settings:'liga'\">warning</text></svg>",
+      "d": [
+       "Trava a operação"
+      ],
+      "acao": [
+       "Conectar",
+       ""
+      ],
+      "mais": false,
+      "vai": "#conciliacao"
+     },
+     {
+      "t": "Canal do WhatsApp desconectado",
+      "s": "As mensagens dos clientes não chegam ao Atendimento · Atendimento",
+      "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><text x=\"0\" y=\"24\" font-family=\"Material Symbols Rounded\" font-size=\"24\" fill=\"currentColor\" stroke=\"none\" style=\"letter-spacing:0;word-spacing:0;font-weight:400;font-style:normal;text-transform:none;font-feature-settings:'liga'\">warning</text></svg>",
+      "d": [
+       "Trava a operação"
+      ],
+      "acao": [
+       "Reconectar",
+       ""
+      ],
+      "mais": false,
+      "vai": "#config-canal-do-whatsapp?linha=Conex%C3%A3o%20e%20licen%C3%A7as"
+     },
+     {
+      "t": "2 clientes incompletos",
+      "s": "CNPJ incompleto · trava a nota e a cobrança · Clientes e fornecedores",
+      "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><text x=\"0\" y=\"24\" font-family=\"Material Symbols Rounded\" font-size=\"24\" fill=\"currentColor\" stroke=\"none\" style=\"letter-spacing:0;word-spacing:0;font-weight:400;font-style:normal;text-transform:none;font-feature-settings:'liga'\">warning</text></svg>",
+      "d": [
+       "Trava a operação"
+      ],
+      "acao": [
+       "Corrigir",
+       ""
+      ],
+      "mais": false,
+      "vai": "#clientes?fil=Cadastro:Incompletos"
+     },
+     {
+      "t": "2 clientes duplicados",
+      "s": "Mesmo contato e telefone · dá para unificar · Clientes e fornecedores",
+      "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><text x=\"0\" y=\"24\" font-family=\"Material Symbols Rounded\" font-size=\"24\" fill=\"currentColor\" stroke=\"none\" style=\"letter-spacing:0;word-spacing:0;font-weight:400;font-style:normal;text-transform:none;font-feature-settings:'liga'\">warning</text></svg>",
+      "d": [
+       "Pede atenção"
+      ],
+      "acao": [
+       "Unificar",
+       ""
+      ],
+      "mais": false,
+      "vai": "#clientes?fil=Cadastro:Duplicados"
+     },
+     {
+      "t": "2 clientes sem WhatsApp",
+      "s": "Só telefone fixo · não recebem o aviso da visita · Clientes e fornecedores",
+      "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><text x=\"0\" y=\"24\" font-family=\"Material Symbols Rounded\" font-size=\"24\" fill=\"currentColor\" stroke=\"none\" style=\"letter-spacing:0;word-spacing:0;font-weight:400;font-style:normal;text-transform:none;font-feature-settings:'liga'\">warning</text></svg>",
+      "d": [
+       "Pede atenção"
+      ],
+      "acao": [
+       "Corrigir",
+       ""
+      ],
+      "mais": false,
+      "vai": "#clientes?fil=Cadastro:Sem%20WhatsApp"
+     },
+     {
+      "t": "6 técnicos sem custo da hora",
+      "s": "A margem da tarefa não é calculada sem ele · Colaboradores",
+      "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><text x=\"0\" y=\"24\" font-family=\"Material Symbols Rounded\" font-size=\"24\" fill=\"currentColor\" stroke=\"none\" style=\"letter-spacing:0;word-spacing:0;font-weight:400;font-style:normal;text-transform:none;font-feature-settings:'liga'\">warning</text></svg>",
+      "d": [
+       "Pede atenção"
+      ],
+      "acao": [
+       "Preencher",
+       ""
+      ],
+      "mais": false,
+      "vai": "#cadastro-colaboradores"
+     },
+     {
+      "t": "3 peças sem NCM",
+      "s": "A nota fiscal de produto pede o NCM · Inventários e serviços",
+      "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><text x=\"0\" y=\"24\" font-family=\"Material Symbols Rounded\" font-size=\"24\" fill=\"currentColor\" stroke=\"none\" style=\"letter-spacing:0;word-spacing:0;font-weight:400;font-style:normal;text-transform:none;font-feature-settings:'liga'\">warning</text></svg>",
+      "d": [
+       "Pede atenção"
+      ],
+      "acao": [
+       "Preencher",
+       ""
+      ],
+      "mais": false,
+      "vai": "#cadastro-produtos"
+     },
+     {
+      "t": "Canal de e-mail não configurado",
+      "s": "Os orçamentos e as faturas saem só pelo WhatsApp · Atendimento",
+      "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><text x=\"0\" y=\"24\" font-family=\"Material Symbols Rounded\" font-size=\"24\" fill=\"currentColor\" stroke=\"none\" style=\"letter-spacing:0;word-spacing:0;font-weight:400;font-style:normal;text-transform:none;font-feature-settings:'liga'\">warning</text></svg>",
+      "d": [
+       "A configurar"
+      ],
+      "acao": [
+       "Configurar",
+       ""
+      ],
+      "mais": false,
+      "vai": "#config-canal-de-e-mail"
+     },
+     {
+      "t": "Custo da hora e do km no padrão da Auvo",
+      "s": "O custeio e a margem saem calculados com o custo padrão da Auvo · Sua operação",
+      "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><text x=\"0\" y=\"24\" font-family=\"Material Symbols Rounded\" font-size=\"24\" fill=\"currentColor\" stroke=\"none\" style=\"letter-spacing:0;word-spacing:0;font-weight:400;font-style:normal;text-transform:none;font-feature-settings:'liga'\">warning</text></svg>",
+      "d": [
+       "A configurar"
+      ],
+      "acao": [
+       "Configurar",
+       ""
+      ],
+      "mais": false,
+      "vai": "#config-custos?linha=Custo%20da%20hora%20do%20t%C3%A9cnico"
+     },
+     {
+      "t": "Treinamentos: 7 de 13 passos",
+      "s": "6 obrigatórios, do CNPJ à primeira tarefa real · faltam 2 obrigatórios · Treinamentos",
+      "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><text x=\"0\" y=\"24\" font-family=\"Material Symbols Rounded\" font-size=\"24\" fill=\"currentColor\" stroke=\"none\" style=\"letter-spacing:0;word-spacing:0;font-weight:400;font-style:normal;text-transform:none;font-feature-settings:'liga'\">warning</text></svg>",
+      "d": [
+       "A configurar"
+      ],
+      "acao": [
+       "Continuar",
+       ""
+      ],
+      "mais": false,
+      "vai": "#onboarding"
+     }
+    ]
+   }
+  ]
+ }
+}

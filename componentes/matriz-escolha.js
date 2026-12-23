@@ -1,0 +1,14 @@
+/* Matriz de escolha (08/12, /ds-codigo; EST-DS-MATRIZ, opção A nas três, decidida pela Maira em 07/12, #1207-discovery-51 (1)): tipos nas linhas, canais nas colunas, uma Caixa de seleção (411:574) por célula, em grupos que
+   abrem e fecham (Acordeão da Lista, 411:1017), todos abertos no começo, com o cabeçalho repetido em cada grupo. O travado se diz por etiqueta ou cadeado, nunca só por cor. Estilo em ds/criar.css (.ds-matriz).
+   Uso: window.MatrizEscolha({ id, linha: 'Tipo', colunas: ['No sistema', …], grupos: [{ t, linhas: [{ k, t, etiqueta, cadeado, c: [{ on, base, trava }] }] }], fechados: { <índice>: 1 } }) devolve o HTML. on = como está;
+   base = o valor gravado (o atributo checked), para a aba saber se algo mudou. A caixa leva data-mz="<k>|<coluna>"; depois de pôr o HTML, MatrizEscolha.marca(raiz) acerta as que estão diferentes do gravado */
+(function () {
+  var e = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+  window.MatrizEscolha = function (o) { var cad = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><text x="0" y="24" font-family="Material Symbols Rounded" font-size="24" fill="currentColor">lock</text></svg>';
+    return o.grupos.map(function (g, i) { var id = o.id + '-g' + i, ab = !(o.fechados || {})[i];
+      return '<div class="ds-acordeao"><button type="button" class="ds-item" data-ds-acordeao="" data-mz-grupo="' + i + '" aria-expanded="' + ab + '" aria-controls="' + id + '"><span class="ds-item-texto">' + e(g.t) + '</span><span class="ms cr-seta" aria-hidden="true">expand_more</span></button><div id="' + id + '" class="ds-acordeao-corpo"' + (ab ? '' : ' hidden') + '>' +
+        '<table class="ds-matriz" data-ds="Matriz de escolha" aria-label="' + e(g.t) + '"><thead><tr><th scope="col">' + e(o.linha) + '</th>' + o.colunas.map(function (c) { return '<th scope="col">' + e(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        g.linhas.map(function (l) { return '<tr' + (l.cadeado ? ' data-mz-fora=""' : '') + '><th scope="row"><span>' + e(l.t) + '</span>' + (l.etiqueta ? ' <span class="ds-matriz-et" data-critico="">' + e(l.etiqueta) + '</span>' : '') + (l.cadeado ? ' <span class="ds-matriz-et">' + cad + e(l.cadeado) + '</span>' : '') + '</th>' +
+          l.c.map(function (c, j) { return '<td><label class="ds-matriz-cel"><input type="checkbox" data-mz="' + e(l.k + '|' + j) + '" data-mz-on="' + (c.on ? 1 : 0) + '" aria-label="' + e(l.t + ' · ' + o.colunas[j] + (l.etiqueta ? ' · ' + l.etiqueta : '') + (l.cadeado ? ' · ' + l.cadeado : '')) + '"' + (c.base ? ' checked' : '') + (c.trava ? ' disabled' : '') + '></label></td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div></div>'; }).join(''); };
+  window.MatrizEscolha.marca = function (r) { [].forEach.call(r.querySelectorAll('[data-mz-on]'), function (x) { x.checked = x.getAttribute('data-mz-on') === '1'; }); };
+})();

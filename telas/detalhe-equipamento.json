@@ -1,0 +1,72 @@
+{
+ "id": "detalhe-equipamento",
+ "objeto": "Equipamento",
+ "nome": "{_titulo}",
+ "buscaEm": [
+  "equipamentos"
+ ],
+ "cartao": {
+  "grade": "44px 120px 0px minmax(0,1fr) 96px"
+ },
+ "_nota": "Página de detalhe (3ª passada, 10/11). O conteúdo de cada item vem da cópia da v142 em dados.json › detalhe.paginas; o resumo abaixo só vale para item sem cópia.",
+ "abas": [
+  "Resumo",
+  "Anexos",
+  "Atividades"
+ ],
+ "resumo": {
+  "principal": [
+   {
+    "tipo": "vinculos",
+    "itens": []
+   }
+  ],
+  "apoio": [
+   {
+    "tipo": "atividades",
+    "titulo": "Últimas atividades",
+    "link": "Ver todas as atividades",
+    "itens": []
+   }
+  ]
+ },
+ "conteudo": {
+  "Anexos": [
+   {
+    "tipo": "lista",
+    "titulo": "Anexos",
+    "botao": "+ Anexar arquivo",
+    "itens": []
+   }
+  ],
+  "Atividades": [
+   {
+    "tipo": "atividades",
+    "titulo": "Atividades",
+    "itens": []
+   }
+  ]
+ },
+ "cadastro": {
+  "titulo": "Cadastro do equipamento",
+  "campos": [
+   {
+    "r": "Nome",
+    "v": "{titulo}"
+   },
+   {
+    "r": "Detalhe",
+    "v": "{sub}"
+   },
+   {
+    "curto": "Identificador"
+   },
+   {
+    "curto": "Garantia"
+   },
+   {
+    "curto": "Com quem está"
+   }
+  ]
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "id": "config-atendimento",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Atendimento"
+ ],
+ "fonte": "v142: Ajustes › Configurações › Atendimento › Atendimento (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Atendimento",
+  "item": "Atendimento",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "SLA da empresa",
+    "n": "3",
+    "tela": "config-sla-da-empresa"
+   },
+   {
+    "t": "Atendimento",
+    "n": "10",
+    "tela": "config-atendimento"
+   },
+   {
+    "t": "Canal do WhatsApp",
+    "n": "1",
+    "tela": "config-canal-do-whatsapp"
+   },
+   {
+    "t": "Canal de e-mail",
+    "n": "2",
+    "tela": "config-canal-de-e-mail"
+   }
+  ],
+  "topo": [],
+  "tipo": "config",
+  "de": "ajustes.config.atendimento",
+  "vai": {
+   "Status de ticket ›": "ajustes-cadastro"
+  },
+  "avisoChave": [
+   "Regra extra · Pausa o SLA: Aguardando",
+   "Regra extra · Pausa o SLA: Em atendimento",
+   "Regra extra · Pausa o SLA: Encaminhado",
+   "Encerrar o ticket quando a tarefa finaliza",
+   "O ticket Encaminhado volta para Em atendimento quando a tarefa dele finaliza"
+  ],
+  "editar": {
+   "Avisar ticket sem resposta": {
+    "tipo": "valor",
+    "un": "horas úteis",
+    "padrao": "4"
+   },
+   "Ticket sem resposta vira crítico": {
+    "tipo": "valor",
+    "un": "horas úteis",
+    "padrao": "12"
+   },
+   "Avisar garantia de equipamento a vencer": {
+    "tipo": "valor",
+    "un": "dias antes",
+    "padrao": "30 · 15 · 7"
+   },
+   "Saída do ticket quando a tarefa finaliza": {
+    "tipo": "escolha",
+    "opcoes": [
+     "Automática, com regra",
+     "Manual"
+    ],
+    "padrao": "Automática, com regra"
+   },
+   "Status aplicado quando a tarefa finaliza": {
+    "tipo": "escolha",
+    "opcoes": [
+     "Encerrado",
+     "Em atendimento"
+    ],
+    "padrao": "Encerrado"
+   }
+  },
+  "secoes": [
+   {
+    "t": "Prazos e garantia",
+    "linhas": [
+     "Avisar ticket sem resposta",
+     "Ticket sem resposta vira crítico",
+     "Avisar garantia de equipamento a vencer"
+    ]
+   },
+   {
+    "t": "Pausa do SLA",
+    "linhas": [
+     "Regra extra · Pausa o SLA: Aguardando",
+     "Regra extra · Pausa o SLA: Em atendimento",
+     "Regra extra · Pausa o SLA: Encaminhado"
+    ]
+   },
+   {
+    "t": "Quando a OS finaliza",
+    "linhas": [
+     "Saída do ticket quando a tarefa finaliza",
+     "Encerrar o ticket quando a tarefa finaliza",
+     "Status aplicado quando a tarefa finaliza",
+     "O ticket Encaminhado volta para Em atendimento quando a tarefa dele finaliza"
+    ]
+   },
+   {
+    "t": "Outras configurações",
+    "linhas": [
+     "Campos, horários, feriados e e-mail do atendimento"
+    ]
+   }
+  ],
+  "_v142": "MIG-AJUSTES-108 (/ds-codigo, 07/12; cadastro-config-dados-v2.js:140-143; config-atendimento.feature, ATE-8; #1029-discovery-24 (2)): na saída Manual aparece a volta do Encaminhado; fora dela, Encerrar o ticket; com ele ligado, Status aplicado",
+  "linhasMais": [
+   {
+    "depois": "Status aplicado quando a tarefa finaliza",
+    "linha": {
+     "k": "linha",
+     "t": "O ticket Encaminhado volta para Em atendimento quando a tarefa dele finaliza",
+     "txt": "Só na saída manual: a sua equipe confere com o cliente e encerra o ticket.",
+     "usado": "usado em Atendimento › Em atendimento",
+     "v": "Ligado",
+     "o": "Padrão Auvo",
+     "ctl": "on",
+     "vOn": "Ligado",
+     "vOff": "Desligado"
+    }
+   }
+  ],
+  "soSe": {
+   "Encerrar o ticket quando a tarefa finaliza": {
+    "linha": "Saída do ticket quando a tarefa finaliza",
+    "nao": "Manual"
+   },
+   "Status aplicado quando a tarefa finaliza": {
+    "linha": "Encerrar o ticket quando a tarefa finaliza",
+    "e": "Ligado"
+   },
+   "O ticket Encaminhado volta para Em atendimento quando a tarefa dele finaliza": {
+    "linha": "Saída do ticket quando a tarefa finaliza",
+    "e": "Manual"
+   }
+  }
+ }
+}

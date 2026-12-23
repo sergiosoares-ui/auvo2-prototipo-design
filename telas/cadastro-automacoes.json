@@ -1,0 +1,48 @@
+{
+ "id": "cadastro-automacoes",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": ["Configurações", "Cadastro", "Sistema"],
+ "fonte": "v142: Ajustes › Cadastro › Automações › Automações (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Sistema",
+  "item": "Automações",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "Automações",
+    "n": "",
+    "tela": "cadastro-automacoes"
+   }
+  ],
+  "topo": [
+   {
+    "t": "?",
+    "tipo": "ajuda"
+   },
+   {
+    "t": "+ Nova automação",
+    "tipo": "pri"
+   },
+   {
+    "t": "⋮",
+    "tipo": "mais"
+   }
+  ],
+  "tipo": "lista",
+  "barra": {
+   "busca": "Buscar",
+   "filtros": true,
+   "ordenar": [
+    "Ordenar: padrão",
+    "Nome A–Z",
+    "Nome Z–A"
+   ]
+  },
+  "antes": [],
+  "criado": {"s": "{Objeto} · {Quando o status muda para}", "d": [""]},
+  "de": "ajustes.cadastros.automacoes",
+  "depois": []
+ }
+}

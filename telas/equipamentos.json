@@ -1,0 +1,184 @@
+{
+ "id": "equipamentos",
+ "titulo": "Administração",
+ "item": "Equipamentos",
+ "menu": [
+  "Administração",
+  "Equipamentos"
+ ],
+ "novo": [
+  [
+   "Nova compra",
+   "Compra de um fornecedor; entra no estoque e gera a conta a pagar"
+  ],
+  [
+   "Novo produto",
+   "Item de estoque ou serviço vendido"
+  ],
+  [
+   "Novo equipamento",
+   "Aparelho do cliente, com histórico de manutenção"
+  ],
+  [
+   "Novo fornecedor",
+   "Empresa de quem você compra"
+  ]
+ ],
+ "nota": "Igual à v142 (Admin › Equipamentos). Dados em dados.json › admin.equipamentos (os 6 do cliente e os 7 da empresa), na ordem da v142. Na v142 os blocos Em funcionamento e Propriedade filtram os N primeiros da lista; aqui filtram pelo campo.",
+ "barra": {
+  "busca": "Buscar equipamento, série ou técnico",
+  "periodo": "01/10 – 31/10",
+  "periodoTexto": "Outubro, 01/10 – 31/10",
+  "textos": [
+   "Filtros",
+   "Agrupar por",
+   "Ordenar por"
+  ]
+ },
+ "fontes": [
+  {
+   "tipo": "equipamento",
+   "de": "admin.equipamentos"
+  }
+ ],
+ "tipos": {
+  "equipamento": {
+   "porItem": true,
+   "adm": true,
+   "objeto": "Equipamento",
+   "status": "{st}",
+   "cor": "{cor}",
+   "icone": "{icone}",
+   "grade": "44px 40px 152px minmax(0px,1fr) 96px 112px 36px 16px",
+   "titulo": "{titulo}",
+   "dica": "{titulo}",
+   "sub": [
+    {
+     "texto": "{sub}"
+    }
+   ],
+   "celulas": [
+    {
+     "se": {
+      "cel.0": {
+       "vazio": false
+      },
+      "cel.0.1": "OS prevista"
+     },
+     "v": "{cel.0.0}",
+     "r": "OS prevista",
+     "w": 96,
+     "tipo": "{cel.0.2}"
+    }
+   ],
+   "principal": "Abrir",
+   "mais": [
+    {
+     "se": {
+      "menu": "m0"
+     },
+     "v": [
+      "Editar",
+      "Comprar peças ↗",
+      "Adicionar lembrete",
+      "Excluir"
+     ]
+    },
+    {
+     "se": {
+      "menu": "m1"
+     },
+     "v": [
+      "Receber de volta",
+      "Imprimir etiqueta e QR",
+      "Editar",
+      "Adicionar lembrete",
+      "Excluir"
+     ]
+    },
+    {
+     "se": {
+      "menu": "m2"
+     },
+     "v": [
+      "Entregar",
+      "Imprimir etiqueta e QR",
+      "Editar",
+      "Adicionar lembrete",
+      "Excluir"
+     ]
+    }
+   ],
+   "aberto": {
+    "de": "ab"
+   }
+  }
+ },
+ "indicadores": {
+  "estilo": "admin",
+  "uni": [
+   "equipamento",
+   "equipamentos"
+  ],
+  "todas": {
+   "rotulo": "Todos",
+   "per": "agora",
+   "dica": "Equipamentos: {quebra}. Mostra a lista toda.",
+   "partes": [
+    {
+     "rotulo": "do cliente",
+     "onde": {
+      "propriedade": "Cliente"
+     },
+     "cor": "#5B45B0"
+    },
+    {
+     "rotulo": "da empresa",
+     "onde": {
+      "propriedade": "Empresa"
+     },
+     "cor": "#8E7BC9"
+    }
+   ]
+  },
+  "itens": [
+   {
+    "rotulo": "Ativo",
+    "onde": {
+     "emFuncionamento": true
+    },
+    "dica": "Ativo: clique para filtrar a lista; de novo, para desfazer.",
+    "icone": "admin-ind-ativo",
+    "rod": "de {n} · {pct}%"
+   },
+   {
+    "rotulo": "Manutenção vencida",
+    "onde": {
+     "manutVencida": true
+    },
+    "dica": "Manutenção vencida: clique para filtrar a lista; de novo, para desfazer.",
+    "icone": "admin-ind-crit",
+    "per": "agora",
+    "crit": true,
+    "rodCrit": "manutenção vencida"
+   },
+   {
+    "rotulo": "Propriedade do cliente",
+    "onde": {
+     "propriedade": "Cliente"
+    },
+    "dica": "Propriedade do cliente: clique para filtrar a lista; de novo, para desfazer.",
+    "rod": "de {n} · {pct}%"
+   },
+   {
+    "rotulo": "Propriedade da empresa",
+    "onde": {
+     "propriedade": "Empresa"
+    },
+    "dica": "Propriedade da empresa: clique para filtrar a lista; de novo, para desfazer.",
+    "rod": "de {n} · {pct}%"
+   }
+  ]
+ },
+ "filtrosDado": {"Status":{"ops":{"Ativo":"st=Ativo","Inativo":"st=Inativo","Garantia ou manutenção vencida":"manutVencida","Propriedade Cliente":"propriedade=Cliente","Propriedade Empresa":"propriedade=Empresa"}},"Cliente":{"de":"sub","troca":{"Da empresa":"Sem cliente · da empresa"}}}
+}

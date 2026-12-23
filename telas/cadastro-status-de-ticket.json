@@ -1,0 +1,66 @@
+{
+ "id": "cadastro-status-de-ticket",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Atendimento"
+ ],
+ "fonte": "v142: Ajustes › Cadastro › Atendimento › Status de ticket (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Atendimento",
+  "item": "Status de ticket",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "Status de ticket",
+    "n": "5",
+    "tela": "cadastro-status-de-ticket"
+   },
+   {
+    "t": "Tipos de solicitação",
+    "n": "3",
+    "tela": "cadastro-tipos-de-solicitacao"
+   },
+   {
+    "t": "Coluna do Kanban",
+    "n": "5",
+    "tela": "cadastro-coluna-do-kanban"
+   }
+  ],
+  "topo": [
+   {
+    "t": "?",
+    "tipo": "ajuda"
+   },
+   {
+    "t": "Configurações",
+    "tipo": "sec"
+   },
+   {
+    "t": "+ Novo status de ticket",
+    "tipo": "pri"
+   },
+   {
+    "t": "⋮",
+    "tipo": "mais"
+   }
+  ],
+  "tipo": "lista",
+  "barra": {
+   "busca": "Buscar",
+   "filtros": true,
+   "ordenar": [
+    "Ordenar: padrão",
+    "Nome A–Z",
+    "Nome Z–A"
+   ]
+  },
+  "antes": [],
+  "criado": {"s": "Ordem {Ordem}", "d": ["{Conta como}", "Criado pela conta"]},
+  "de": "ajustes.cadastros.status-de-ticket",
+  "depois": []
+ }
+}

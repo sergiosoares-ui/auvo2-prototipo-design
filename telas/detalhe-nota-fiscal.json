@@ -1,0 +1,105 @@
+{
+ "id": "detalhe-nota-fiscal",
+ "objeto": "Nota fiscal",
+ "nome": "{_titulo}",
+ "buscaEm": [
+  "notas-fiscais"
+ ],
+ "cartao": {
+  "grade": "44px 136px 0px minmax(0,1fr) 320px"
+ },
+ "_nota": "Página de detalhe da Nota fiscal (19/11, pedido 124158 da Maira: «O botão de abrir de todos os cards devem abrir a tela de detalhe daquele objeto, os cards no financeiro, nota fiscal nao esta acontecendo isso.»). Mesmo modelo das páginas do Financeiro (Fatura, A pagar, A receber): cartão do alto = o card da lista; abas Resumo, Anexos, Atividades. Sem cópia da v142 (não há Nota fiscal em detalhe-paginas.json): o Resumo é montado só com o dado do próprio item (dados.json › financeiro.notas), nada inventado. O bloco «Dados fiscais (exemplo)» saiu em 10/12/2026 (retorno da conferência das Notas fiscais, ponto 1; D-87): repetia o título, os Itens e os Totais, e o «Visualizar» da produção não o tem; o Resumo em leitura vem de json/sob-demanda/nota-detalhe.js.",
+ "abas": [
+  "Resumo",
+  "Anexos",
+  "Atividades"
+ ],
+ "resumo": {
+  "principal": [
+   {
+    "tipo": "vinculos",
+    "itens": [
+     {
+      "r": "Cliente",
+      "v": "{cli}"
+     },
+     {
+      "r": "Fatura",
+      "v": "{cels.2.v}",
+      "rota": "#detalhe/fatura/{cels.2.v}",
+      "se": {
+       "cels.2.r": "Fatura",
+       "faturas": {
+        "vazio": true
+       }
+      }
+     },
+     {
+      "r": "Faturas",
+      "v": "{faturas}",
+      "se": {
+       "faturas": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "r": "Nota substituta",
+      "v": "{substituta}",
+      "se": {
+       "substituta": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "r": "Outras notas da mesma fatura",
+      "v": "{outrasNotas}",
+      "se": {
+       "outrasNotas": {
+        "vazio": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "tipo": "campos",
+    "titulo": "Dados da nota fiscal",
+    "colunas": 3,
+    "campos": [
+     {
+      "r": "Pagamento da fatura",
+      "v": "{pag}"
+     }
+    ]
+   }
+  ],
+  "apoio": [
+   {
+    "tipo": "atividades",
+    "titulo": "Últimas atividades",
+    "link": "Ver todas as atividades",
+    "itens": []
+   }
+  ]
+ },
+ "conteudo": {
+  "Anexos": [
+   {
+    "tipo": "lista",
+    "titulo": "Anexos",
+    "botao": "+ Anexar arquivo",
+    "itens": []
+   }
+  ],
+  "Atividades": [
+   {
+    "tipo": "atividades",
+    "titulo": "Atividades",
+    "itens": []
+   }
+  ]
+ },
+ "_notaP6": "24/11 (HJ-4 p6, Maira envio 132656): Vínculos com «Faturas» (nota de duas ou mais faturas), «Nota substituta» e «Outras notas da mesma fatura», cada um só quando houver; o dado vem de lotes/hj4-2026-11-24/aplica-p6.mjs, aplicado pela /discovery no Mac."
+}

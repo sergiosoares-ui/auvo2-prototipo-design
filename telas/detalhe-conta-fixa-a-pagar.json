@@ -1,0 +1,48 @@
+{
+ "id": "detalhe-conta-fixa-a-pagar",
+ "objeto": "Conta fixa a pagar",
+ "nome": "{_titulo}",
+ "buscaEm": ["fluxo-de-caixa"],
+ "cartao": {
+  "grade": "44px 136px 0px minmax(0,1fr) 208px"
+ },
+ "_nota": "Página de detalhe (3ª passada, 10/11). O conteúdo de cada item vem da cópia da v142 em dados.json › detalhe.paginas; o resumo abaixo só vale para item sem cópia.",
+ "abas": [
+  "Resumo",
+  "Anexos",
+  "Atividades"
+ ],
+ "resumo": {
+  "principal": [
+   {
+    "tipo": "vinculos",
+    "itens": []
+   }
+  ],
+  "apoio": [
+   {
+    "tipo": "atividades",
+    "titulo": "Últimas atividades",
+    "link": "Ver todas as atividades",
+    "itens": []
+   }
+  ]
+ },
+ "conteudo": {
+  "Anexos": [
+   {
+    "tipo": "lista",
+    "titulo": "Anexos",
+    "botao": "+ Anexar arquivo",
+    "itens": []
+   }
+  ],
+  "Atividades": [
+   {
+    "tipo": "atividades",
+    "titulo": "Atividades",
+    "itens": []
+   }
+  ]
+ }
+}

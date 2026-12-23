@@ -1,0 +1,58 @@
+{
+ "id": "projetos",
+ "titulo": "Planos",
+ "item": "Projetos",
+ "menu": ["Planos", "Projetos"],
+ "nota": "Igual à v142 (Agenda › Operação › Projetos, v1-projetos-r109p.js). Base em dados.json › projetos; o que a v142 mostra e a base não tem (status da lista, alerta, ⋮, card aberto, período) em dados.json › operacao.projetos, pelo código do projeto.",
+
+ "barra": { "busca": "Buscar projeto, cliente ou responsável", "periodo": "01/10 – 31/10", "periodoTexto": "Outubro, 01/10 – 31/10",
+            "rotulos": { "filtro": "Filtros", "agrupar": "Agrupar por", "ordenar": "Ordenar por" } },
+
+ "fontes": [ { "tipo": "projeto", "de": "projetos" } ],
+ "ordenar": [ { "campo": "op.ordem", "valores": [0, 1, 2, 3, 4, 5, 6] } ],
+
+ "tipos": {
+  "projeto": {
+   "porItem": true,
+   "junta": { "de": "operacao.projetos", "campo": "cod" },
+   "filtro": { "op.noPeriodo": true },
+   "objeto": "Projeto", "status": "{op.st}",
+   "cor": [ { "se": { "op.st": "Atrasado" }, "v": "vermelho" }, { "se": { "op.st": "A Planejar" }, "v": "amarelo" }, { "se": { "op.st": "Em Andamento" }, "v": "azul" }, { "se": { "op.st": "Finalizado" }, "v": "verde" }, { "v": "cinza" } ],
+   "icone": [ { "se": { "op.st": "Atrasado" }, "v": "agenda-ponta-critica" }, { "se": { "op.st": "A Planejar" }, "v": "ponta-agenda" }, { "se": { "op.st": "Em Andamento" }, "v": "agenda-ponta-andamento" }, { "v": "st-concluida" } ],
+   "grade": "44px 136px minmax(0px,1fr) 352px 112px 36px 16px",
+   "etiquetas": "op.alertas", "etiquetasNoId": true,
+   "titulo": "Projeto {cod} · {titulo}",
+   "sub": [ { "texto": "{cliente} · {Contrato}" } ],
+   "celulas": [
+    { "v": "{Tarefas}", "r": "OS feitas", "w": 88, "tipo": "contagem" },
+    { "v": "{Período}", "r": "Período", "w": 120, "tipo": "data" },
+    { "v": "{resp}", "r": "Responsável", "w": 112, "tipo": "pessoa" }
+   ],
+   "principal": "Abrir",
+   "maisDe": "op.mais",
+   "aberto": { "de": "op.ab" },
+   "abertoTopo": [
+    { "v": "{Valor total|tira:^R. 0,00$}", "r": "Valor", "porCard": true },
+    { "v": "{resp|ou:—}", "r": "Responsável" },
+    { "v": "{OS feitas|ou:—}", "r": "OS feitas" }
+   ],
+   "abertoTopoNota": "28/11 PLV-2 (pedido da Maestro W, regra do lote: «Valor total» na linha de cima do card aberto de Projeto, só com valor): os mesmos três dados da PL-2 do planejamento.json (Maira, #1123-discovery-13 item 2: «(a) o card fica como está, e os três dados aparecem no card aberto»), que aqui faltavam; o Valor só no projeto com valor (R$ 0,00 conta como sem valor), com o lugar guardado (porCard, pedido 121338)."
+  }
+ },
+
+ "indicadores": {
+  "estilo": "operacao",
+  "campo": "op.st",
+  "quebra": ["Em Andamento", "Atrasado", "A Planejar", "Finalizado"],
+  "anel": [["Em Andamento", "#1D4ED8"], ["Atrasado", "#B91C1C"], ["A Planejar", "var(--status-amarelo)"], ["Finalizado", "#60606C"]],
+  "zero": "nenhum agora",
+  "todas": { "rotulo": "Todos", "uni": ["projeto", "projetos"], "per": "no período", "rod": [ { "st": "Em Andamento", "uni": ["em andamento", "em andamento"] } ],
+             "dica": "Projetos da lista: {quebra}. Mostra a lista toda, sem filtros." },
+  "itens": [
+   { "rotulo": "Em Andamento", "st": "Em Andamento", "icone": "agenda-ind-andamento", "cor": "#1D4ED8", "onde": { "op.st": "Em Andamento" }, "pessoa": "resp", "dica": "{rotulo}: {k} de {n}. Clique para filtrar a lista; de novo, para desfazer." },
+   { "rotulo": "Atrasado", "st": "Atrasado", "icone": "agenda-ind-atrasada", "crit": true, "onde": { "op.st": "Atrasado" }, "pessoa": "resp", "dica": "{rotulo}: {k} de {n}. Clique para filtrar a lista; de novo, para desfazer." },
+   { "rotulo": "A planejar", "st": "A Planejar", "icone": "op-ind-planejar", "cor": "var(--status-amarelo)", "onde": { "op.st": "A Planejar" }, "pessoa": "resp", "dica": "{rotulo}: {k} de {n}. Clique para filtrar a lista; de novo, para desfazer." },
+   { "rotulo": "Finalizado", "st": "Finalizado", "icone": "agenda-ind-finalizada", "cor": "#60606C", "onde": { "op.st": "Finalizado" }, "pessoa": "resp", "dica": "{rotulo}: {k} de {n}. Clique para filtrar a lista; de novo, para desfazer." }
+  ]
+ }
+}

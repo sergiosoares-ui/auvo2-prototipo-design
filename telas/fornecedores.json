@@ -1,0 +1,156 @@
+{
+ "id": "fornecedores",
+ "titulo": "Financeiro",
+ "item": "Fornecedores",
+ "menu": ["Financeiro", "Fornecedores"],
+ "novo": [
+  [
+   "Nova compra",
+   "Compra de um fornecedor; entra no estoque e gera a conta a pagar"
+  ],
+  [
+   "Novo produto",
+   "Item de estoque ou serviço vendido"
+  ],
+  [
+   "Novo equipamento",
+   "Aparelho do cliente, com histórico de manutenção"
+  ],
+  [
+   "Novo fornecedor",
+   "Empresa de quem você compra"
+  ]
+ ],
+ "nota": "Igual à v142 (Admin › Fornecedores). Dados em dados.json › admin.fornecedores. LOTE 9d (12/12, fornecedores.feature, «Achar o fornecedor»): filtrosDado dá ao Filtro avançado Nome, Cadastro (a Situação), Status, Categoria, Código externo, Telefone, E-mail, Endereço, Centro de custo (com «Sem centro de custo» e vários, separados por vírgula), Observação e Data de cadastro (de/até); busca:false tira o campo do «Filtrar por» da busca. Voltas do 9d (12/12): Código externo aceita vários, separados por vírgula (varios); Telefone compara pelos dígitos (digitos); no painel simples, «Cadastro» começa em «Todos» (sem filtro), como o «Selecione um status» da produção.",
+ "barra": {
+  "busca": "Buscar fornecedor, CPF/CNPJ, categoria, telefone, e-mail, código ou endereço",
+  "periodo": "01/10 – 31/10",
+  "periodoTexto": "Outubro, 01/10 – 31/10",
+  "textos": [
+   "Filtros",
+   "Agrupar por",
+   "Ordenar por"
+  ]
+ },
+ "fontes": [
+  {
+   "tipo": "fornecedor",
+   "de": "admin.fornecedores"
+  }
+ ],
+ "tipos": {
+  "fornecedor": {
+   "porItem": true,
+   "adm": true,
+   "objeto": "Fornecedor",
+   "status": "{st}",
+   "cor": "{cor}",
+   "icone": "{icone}",
+   "grade": "44px 152px 96px minmax(0px,1fr) 152px 112px 36px 16px",
+   "titulo": "{titulo}",
+   "dica": "{titulo}",
+   "sub": [
+    {
+     "texto": "{sub}"
+    }
+   ],
+   "celulas": [
+    {
+     "se": {
+      "doc": {
+       "vazio": false
+      }
+     },
+     "v": "{doc}",
+     "r": "CPF/CNPJ",
+     "w": 152
+    }
+   ],
+   "principal": "Abrir",
+   "mais": [
+    {
+     "se": {
+      "menu": "m0"
+     },
+     "v": [
+      "Nova compra",
+      "Adicionar lembrete",
+      "Editar",
+      "Excluir"
+     ]
+    }
+   ],
+   "aberto": {
+    "de": "ab"
+   },
+   "etiquetas": "alertas",
+   "semDe": true
+  }
+ },
+ "indicadores": {
+  "estilo": "admin",
+  "uni": [
+   "fornecedor",
+   "fornecedores"
+  ],
+  "todas": {
+   "rotulo": "Todos",
+   "per": "agora",
+   "dica": "Fornecedores: {quebra}. Mostra a lista toda.",
+   "partes": [
+    {
+     "rotulo": "com valor a pagar",
+     "onde": {
+      "grupo": "com valor a pagar"
+     },
+     "cor": "#5B45B0"
+    },
+    {
+     "rotulo": "em dia",
+     "onde": {
+      "grupo": "em dia"
+     },
+     "cor": "#8E7BC9"
+    }
+   ]
+  },
+  "itens": [
+   {
+    "rotulo": "Com valor a pagar",
+    "onde": {
+     "aPagar": true
+    },
+    "dica": "Com valor a pagar: clique para filtrar a lista; de novo, para desfazer.",
+    "per": "agora",
+    "rod": "de {n} · {pct}%"
+   },
+   {
+    "rotulo": "Sem compra há 30 dias",
+    "onde": {
+     "semCompra30": true
+    },
+    "dica": "Sem compra há 30 dias: clique para filtrar a lista; de novo, para desfazer.",
+    "per": "agora",
+    "rod": "sem compra há 30 dias ou mais"
+   },
+   {
+    "rotulo": "Comprado no ano",
+    "numHtml": "<small>R$</small>33,8 mil",
+    "per": "em 2026",
+    "rod": "compras do ano",
+    "dica": "Comprado no ano: os fornecedores com compra no ano. Clique para filtrar a lista; de novo, para desfazer.",
+    "onde": {
+     "titulo": {
+      "em": [
+       "Elétrica Ponto Certo",
+       "Frio Sul",
+       "Posto Rota 116",
+       "Refrigás Distribuidora"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "filtrosDado": {"Nome":{"de":"titulo","busca":false},"Cadastro":{"ops":{"Ativos":"st=Ativo","Inativos":"st=Inativo","Todos":"!st=_"}},"Status":{"ops":{"Com valor a pagar":"aPagar","Sem compra há 30 dias":"semCompra30"}},"Categoria":{"de":"sub","sep":" · "},"Código externo":{"de":"ext","busca":false,"varios":true},"Telefone":{"de":"tel","sep":" · ","busca":false,"digitos":true},"E-mail":{"de":"email","sep":" · ","busca":false},"Endereço":{"de":"end","busca":false},"Centro de custo":{"de":"cc","vazio":"Sem centro de custo","varios":true},"Observação":{"de":"obs","busca":false},"Data de cadastro":{"de":"cad","data":true,"busca":false}}
+}

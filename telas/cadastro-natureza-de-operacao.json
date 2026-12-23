@@ -1,0 +1,73 @@
+{
+ "id": "cadastro-natureza-de-operacao",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Financeiro"
+ ],
+ "fonte": "v142: Ajustes › Cadastro › Tarefas › Natureza de operação (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "icLinha": "@ajustes.icLinha",
+  "_icLinha": "o ícone das linhas, uma vez só (estava repetido em cada linha do dados.json, que pesa no primeiro carregamento; D-149, como a D-146 parte 4); quem põe nas linhas é o motor (10r-produto-lista, ajLista)",
+  "lado": "Cadastro",
+  "grupo": "Financeiro",
+  "item": "Natureza de operação",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "Contas bancárias",
+    "n": "3",
+    "tela": "cadastro-contas-bancarias"
+   },
+   {
+    "t": "Serviços e produtos fiscais",
+    "n": "2",
+    "tela": "cadastro-servicos-e-produtos-fiscais"
+   },
+   {
+    "t": "Nota fiscal em passos",
+    "n": "5",
+    "tela": "cadastro-nota-fiscal-em-passos"
+   },
+   {
+    "t": "Natureza de operação",
+    "n": "3",
+    "tela": "cadastro-natureza-de-operacao"
+   }
+  ],
+  "topo": [
+   {
+    "t": "?",
+    "tipo": "ajuda"
+   },
+   {
+    "t": "Configurações",
+    "tipo": "sec"
+   },
+   {
+    "t": "+ Nova natureza de operação",
+    "tipo": "pri"
+   },
+   {
+    "t": "⋮",
+    "tipo": "mais"
+   }
+  ],
+  "tipo": "lista",
+  "barra": {
+   "busca": "Buscar",
+   "filtros": true,
+   "ordenar": [
+    "Ordenar: padrão",
+    "Nome A–Z",
+    "Nome Z–A"
+   ]
+  },
+  "antes": [],
+  "criado": {"t": "{Descrição}", "s": "{Tipo de nota}", "d": [""]},
+  "de": "ajustes.cadastros.natureza-de-operacao",
+  "depois": []
+ }
+}

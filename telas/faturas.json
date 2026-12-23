@@ -1,0 +1,292 @@
+{
+ "id": "faturas",
+ "titulo": "Financeiro",
+ "item": "Faturas",
+ "menu": [
+  "Financeiro",
+  "Faturas"
+ ],
+ "nota": "Igual à v142 (Financeiro › Faturas): faixa do Fluxo de caixa, 4 indicadores (o 4º, «Sem cobrança», pela NV-9 de 16/11), agrupado por contrato, seleção com barra de lote. Dados em dados.json › financeiro.faturas.",
+ "fontes": [
+  {
+   "tipo": "fatura",
+   "de": "financeiro.faturas"
+  }
+ ],
+ "tipos": {
+  "fatura": {
+   "porItem": true,
+   "objeto": "{obj}",
+   "status": "{st}",
+   "cor": "{cor}",
+   "icone": "{icone}",
+   "grade": "44px 152px minmax(0px,1fr) 320px 112px 36px 16px",
+   "titulo": "{titulo}",
+   "dica": "{titulo}",
+   "sub": [
+    {
+     "texto": "{cli}",
+     "link": true
+    }
+   ],
+   "celulas": [
+    {
+     "v": "{cels.0.v}",
+     "r": [
+      {
+       "se": {
+        "cels.0.r": "Aberta há"
+       },
+       "v": "Aberta há"
+      },
+      {
+       "se": {
+        "cels.0.r": "Finalizada em"
+       },
+       "v": "Finalizada em"
+      },
+      {
+       "se": {
+        "cels.0.r": "Venceu há"
+       },
+       "v": "Venceu há"
+      },
+      {
+       "se": {
+        "cels.0.r": "Erro em"
+       },
+       "v": "Erro em"
+      },
+      {
+       "se": {
+        "cels.0.r": "Fecha em"
+       },
+       "v": "Fecha em"
+      },
+      {
+       "se": {
+        "cels.0.r": "Vence em"
+       },
+       "v": "Vence em"
+      },
+      {
+       "se": {
+        "cels.0.r": "Rejeitada em"
+       },
+       "v": "Rejeitada em"
+      },
+      {
+       "se": {
+        "cels.0.r": "Erro na nota"
+       },
+       "v": "Erro na nota"
+      },
+      {
+       "se": {
+        "cels.0.r": "Recebida em"
+       },
+       "v": "Recebida em"
+      }
+     ],
+     "w": 96,
+     "tipo": "{cels.0.tipo}"
+    },
+    {
+     "se": {
+      "cels.1.r": "Motivo"
+     },
+     "v": "{cels.1.v}",
+     "r": "Motivo",
+     "w": 96,
+     "tipo": "{cels.1.tipo}"
+    },
+    {
+     "se": {
+      "cels.2.r": "Valor"
+     },
+     "v": "{cels.2.v}",
+     "r": "Valor",
+     "w": 96,
+     "tipo": "{cels.2.tipo}"
+    }
+   ],
+   "principal": "Abrir",
+   "mais": [],
+   "de": {
+    "mais": "mais",
+    "aberto": "ab"
+   },
+   "aberto": {},
+   "etiquetas": "alertas",
+   "etiquetasNoId": true,
+   "etiquetasFora": [
+    "Sem envio há 6 dias"
+   ]
+  }
+ },
+ "fin": {
+  "linha": {
+   "id": "faturas",
+   "blocos": [
+    {
+     "estilo": "anel",
+     "rotulo": "Todas",
+     "todas": true,
+     "n": 10,
+     "uni": "faturas",
+     "per": "agora",
+     "rod": "4 em aberto · 1 sem cobrança · 1 erro · 1 envio atrasado · 3 cobrança enviada",
+     "dica": "Faturas por status: Em aberto 4, Sem cobrança 1, Erro 1, Envio Atrasado 1, Cobrança Enviada 3. Abre a lista de faturas.",
+     "vai": "faturas",
+     "anel": [
+      [
+       4,
+       "var(--status-amarelo)"
+      ],
+      [
+       1,
+       "#B91C1C"
+      ],
+      [
+       1,
+       "#B91C1C"
+      ],
+      [
+       1,
+       "#B91C1C"
+      ],
+      [
+       3,
+       "#15803D"
+      ]
+     ]
+    },
+    {
+     "estilo": "anel",
+     "rotulo": "Status das notas fiscais",
+     "n": 7,
+     "uni": "notas",
+     "per": "no mês",
+     "rod": "4 enviadas · 1 com erro · 2 a emitir",
+     "pct": "57%",
+     "dica": "Faturas cuja nota pede ação: nota com erro ou ainda a emitir. Clique para filtrar a lista; de novo, para desfazer.",
+     "anel": [
+      [
+       4,
+       "#15803D"
+      ],
+      [
+       1,
+       "#B91C1C"
+      ],
+      [
+       2,
+       "var(--status-amarelo)"
+      ]
+     ],
+     "onde": {
+      "id": {
+       "em": [
+        "F-1190",
+        "F-1180",
+        "F-1181",
+        "FO-10",
+        "AF-9927",
+        "AF-9925"
+       ]
+      }
+     }
+    },
+    {
+     "estilo": "barra",
+     "rotulo": "Notas com erro",
+     "n": 1,
+     "uni": "fatura",
+     "per": "agora",
+     "rodCrit": "1 com erro",
+     "crit": true,
+     "dica": "Faturas com a nota fiscal com erro. Abre a lista de faturas.",
+     "barra": [
+      [
+       1,
+       "#B91C1C"
+      ],
+      [
+       9,
+       "#EEECE7"
+      ]
+     ],
+     "onde": {
+      "st": {
+       "em": [
+        "Erro"
+       ]
+      }
+     }
+    },
+    {
+     "estilo": "barra",
+     "rotulo": "Sem cobrança",
+     "n": 1,
+     "uni": "fatura",
+     "per": "agora",
+     "rodCrit": "1 sem cobrança",
+     "crit": true,
+     "dica": "Faturas criadas sem cobrança. A OS finalizada e o orçamento aprovado sem fatura ficam «Em aberto» até alguém faturar (D-152). Filtra a lista; o segundo clique desfaz.",
+     "barra": [
+      [
+       1,
+       "#B91C1C"
+      ],
+      [
+       9,
+       "#EEECE7"
+      ]
+     ],
+     "onde": {
+      "st": {
+       "em": [
+        "Sem cobrança"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "titulo": {
+   "texto": "A receber · faturas e serviços a cobrar"
+  },
+  "barra": {
+   "busca": "Buscar fatura, cliente, CPF/CNPJ ou números separados por vírgula",
+   "agrupar": [
+    "Sem agrupar",
+    "Cliente",
+    "Status"
+   ],
+   "ordenar": [
+    "Criação (mais recente)",
+    "Data",
+    "Cliente",
+    "Valor",
+    "Alfabética"
+   ],
+   "rotulos": true
+  },
+  "lote": {
+   "uni": [
+    "fatura selecionada",
+    "faturas selecionadas"
+   ],
+   "botoes": [
+    "Emitir nota",
+    "Enviar",
+    "Gerar boleto",
+    "Baixar PDF",
+    "Cancelar cobranças",
+    "Excluir",
+    "Vincular",
+    "Limpar"
+   ]
+  }
+ }
+}

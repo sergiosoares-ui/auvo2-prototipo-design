@@ -1,0 +1,54 @@
+/* EQ-ABA (Desenho W, 26/11; achado da W2 no MIG-LOTE E; decisão da Maestro W): a aba EQ-016 (Cadastrar PMOC · equipamentos e questionário)
+   abria com o corpo cru, porque as regras dela no ds/acoes-1.css e acoes-2.css estão depois de seletores quebrados e o navegador não as aplica
+   (medida em #1126-desenho-w-17). Aqui, SÓ as regras que o corpo dela usa, copiadas do original intacto (ds-fonte/v142.css), presas à
+   própria aba ([data-aba-eq016], marcada na captura telas/acoes/acoes-EQ.json). Cores e sombra pelos tokens do DS (sem as reservas #hex da v142, que o guardião do DS acusa; a sombra da lista usa --sombra-2). Nenhuma outra aba muda; os 28 seletores quebrados ficam (decisão:
+   tirar as regras mortas, #1125-discovery-60). */
+#acx-camada [data-aba-eq016] .v1a-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--md-sys-space-12); }
+#acx-camada [data-aba-eq016] .v1a-grid .larga { grid-column: 1 / -1; }
+#acx-camada [data-aba-eq016] .v1a-c { display: flex; flex-direction: column; gap: var(--md-sys-space-4); min-width: 0px; }
+#acx-camada [data-aba-eq016] .v1a-c > label, #acx-camada [data-aba-eq016] .v1a-c > .l { font-size: var(--md-sys-typescale-label-medium-size); font-weight: 600; color: var(--texto-principal); }
+#acx-camada [data-aba-eq016] .v1a-c input, #acx-camada [data-aba-eq016] .v1a-c select, #acx-camada [data-aba-eq016] .v1a-c textarea { height: 38px; border: 1px solid var(--borda-campo); border-radius: var(--md-sys-shape-corner-small); padding: 0 var(--md-sys-space-12); font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: var(--md-sys-typescale-body-medium-size); color: var(--texto-principal); background: var(--fundo-superficie); min-width: 0px; box-sizing: border-box; width: 100%; }
+#acx-camada [data-aba-eq016] .v1a-c textarea { height: 72px; padding: var(--md-sys-space-8) var(--md-sys-space-12); resize: vertical; }
+#acx-camada [data-aba-eq016] .v1a-c input:focus, #acx-camada [data-aba-eq016] .v1a-c select:focus, #acx-camada [data-aba-eq016] .v1a-c textarea:focus { outline: 2px solid var(--borda-foco); outline-offset: 0px; }
+#acx-camada [data-aba-eq016] .v1a-c input[readonly] { background: var(--fundo-sutil); color: var(--texto-secundario); }
+#acx-camada [data-aba-eq016] .v1a-c .aj { font-size: var(--md-sys-typescale-body-small-size); color: var(--texto-terciario); }
+#acx-camada [data-aba-eq016] .v1a-tg { display: flex; align-items: flex-start; gap: 10px; font-size: var(--md-sys-typescale-body-medium-size); cursor: pointer; line-height: 1.35; }
+#acx-camada [data-aba-eq016] .v1a-tg input { appearance: none; flex: 0 0 auto; width: 34px; height: 20px; border-radius: var(--md-sys-shape-corner-full); background: var(--borda-campo); position: relative; cursor: pointer; margin: 0px; transition: background 0.15s; }
+#acx-camada [data-aba-eq016] .v1a-tg input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--fundo-superficie); transition: left 0.15s; }
+#acx-camada [data-aba-eq016] .v1a-tg input:checked { background: var(--acao-primaria); }
+#acx-camada [data-aba-eq016] .v1a-tg input:checked::after { left: 16px; }
+#acx-camada [data-aba-eq016] .v1a-tg small { display: block; font-size: var(--md-sys-typescale-body-small-size); color: var(--texto-terciario); }
+#acx-camada [data-aba-eq016] .v1a-tab { width: 100%; border-collapse: collapse; font-size: var(--md-sys-typescale-body-medium-size); }
+#acx-camada [data-aba-eq016] .v1a-tab th { text-align: left; font-size: var(--md-sys-typescale-label-medium-size); font-weight: 600; color: var(--texto-secundario); padding: var(--md-sys-space-8) var(--md-sys-space-8); border-bottom: 1px solid var(--borda-linha); }
+#acx-camada [data-aba-eq016] .v1a-tab td { padding: var(--md-sys-space-8) var(--md-sys-space-8); border-bottom: 1px solid var(--borda-linha); vertical-align: top; }
+#acx-camada [data-aba-eq016] .v1a-lnk { border: 0px; background: none; padding: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: var(--md-sys-typescale-label-large-size); font-weight: 600; color: var(--texto-link); cursor: pointer; text-align: left; }
+#acx-camada [data-aba-eq016] .v1a-lnk:hover { text-decoration: underline; }
+#acx-camada [data-aba-eq016] .v1a-sbtn { height: 36px; padding: 0 var(--md-sys-space-12); border-radius: var(--md-sys-shape-corner-extra-small-increased); border: 1px solid var(--borda-secundaria); background: var(--fundo-superficie); color: var(--acao-primaria); font: 600 13px Inter, system-ui, sans-serif; cursor: pointer; align-self: flex-start; }
+#acx-camada [data-aba-eq016] .v1a-sbtn:hover { background: var(--fundo-selecionado); }
+#acx-camada [data-aba-eq016] .v1a-grp { border: 1px solid var(--borda-linha); border-radius: 10px; }
+#acx-camada [data-aba-eq016] .v1a-grp > summary { list-style: none; cursor: pointer; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: var(--md-sys-typescale-label-large-size); font-weight: 600; }
+#acx-camada [data-aba-eq016] .v1a-grp > summary::-webkit-details-marker { display: none; }
+#acx-camada [data-aba-eq016] .v1a-grp > summary small { font-weight: 500; color: var(--texto-terciario); font-size: var(--md-sys-typescale-body-small-size); }
+#acx-camada [data-aba-eq016] .v1a-grp > div { padding: var(--md-sys-space-2) var(--md-sys-space-12) var(--md-sys-space-12); display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+#acx-camada [data-aba-eq016] .v1a-passos { display: flex; gap: 6px; font-size: var(--md-sys-typescale-body-small-size); color: var(--texto-terciario); }
+#acx-camada [data-aba-eq016] .v1a-passos span { flex: 1 1 0%; border-top: 3px solid var(--borda-linha); padding-top: var(--md-sys-space-4); }
+#acx-camada [data-aba-eq016] .v1a-passos span.on { border-color: var(--acao-primaria); color: var(--texto-principal); font-weight: 600; }
+@media (max-width: 700px) {#acx-camada [data-aba-eq016] .v1a-grid, #acx-camada [data-aba-eq016] .v1a-grp > div { grid-template-columns: 1fr; }}
+#acx-camada [data-aba-eq016] .v1b-novo[hidden], #acx-camada [data-aba-eq016] .v1b-lista[hidden] { display: none !important; }
+#acx-camada [data-aba-eq016] .v1b { position: relative; }
+#acx-camada [data-aba-eq016] .v1b-lista { position: absolute; left: 0px; right: 0px; top: 100%; margin: var(--md-sys-space-4) 0 0; padding: var(--md-sys-space-4) 0; list-style: none; background: var(--fundo-superficie); border: 1px solid var(--borda-campo); border-radius: var(--md-sys-shape-corner-small); box-shadow: var(--sombra-2); z-index: 5; max-height: 260px; overflow: auto; }
+#acx-camada [data-aba-eq016] .v1b-novo { margin-top: var(--md-sys-space-8); border: 1px solid var(--borda-secundaria); border-radius: var(--md-sys-shape-corner-small); padding: var(--md-sys-space-12); display: flex; flex-direction: column; gap: var(--md-sys-space-8); background: var(--fundo-app); }
+#acx-camada [data-aba-eq016] .v1r113-dt { flex-shrink: 1; cursor: pointer; font-family: inherit; font-size: var(--md-sys-typescale-body-medium-size); color: var(--texto-principal); background: var(--fundo-superficie); border: 1px solid var(--borda-campo); border-radius: var(--md-sys-shape-corner-extra-small-increased); height: 36px; padding: 0px 10px; display: inline-flex; align-items: center; gap: var(--md-sys-space-8); text-align: left; box-sizing: border-box; min-width: 132px; max-width: 100%; white-space: nowrap; }
+#acx-camada [data-aba-eq016] .v1r113-dt:disabled { cursor: not-allowed; opacity: var(--md-sys-state-disabled-content-opacity); }
+#acx-camada [data-aba-eq016] .v1r113-dt:focus-visible { outline: 2px solid var(--borda-foco,var(--acao-primaria)); outline-offset: 1px; }
+#acx-camada [data-aba-eq016] .v1r113-dt svg { flex: 0 0 auto; color: var(--texto-secundario); }
+#acx-camada [data-aba-eq016] .afx-in { height: 32px; border: 1px solid var(--borda-campo); border-radius: var(--md-sys-shape-corner-small); padding: 0px 10px; font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: var(--md-sys-typescale-body-medium-size); color: var(--texto-principal); background: var(--fundo-superficie); min-width: 0px; }
+#acx-camada [data-aba-eq016] .afx-in:focus { outline: 2px solid var(--borda-foco); outline-offset: 1px; }
+#acx-camada [data-aba-eq016] .afx-bt { cursor: pointer; height: var(--md-sys-control-height-small); padding: 0 var(--md-sys-space-12); border-radius: var(--md-sys-shape-corner-small); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: var(--md-sys-typescale-label-large-size); font-weight: 600; border: 1px solid var(--borda-campo); background: var(--fundo-superficie); color: var(--texto-principal); white-space: nowrap; }
+#acx-camada [data-aba-eq016] .afx-linha { display: flex; gap: var(--md-sys-space-8); flex-wrap: wrap; align-items: center; }
+#acx-camada [data-aba-eq016] .afx-massa { display: flex; flex-direction: column; gap: var(--md-sys-space-8); border: 1px solid var(--borda-linha); border-radius: 10px; padding: 10px 12px; margin: var(--md-sys-space-8) 0; }
+#acx-camada [data-aba-eq016] .afx-massa b { font-size: var(--md-sys-typescale-body-medium-size); }
+#acx-camada [data-aba-eq016] .afx-massa label { display: flex; flex-direction: column; gap: var(--md-sys-space-4); font-size: var(--md-sys-typescale-body-small-size); color: var(--texto-secundario); }
+#acx-camada [data-aba-eq016] [data-v1r113-oculto] { display: none !important; }
+/* volta da Revisão W (#1126-desenho-revisao-11): as notas .at-melh (código interno: «v1 · EQ-016 · …», «Onde fica: …», «… · a confirmar») a v142 escondia (.v142-body:not(.v1-conferencia) .at-melh); a do acoes-1.css nunca vale («#acx-camada body…») */
+#acx-camada [data-aba-eq016] .at-melh { display: none !important; }

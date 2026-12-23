@@ -1,0 +1,70 @@
+{
+ "id": "detalhe-produto",
+ "objeto": "Produto",
+ "nome": "{_titulo}",
+ "buscaEm": [
+  "produtos"
+ ],
+ "cartao": {
+  "grade": "44px 120px 0px minmax(0,1fr) 208px"
+ },
+ "_nota": "Página de detalhe (3ª passada, 10/11). O conteúdo de cada item vem da cópia da v142 em dados.json › detalhe.paginas; o resumo abaixo só vale para item sem cópia.",
+ "abas": [
+  "Resumo",
+  "Anexos",
+  "Atividades"
+ ],
+ "resumo": {
+  "principal": [
+   {
+    "tipo": "vinculos",
+    "itens": []
+   }
+  ],
+  "apoio": [
+   {
+    "tipo": "atividades",
+    "titulo": "Últimas atividades",
+    "link": "Ver todas as atividades",
+    "itens": []
+   }
+  ]
+ },
+ "conteudo": {
+  "Anexos": [
+   {
+    "tipo": "lista",
+    "titulo": "Anexos",
+    "botao": "+ Anexar arquivo",
+    "itens": []
+   }
+  ],
+  "Atividades": [
+   {
+    "tipo": "atividades",
+    "titulo": "Atividades",
+    "itens": []
+   }
+  ]
+ },
+ "cadastro": {
+  "titulo": "Cadastro do produto",
+  "campos": [
+   {
+    "r": "Nome",
+    "v": "{titulo}"
+   },
+   {
+    "r": "Código",
+    "v": "{cel.1.0}"
+   },
+   {
+    "curto": "Preço de venda"
+   },
+   {
+    "curto": "Estoque mínimo"
+   }
+  ],
+  "_leia": "14/12 (correção dos achados livres do Service, Cad #5 e Cad #31; o Editar tem os campos do Novo: clientes.feature «Criar o cliente» e «Quem é», colaboradores.feature, produtos.feature; telas/criar.json): os campos do bloco são os do Novo, com os rótulos dele («Nome fantasia», não «Nome»); o que o dado de exemplo não tem fica «—». Saíram «Detalhe» (a linha de baixo do card, que junta dois campos) e «Cliente desde» (data de cadastro, que não se edita). O formulário do Editar, com os controles de cada campo, é o comum (motor/11-detalhe-editar.js), pedido ao PM de DS."
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "id": "cadastro-contas-bancarias",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Financeiro"
+ ],
+ "fonte": "v142: Ajustes › Cadastro › Financeiro › Contas bancárias (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "icLinha": "@ajustes.icLinha",
+  "_icLinha": "o ícone das linhas, uma vez só (estava repetido em cada linha do dados.json, que pesa no primeiro carregamento; D-149, como a D-146 parte 4); quem põe nas linhas é o motor (10r-produto-lista, ajLista)",
+  "lado": "Cadastro",
+  "grupo": "Financeiro",
+  "item": "Contas bancárias",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "Contas bancárias",
+    "n": "3",
+    "tela": "cadastro-contas-bancarias"
+   },
+   {
+    "t": "Serviços e produtos fiscais",
+    "n": "2",
+    "tela": "cadastro-servicos-e-produtos-fiscais"
+   },
+   {
+    "t": "Nota fiscal em passos",
+    "n": "5",
+    "tela": "cadastro-nota-fiscal-em-passos"
+   },
+   {
+    "t": "Natureza de operação",
+    "n": "3",
+    "tela": "cadastro-natureza-de-operacao"
+   }
+  ],
+  "topo": [
+   {
+    "t": "?",
+    "tipo": "ajuda"
+   },
+   {
+    "t": "Configurações",
+    "tipo": "sec"
+   },
+   {
+    "t": "+ Nova conta bancária",
+    "tipo": "pri"
+   },
+   {
+    "t": "⋮",
+    "tipo": "mais"
+   }
+  ],
+  "tipo": "lista",
+  "barra": {
+   "busca": "Buscar descrição, tipo de conta ou saldo",
+   "filtros": true,
+   "ordenar": [
+    "Ordenar: padrão",
+    "Descrição A–Z",
+    "Descrição Z–A",
+    "Tipo de conta",
+    "Saldo no Auvo"
+   ]
+  },
+  "antes": [],
+  "criado": {"t": "{Descrição}", "s": "{Tipo}", "d": ["", "{Tipo}", "", "", "", "{Saldo inicial da conta}|R$ 0,00"], "aviso": "Conta adicionada com sucesso!"},
+  "de": "ajustes.cadastros.contas-bancarias",
+  "depois": []
+ }
+}

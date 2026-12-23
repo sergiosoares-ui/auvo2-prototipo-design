@@ -1,0 +1,66 @@
+{
+ "id": "cadastro-coluna-do-kanban",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Atendimento"
+ ],
+ "fonte": "[PROVISÓRIO RB-112] Colunas livres do Quadro (Kanban): cadastro próprio, separado dos status do ticket, como o AuvoDesk legado. A /objeto firma o modelo (op.col no ticket, cadastro, automações).",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Atendimento",
+  "item": "Coluna do Kanban",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "Status de ticket",
+    "n": "5",
+    "tela": "cadastro-status-de-ticket"
+   },
+   {
+    "t": "Tipos de solicitação",
+    "n": "3",
+    "tela": "cadastro-tipos-de-solicitacao"
+   },
+   {
+    "t": "Coluna do Kanban",
+    "n": "5",
+    "tela": "cadastro-coluna-do-kanban"
+   }
+  ],
+  "topo": [
+   {
+    "t": "?",
+    "tipo": "ajuda"
+   },
+   {
+    "t": "Configurações",
+    "tipo": "sec"
+   },
+   {
+    "t": "+ Nova coluna do Kanban",
+    "tipo": "pri"
+   },
+   {
+    "t": "⋮",
+    "tipo": "mais"
+   }
+  ],
+  "tipo": "lista",
+  "barra": {
+   "busca": "Buscar",
+   "filtros": false,
+   "ordenar": [
+    "Ordenar: padrão",
+    "Nome A–Z",
+    "Nome Z–A"
+   ]
+  },
+  "antes": [],
+  "criado": {"s": "Ordem {Posição}", "d": ["Criada pela conta"]},
+  "de": "ajustes.cadastros.coluna-do-kanban",
+  "depois": []
+ }
+}

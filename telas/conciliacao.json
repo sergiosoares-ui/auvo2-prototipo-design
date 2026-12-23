@@ -1,0 +1,19 @@
+{
+ "id": "conciliacao",
+ "titulo": "Financeiro",
+ "item": "Conciliação bancária",
+ "menu": [
+  "Financeiro",
+  "Conciliação bancária"
+ ],
+ "nota": "Igual à v142 (Financeiro › Conciliação bancária): contas, saldos e lançamentos do extrato. Dados em dados.json › financeiro.conciliacao.",
+ "fontes": [],
+ "tipos": {},
+ "fin": {
+  "barra": {
+   "busca": "Buscar lançamento, conta ou valor",
+   "rotulos": true
+  },
+  "conciliacao": "financeiro.conciliacao"
+ }
+}

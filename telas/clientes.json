@@ -1,0 +1,133 @@
+{
+ "id": "clientes",
+ "titulo": "Clientes",
+ "menu": ["Clientes"
+ ],
+ "nota": "Igual à v142 (Clientes, item próprio do trilho). Dados em dados.json › comercial.clientes, na ordem da lista da v142.",
+ "barra": {
+  "busca": "Buscar cliente, CNPJ ou telefone",
+  "periodo": "Todo o período",
+  "periodoTexto": "Período"
+ },
+ "fontes": [
+  {
+   "tipo": "cliente",
+   "de": "comercial.clientes"
+  }
+ ],
+ "tipos": {
+  "cliente": {
+   "porItem": true,
+   "objeto": "Cliente",
+   "status": "{st}",
+   "cor": "{cor}",
+   "icone": "{icone}",
+   "grade": "44px 96px minmax(0px,1fr) 456px 112px 36px 16px",
+   "_leia_card": "15/12 (tela de Clientes do CAD-1; clientes.feature «Quando o cliente é Inadimplente» e «Card fechado do cliente»): «Parcela vencida há N dias» é a 1ª célula, não tag (sem a coluna das etiquetas, que tomava 200 px e cortava o nome a 1366); «Grupos de clientes» com 112 px, para o rótulo caber inteiro; todo cliente tem «Último serviço» (dados.json › comercial.clientes › ultimo).",
+   "titulo": "{nome}",
+   "dica": "{nome}",
+   "sub": [
+    {
+     "texto": "{seg}",
+     "link": true
+    }
+   ],
+   "celulas": [
+    {
+     "se": {
+      "vencida.1": "Parcela vencida"
+     },
+     "v": "{vencida.0}",
+     "r": "Parcela vencida",
+     "w": 96,
+     "tipo": "{vencida.2}"
+    },
+    {
+     "se": {
+      "grupo.1": "Grupos de clientes"
+     },
+     "v": "{grupo.0}",
+     "r": "Grupos de clientes",
+     "w": 112,
+     "tipo": "{grupo.2}"
+    },
+    {
+     "se": {
+      "ultimo.1": "Último serviço"
+     },
+     "v": "{ultimo.0}",
+     "r": "Último serviço",
+     "w": 104,
+     "tipo": "{ultimo.2}"
+    },
+    {
+     "se": {
+      "nps.1": "NPS"
+     },
+     "v": "{nps.0}",
+     "r": "NPS",
+     "w": 96,
+     "tipo": "{nps.2}"
+    }
+   ],
+   "principal": "Abrir",
+   "mais": [
+    "Novo contrato",
+    "Novo orçamento",
+    "Criar tarefa",
+    "Adicionar lembrete"
+   ],
+   "aberto": {
+    "de": "ab"
+   }
+  }
+ },
+ "indicadores": {
+  "estilo": "clientes",
+  "campo": "st",
+  "uni": [
+   "cliente",
+   "clientes"
+  ],
+  "quebra": [
+   "Ativo",
+   "Inadimplente"
+  ],
+  "anel": [
+   [
+    "Ativo",
+    "#1D4ED8"
+   ],
+   [
+    "Inadimplente",
+    "#B91C1C"
+   ]
+  ],
+  "todas": {
+   "rotulo": "Todos",
+   "dica": "Clientes da lista: {quebra}. Mostra a lista toda, sem filtros."
+  },
+  "itens": [
+   {
+    "rotulo": "Inadimplente",
+    "onde": {
+     "st": "Inadimplente"
+    },
+    "crit": true,
+    "icone": "com-ind-inadimplente",
+    "per": "agora",
+    "rodHtml": "<span class=\"r122-crit\">cobrança vencida</span><span class=\"q\"> · Hospital S.</span>",
+    "dica": "Inadimplente: clique para filtrar a lista; de novo, para desfazer."
+   },
+   {
+    "rotulo": "Sem tarefas",
+    "onde": {
+     "semTarefas": true
+    },
+    "per": "em 90 dias",
+    "rod": "de {n} · {pct}%",
+    "dica": "Sem tarefas: cliente sem nenhuma tarefa agendada ou feita nos últimos 90 dias ({k} de {n}). Clique para filtrar a lista; de novo, para desfazer."
+   }
+  ]
+ }
+}

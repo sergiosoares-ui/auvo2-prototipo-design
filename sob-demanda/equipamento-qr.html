@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solicitação · equipamento</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../ds/ds-tokens.css">
+<link rel="stylesheet" href="../ds/ds-fundacoes.css">
+<!--
+  A página que o QR do equipamento abre no portal de solicitações, sem login (16/12/2026, decisão do PM do Service SVC-1216-5; pmoc.feature
+  «A página do QR no portal: "Abrir solicitação" ao lado dos PMOC» e «O QR do equipamento que está em mais de um PMOC», @PLA-3).
+  As quatro combinações (Auvo_Suite 9083de2179, Solucao/Auvo_Desk_Solicitacoes/Controllers/TicketController.cs:273-302; Views/Ticket/HistoricoPmoc.cshtml:74-154):
+    página de solicitação ligada   + PMOC liberado    → «Abrir solicitação para o equipamento» e, ao lado, a lista «PMOC do equipamento»;
+    página de solicitação desligada + PMOC liberado   → só a lista;
+    ligada   + nenhum PMOC liberado → a solicitação, direto, com o equipamento já preenchido (a regra de hoje do portal);
+    desligada + nenhum PMOC liberado → «Equipamento não disponível.» (a regra de hoje do portal; EquipamentoIndisponivel.cshtml, AT-615).
+  O protótipo não tem servidor: os parâmetros fazem o papel dele.
+    ?eq=<equipamento de admin.equipamentos>   o padrão é equipamentos01 (Chiller - 01, Série EQC5, Hospital São Lucas);
+    ?pagina=desligada                         a página de solicitação da empresa desligada (o padrão é ligada);
+    ?pmocs=<n,n>                              os PMOC do equipamento com «Acesso pelo QR do equipamento» ligada, como o servidor devolve; sem o parâmetro,
+                                              os PMOC do dados.json que têm o equipamento (o exemplo não tem equipamento em mais de um PMOC); vazio, nenhum.
+  Dentro da página: #pmoc-<n> abre o relatório do PMOC (as partes que o PMOC novo traz marcadas; a escolha guardada no PMOC fica no motor, não aqui);
+  #solicitacao abre a solicitação com o equipamento preenchido. O formulário da solicitação é do portal (Atendimento) e não está desenhado no protótipo.
+  A empresa é a do exemplo (a mesma da fatura-cliente.html).
+-->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo-app); color: var(--texto-principal); font: 400 var(--texto-tamanho-14)/1.5 Inter, system-ui, sans-serif; }
+  .qr { max-width: 880px; margin: var(--md-sys-space-32) auto; padding: var(--md-sys-space-32); background: var(--fundo-superficie); border: 1px solid var(--borda-sutil); border-radius: var(--md-sys-shape-corner-medium); }
+  .qr-cab { display: flex; align-items: center; gap: var(--md-sys-space-16); padding-bottom: var(--md-sys-space-24); border-bottom: 1px solid var(--borda-linha); }
+  .qr-logo { flex: none; width: 56px; height: 56px; border-radius: var(--md-sys-shape-corner-small); background: var(--fundo-faixa); color: var(--texto-secundario); display: grid; place-items: center; font-weight: 700; font-size: var(--texto-tamanho-18); }
+  .qr-cab h1 { margin: 0; font-size: var(--texto-tamanho-18); overflow-wrap: anywhere; }
+  .qr-cab p { margin: 0; color: var(--texto-secundario); font-size: var(--texto-tamanho-13); overflow-wrap: anywhere; }
+  .qr h2 { margin: var(--md-sys-space-24) 0 var(--md-sys-space-8); font-size: var(--texto-tamanho-16); }
+  .qr-eq { margin: 0; padding: var(--md-sys-space-12) var(--md-sys-space-16); background: var(--fundo-sutil); border-radius: var(--md-sys-shape-corner-small); font-weight: 600; overflow-wrap: anywhere; }
+  .qr-dois { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--md-sys-space-24); align-items: start; }
+  .qr-dois.um { grid-template-columns: minmax(0, 1fr); }
+  .qr-dois > section > h2 { margin-top: var(--md-sys-space-24); }
+  .qr-bt { display: inline-block; background: var(--acao-primaria); color: var(--texto-sobre-acao); border: 0; border-radius: var(--md-sys-shape-corner-small); padding: var(--md-sys-space-8) var(--md-sys-space-16); font: 600 var(--texto-tamanho-14) Inter, system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+  .qr-bt:hover { background: var(--acao-primaria-hover); }
+  .qr-ajuda { color: var(--texto-secundario); font-size: var(--texto-tamanho-13); margin: var(--md-sys-space-8) 0 0; }
+  .qr-lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--borda-linha); }
+  .qr-lista li { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--md-sys-space-4) var(--md-sys-space-12); padding: var(--md-sys-space-8) 0; border-bottom: 1px solid var(--borda-linha); }
+  .qr-lista a { font-weight: 600; white-space: nowrap; }
+  .qr-lista span { color: var(--texto-secundario); font-size: var(--texto-tamanho-13); min-width: 0; overflow-wrap: anywhere; }
+  a { color: var(--texto-link); }
+  a:focus-visible, .qr-bt:focus-visible { outline: 2px solid var(--borda-foco); outline-offset: 2px; }
+  dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--md-sys-space-4) var(--md-sys-space-16); margin: 0; }
+  dt { color: var(--texto-secundario); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  .qr-volta { display: inline-block; margin-top: var(--md-sys-space-24); }
+  .qr-ind { text-align: center; padding: var(--md-sys-space-32) 0; }
+  .qr-ind h2 { font-size: var(--texto-tamanho-20); margin-top: 0; }
+  .qr-ind p { color: var(--texto-secundario); margin: var(--md-sys-space-8) auto 0; max-width: 520px; }
+  .qr-rod { margin-top: var(--md-sys-space-24); padding-top: var(--md-sys-space-16); border-top: 1px solid var(--borda-linha); color: var(--texto-secundario); font-size: var(--texto-tamanho-12); text-align: center; }
+  /* 18/12 (onda de redesenho do Planejamento, PM do Service, SVC-1216-425; só desenho, nenhum texto, link ou parâmetro muda): a página em blocos.
+     A empresa numa faixa no alto (fundo de selecionado, o logo em branco); o equipamento em destaque, com o rótulo pequeno em cima; «Solicitação» e «PMOC
+     do equipamento» cada um num bloco com borda, lado a lado, com o mesmo título; a lista com linhas de 44; o rodapé numa faixa clara. */
+  .qr { padding: 0; overflow: hidden; border-color: var(--borda-linha); border-radius: var(--canto-card); }
+  .qr-cab { padding: var(--espaco-24) var(--espaco-32); background: var(--fundo-selecionado); border-bottom: 1px solid var(--borda-linha); }
+  .qr-logo { background: var(--fundo-superficie); color: var(--acao-primaria); border: 1px solid var(--borda-linha); }
+  .qr-cab h1 { font-size: var(--texto-tamanho-20); line-height: 28px; font-weight: 600; }
+  .qr > :not(.qr-cab):not(.qr-rod) { margin-left: var(--espaco-32); margin-right: var(--espaco-32); }
+  .qr > h2:has(+ .qr-eq) { margin-top: var(--espaco-24); margin-bottom: var(--espaco-8); font-size: var(--texto-tamanho-13); line-height: 18px; font-weight: 500; color: var(--texto-secundario); }
+  .qr-eq { padding: var(--espaco-16) var(--espaco-24); background: var(--fundo-app); border: 1px solid var(--borda-linha); border-radius: var(--canto-campo); font-size: var(--texto-tamanho-18); line-height: 24px; }
+  .qr-dois { margin-top: var(--espaco-24); }
+  .qr-dois > section { padding: var(--espaco-24); border: 1px solid var(--borda-linha); border-radius: var(--canto-campo); }
+  .qr-dois > section > h2 { margin-top: 0; margin-bottom: var(--espaco-16); line-height: 24px; font-weight: 600; }
+  .qr-bt { padding: var(--espaco-12) var(--espaco-24); border-radius: var(--canto-botao); line-height: 20px; }
+  .qr-lista li { min-height: 44px; align-items: center; padding: var(--espaco-12) 0; }
+  .qr-lista li:last-child { border-bottom: 0; }
+  .qr-dois .qr-lista { border-top: 0; }
+  .qr > dl, .qr > .qr-lista, .qr > .qr-ajuda, .qr > .qr-ind { margin-top: var(--espaco-16); }
+  .qr > h2[data-qr-rel] { margin-top: var(--espaco-24); font-size: var(--texto-tamanho-18); line-height: 24px; }
+  .qr-rod { margin-top: var(--espaco-32); padding: var(--espaco-16) var(--espaco-32); background: var(--fundo-app); }
+  .qr-volta { margin-top: var(--espaco-24); }
+  @media (max-width: 640px) { .qr { margin: 0; border: 0; border-radius: 0; padding: 0; } .qr-cab { padding: var(--espaco-16); } .qr > :not(.qr-cab):not(.qr-rod) { margin-left: var(--espaco-16); margin-right: var(--espaco-16); } .qr-rod { padding: var(--espaco-16); } .qr-dois { grid-template-columns: minmax(0, 1fr); gap: var(--espaco-16); } }
+</style>
+</head>
+<body>
+<main id="qr" class="qr" aria-live="polite"></main>
+<script>
+(function () {
+  'use strict';
+  var EMP = { nome: 'Frescor Clima Ltda', tel: '(48) 3222-4100', email: 'contato@frescor.exemplo.com' };
+  var q = new URLSearchParams(location.search), EQ = q.get('eq') || 'equipamentos01', LIGADA = q.get('pagina') !== 'desligada', M = document.getElementById('qr'), D = null;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function dia(x) { return String(x || '').slice(0, 10).split('-').reverse().join('/'); }
+  function cab() { return '<header class="qr-cab"><div class="qr-logo" role="img" aria-label="Logo de ' + esc(EMP.nome) + '">FC</div><div><h1>' + esc(EMP.nome) + '</h1><p>' + esc(EMP.tel) + ' · ' + esc(EMP.email) + '</p></div></header>'; }
+  function rod() { return '<footer class="qr-rod">© ' + new Date().getFullYear() + ' ' + esc(EMP.nome) + ' · Desenvolvido por Auvo</footer>'; }
+  /* o equipamento: «<identificador> - <nome>», como o bloco «Equipamento» do Auvo 1 (HistoricoPmoc.cshtml:88-98) */
+  function equip() { var x = (((D.admin || {}).equipamentos) || []).filter(function (e) { return e.id === EQ; })[0]; if (!x) return null;
+    var id = (((x.ab || {}).curtos) || []).filter(function (c) { return c[1] === 'Identificador'; })[0], p = String(x.titulo || '').split(' - ');
+    return { ident: id ? String(id[0]).replace(/^Série\s+/, '') : '', nome: p.length > 1 ? p[0] + ' ' + p.slice(1).join(' - ') : p[0], cli: x.sub || '' }; }
+  function equipTx(e) { return (e.ident ? e.ident + ' - ' : '') + e.nome; }
+  function pmocs() { var R = (D.recorrentes || []).filter(function (r) { return r.tipo === 'PMOC'; });
+    if (q.has('pmocs')) { var L = (q.get('pmocs') || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean); return R.filter(function (r) { return L.indexOf(String(r.n)) >= 0; }); }
+    return R.filter(function (r) { return (r.equipLista || []).some(function (x) { return x.eq === EQ; }); }); }
+  function lista(P) { return '<section data-qr-lista=""><h2>PMOC do equipamento</h2><ul class="qr-lista">' + P.map(function (r) {
+    return '<li><a href="#pmoc-' + esc(r.n) + '" data-qr-pmoc="' + esc(r.n) + '">PMOC ' + esc(r.n) + '</a><span>' + esc(r.titulo) + '</span></li>'; }).join('') + '</ul></section>'; }
+  function botao() { return '<section data-qr-abrir=""><h2>Solicitação</h2><a class="qr-bt" href="#solicitacao" data-qr-solicitar="">Abrir solicitação para o equipamento</a></section>'; }
+  /* a página do QR (as duas combinações com PMOC liberado) */
+  function inicio(e, P) { document.title = 'Solicitação · ' + equipTx(e);
+    M.innerHTML = cab() + '<h2>Equipamento</h2><p class="qr-eq" data-qr-eq="">' + esc(equipTx(e)) + '</p>' +
+      '<div class="qr-dois' + (LIGADA ? '' : ' um') + '">' + (LIGADA ? botao() : '') + lista(P) + '</div>' + rod(); }
+  /* a solicitação com o equipamento preenchido; o formulário é o do portal (Atendimento) */
+  function solicitacao(e, volta) { document.title = 'Abrir solicitação · ' + equipTx(e);
+    M.innerHTML = cab() + '<h2>Abrir solicitação</h2><dl data-qr-sol=""><dt>Equipamento</dt><dd>' + esc(equipTx(e)) + '</dd><dt>Cliente</dt><dd>' + esc(e.cli) + '</dd></dl>' +
+      '<p class="qr-ajuda">O formulário de solicitação do portal abre aqui, com o equipamento já preenchido. O formulário é o do Atendimento e não está desenhado no protótipo.</p>' +
+      (volta ? '<a class="qr-volta" href="#" data-qr-volta="">Voltar</a>' : '') + rod(); }
+  /* o relatório do PMOC pelo QR, sem login (pmoc.feature «Relatório do PMOC»: responsável técnico e vigência sempre) */
+  function relatorio(r) { var c = (((D.tabelas || {}).clientes) || {})[r.cli] || {}, rt = r.rt || {}, eq = r.equipLista || [];
+    document.title = 'Relatório do PMOC ' + r.n;
+    M.innerHTML = cab() + '<h2 data-qr-rel="">Relatório do PMOC ' + esc(r.n) + ' · ' + esc(r.titulo) + '</h2><dl><dt>Cliente</dt><dd>' + esc(c.nome || '') + '</dd>' +
+      (r.ct ? '<dt>Contrato</dt><dd>Contrato ' + esc(r.ct) + '</dd>' : '') + '<dt>Vigência</dt><dd>' + dia(r.inicio) + ' a ' + dia(r.fim) + '</dd><dt>Responsável técnico</dt><dd>' + esc(r.tec || '') + '</dd>' +
+      (rt.endereco ? '<dt>Endereço</dt><dd>' + esc(rt.endereco) + '</dd>' : '') + (rt.fone ? '<dt>Telefone</dt><dd>' + esc(rt.fone) + '</dd>' : '') + (rt.registro ? '<dt>Registro no conselho</dt><dd>' + esc(rt.registro) + '</dd>' : '') + '</dl>' +
+      '<h2>Equipamentos · ' + eq.length + '</h2><ul class="qr-lista">' + eq.map(function (x) { return '<li><b>' + esc(String(x.t || '').split(' · ')[0]) + '</b><span>' + esc([x.amb, x.carga].filter(Boolean).join(' · ')) + '</span></li>'; }).join('') + '</ul>' +
+      '<a class="qr-volta" href="#" data-qr-volta="">Voltar</a>' + rod(); }
+  function indisponivel() { document.title = 'Equipamento não disponível';
+    M.innerHTML = cab() + '<section class="qr-ind" data-qr-ind=""><h2>Equipamento não disponível.</h2><p>O acesso às informações deste equipamento está indisponível. Para mais detalhes, entre em contato com a empresa responsável.</p></section>' + rod(); }
+  function mostra() { var e = equip(), P = pmocs(), h = location.hash, m;
+    if (!e) { indisponivel(); return; }
+    if (!P.length) { if (LIGADA) solicitacao(e, false); else indisponivel(); return; }
+    if ((m = /^#pmoc-(\d+)$/.exec(h))) { var r = P.filter(function (x) { return String(x.n) === m[1]; })[0]; if (r) { relatorio(r); scrollTo(0, 0); return; } }
+    if (h === '#solicitacao' && LIGADA) { solicitacao(e, true); scrollTo(0, 0); return; }
+    inicio(e, P); }
+  M.addEventListener('click', function (ev) { var a = ev.target.closest('[data-qr-volta]'); if (!a) return; ev.preventDefault(); history.pushState(null, '', location.pathname + location.search); mostra(); });
+  addEventListener('hashchange', mostra);
+  fetch('../dados.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { D = d; mostra(); }).catch(function () { D = {}; indisponivel(); });
+})();
+</script>
+</body>
+</html>

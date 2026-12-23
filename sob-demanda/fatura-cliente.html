@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auvo # Relatório fatura</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../ds/ds-tokens.css">
+<link rel="stylesheet" href="../ds/ds-fundacoes.css">
+<!--
+  A página da fatura que o cliente abre pelo link do e-mail ou pelo «Copiar link» (LOTE 2 da conferência de tela, item 2; PM do Financeiro, 10/12/2026).
+  Regras: faturas.feature, «A página da fatura que o cliente recebe tem Imprimir e o acesso ao pagamento de cada parcela», «O PDF e a página da fatura
+  levam o mesmo conteúdo» e «O link da fatura leva dois códigos, e o link inválido abre a página de erro». Produção: Faturas/RelatorioFatura.cshtml
+  (o corpo, a tabela das parcelas com «Informação», o Resumo, as tabelas de itens, Observações, Anexos, a tabela das parcelas de Pix e «Imprimir»);
+  InformacoesController.cs:1582-1608 (o link leva o código da fatura e o da conta; sem os dois, ou com fatura de outra conta, a página de erro,
+  Errors/Relatorio.cshtml). O link do protótipo: sob-demanda/fatura-cliente.html?f=<fatura>&c=<conta>; «?imprimir» já abre a impressão.
+  Dado de exemplo (fictício): a fatura, as parcelas e o cliente vêm do dados.json; os itens, de pagina-fatura.js (window.FAT_VAL); a empresa é a do exemplo.
+  O boleto, o link de pagamento e o Pix abrem o documento do banco em outra aba; aqui, só dizem isso.
+-->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo-app); color: var(--texto-principal); font: 400 var(--texto-tamanho-14)/1.5 Inter, system-ui, sans-serif; }
+  .fc { max-width: 880px; margin: var(--md-sys-space-32) auto; padding: var(--md-sys-space-32); background: var(--fundo-superficie); border: 1px solid var(--borda-sutil); border-radius: var(--md-sys-shape-corner-medium); }
+  .fc h1 { margin: 0 0 var(--md-sys-space-24); font-size: var(--texto-tamanho-20); }
+  .fc-cab { display: grid; grid-template-columns: 5fr 4fr 3fr; gap: var(--md-sys-space-24); padding-bottom: var(--md-sys-space-24); border-bottom: 1px solid var(--borda-linha); }
+  .fc-cab p { margin: 0 0 var(--md-sys-space-4); font-weight: 600; font-size: var(--texto-tamanho-13); overflow-wrap: anywhere; }
+  .fc-cab p > span { font-weight: 400; color: var(--texto-secundario); }
+  .fc-cab p.t { font-size: var(--texto-tamanho-16); margin-bottom: var(--md-sys-space-8); }
+  .fc-logo { justify-self: end; width: 64px; height: 64px; border-radius: var(--md-sys-shape-corner-small); background: var(--fundo-faixa); color: var(--texto-secundario); display: grid; place-items: center; font-weight: 700; font-size: var(--texto-tamanho-18); }
+  table { width: 100%; border-collapse: collapse; margin-top: var(--md-sys-space-24); font-size: var(--texto-tamanho-14); }
+  caption { text-align: left; font-weight: 700; font-size: var(--texto-tamanho-16); padding-bottom: var(--md-sys-space-8); }
+  th, td { text-align: left; padding: var(--md-sys-space-8) var(--md-sys-space-12); border-bottom: 1px solid var(--borda-linha); vertical-align: top; }
+  thead th { background: var(--fundo-sutil); color: var(--texto-secundario); font-size: var(--texto-tamanho-12); font-weight: 600; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  .fc-cond { background: var(--fundo-sutil); font-weight: 600; }
+  .fc-res td:first-child { color: var(--texto-secundario); }
+  .fc-res tr.tot td { font-weight: 700; color: var(--texto-principal); border-bottom: 0; }
+  a { color: var(--texto-link); }
+  .fc-rod { margin-top: var(--md-sys-space-24); padding-top: var(--md-sys-space-16); border-top: 1px solid var(--borda-linha); color: var(--texto-secundario); font-size: var(--texto-tamanho-13); white-space: pre-line; }
+  .fc-ajuda { color: var(--texto-secundario); font-size: var(--texto-tamanho-12); margin: var(--md-sys-space-4) 0 0; }
+  .fc-msg { position: fixed; left: 50%; bottom: var(--md-sys-space-24); transform: translateX(-50%); background: var(--texto-principal); color: var(--texto-sobre-acao); padding: var(--md-sys-space-8) var(--md-sys-space-16); border-radius: var(--md-sys-shape-corner-small); font-size: var(--texto-tamanho-13); }
+  .fc-imp { position: fixed; right: var(--md-sys-space-24); bottom: var(--md-sys-space-24); background: var(--acao-primaria); color: var(--texto-sobre-acao); border: 0; border-radius: var(--md-sys-shape-corner-small); padding: var(--md-sys-space-8) var(--md-sys-space-16); font: 600 var(--texto-tamanho-14) Inter, system-ui, sans-serif; cursor: pointer; }
+  .fc-imp:hover { background: var(--acao-primaria-hover); }
+  .fc-imp:focus-visible, a:focus-visible { outline: 2px solid var(--borda-foco); outline-offset: 2px; }
+  .fc-erro { max-width: 520px; margin: 12vh auto; text-align: center; }
+  .fc-erro h1 { font-size: 64px; margin: 0; color: var(--texto-secundario); }
+  .fc-erro h2 { margin: var(--md-sys-space-8) 0; font-size: var(--texto-tamanho-20); }
+  .fc-erro p { color: var(--texto-secundario); }
+  .fc-erro .fc-ini { position: static; }
+  @media print { body { background: none; } .fc { margin: 0; border: 0; padding: 0; max-width: none; } .fc-imp, .fc-msg { display: none; } }
+</style>
+</head>
+<body>
+<main id="fc" aria-live="polite"></main>
+<script>
+(function () {
+  'use strict';
+  var EMP = { conta: 'frescor', nome: 'Frescor Clima Ltda', cnpj: '12.345.678/0001-90', end: 'Rua Felipe Schmidt, 515 · Centro · Florianópolis/SC · 88010-001', email: 'financeiro@frescor.exemplo.com', tel: '(48) 3222-4100' };
+  var q = new URLSearchParams(location.search), F = q.get('f'), C = q.get('c'), M = document.getElementById('fc');
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function brl(v) { return (+v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }).replace(/ /g, ' '); }
+  function num(s) { s = String(s == null ? '' : s).replace(/R\$|\s/g, ''); if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.'); var v = Number(s); return isFinite(v) ? v : 0; }
+  function data(d) { return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); }
+  /* página de erro do relatório (Errors/Relatorio.cshtml, com «Início», que leva à tela inicial do sistema (:21); Translate.resx errosNaoEncontramosRelatorio, errosPrecisaDeAjudaFaleComSuporte, contratosInicio) */
+  function erro() { document.title = 'Auvo'; M.innerHTML = '<section class="fc-erro"><h1>404</h1><h2>Não encontramos o seu relatório.</h2><p>Precisa de ajuda? Fale com nosso suporte.</p><button type="button" class="fc-imp fc-ini" data-fc-ini>Início</button></section>'; }
+  if (!F || !C || C !== EMP.conta) { erro(); return; }
+  /* os itens da fatura vêm de pagina-fatura.js (window.FAT_VAL); o resto, do dados.json; sem cache, para a página mostrar o dado do dia */
+  var sc = document.createElement('script'); sc.src = 'pagina-fatura.js?t=' + Date.now();
+  sc.onload = sc.onerror = function () { fetch('../dados.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(monta).catch(erro); };
+  document.head.appendChild(sc);
+
+  function secao(o, nome) { var s = ((o && o.ab && o.ab.secoes) || []).filter(function (x) { return x[0] === nome; })[0]; return s ? String(s[2] || '') : ''; }
+  function valorDe(c) { var m = (c.cels || []).filter(function (x) { return x.tipo === 'moeda'; })[0]; return m ? num(m.v) : 0; }
+  function paga(c) { return /^(Paga|Recebida)$/.test(c.st || '') || (c.cels || []).some(function (x) { return /^(Paga em|Recebido em)$/.test(x.r); }); }
+  /* o vencimento, do card, contado do «hoje» do protótipo (dados.json HOJE): «Vence em N dias», «Venceu há N dias» ou a data «dd/mm»; sem ele (a parcela já paga), o traço */
+  var HOJE = new Date(), VP = {}; /* VP: o vencimento das parcelas já pagas, que o card não mostra (pagina-fatura.js, vp) */
+  function venc(c) { var x = (c.cels || [])[0] || {}, v = String(x.v || ''), n = /(\d+)\s*dia/.exec(v), dm = /^(\d{2})\/(\d{2})$/.exec(v), d = new Date(HOJE.getTime());
+    if (/^(Vence|Venceu|Vencida)/.test(x.r || '') && dm) return dm[1] + '/' + dm[2] + '/' + (+dm[2] < d.getMonth() - 5 ? d.getFullYear() + 1 : d.getFullYear());
+    if (x.r === 'Vence em' && (n || /hoje/i.test(v))) { d.setDate(d.getDate() + (n ? +n[1] : 0)); return data(d); }
+    if (/^Venc/.test(x.r || '') && n) { d.setDate(d.getDate() - +n[1]); return data(d); }
+    return VP[c.id] || '—'; }
+  function forma(c) { var f = secao(c, 'Forma de pagamento'); return /^Boleto/.test(f) ? 'Boleto' : /^Pix/.test(f) ? 'Pix' : /^Cart/.test(f) ? 'Cartão de crédito' : /^Link/.test(f) ? 'Link de pagamento' : ''; }
+  /* o documento da parcela: o boleto emitido, o Pix gerado ou o link de pagamento; sem documento, a coluna diz a situação da parcela (RelatorioFatura.cshtml:206-245) */
+  function doc(c) { var f = secao(c, 'Forma de pagamento'), k = forma(c);
+    if (k === 'Boleto' && /nº/.test(f)) return 'Boleto'; if (k === 'Pix' && !/não gerado|sem pix/i.test(f)) return 'Pix'; if (k === 'Link de pagamento') return 'Link'; return ''; }
+  function info(c) { if (paga(c)) return 'Pago'; var d = doc(c);
+    if (d === 'Boleto') return '<a href="#" data-fc-doc="O boleto abre no site do banco, em outra aba.">Baixar boleto</a>';
+    if (d === 'Link') return '<a href="#" data-fc-doc="O link de pagamento abre em outra aba.">Efetuar pagamento</a>';
+    if (d === 'Pix') return '<a href="#" data-fc-doc="O Pix (QR Code e código para copiar) abre em outra aba.">Visualizar PIX</a>';
+    return esc(c.st || ''); }
+
+  function monta(D) {
+    var fat = (((D.financeiro || {}).faturas) || []).filter(function (x) { return x.id === F; })[0]; if (!fat) { erro(); return; }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(D.HOJE || '')) HOJE = new Date(D.HOJE + 'T12:00:00');
+    var re = new RegExp('(^|[^\\w-])' + F.replace(/-/g, '\\-') + '(?![\\w-])');
+    var P = (((D.financeiro || {}).contas) || []).filter(function (c) { return c.lado === 'receber' && re.test(JSON.stringify(c)); });
+    /* a fatura do exemplo sem a conta a receber ligada no dado: as parcelas vêm do exemplo (pagina-fatura.js, pc: forma e vencimento), com o valor repartido; sem ele, uma só */
+    var vF = num(((fat.cels || []).filter(function (x) { return x.tipo === 'moeda'; })[0] || {}).v), pc = ((window.FAT_VAL || {})[F] || {}).pc || [[(fat.cels || [])[0] || {}]];
+    if (!P.length) P = pc.map(function (x, i) { var cel = typeof x[1] === 'string' ? { r: 'Vence em', v: x[1].slice(0, 5) } : x[0];
+      return { titulo: 'parcela ' + (i + 1) + '/' + pc.length, cels: [cel, { tipo: 'moeda', v: String(Math.round(vF * 100 / pc.length) / 100).replace('.', ',') }], st: 'Em aberto', ab: { secoes: typeof x[0] === 'string' ? [['Forma de pagamento', 'esq', x[0]]] : [] } }; });
+    var nP = function (c) { var m = /parcela (\d+)\/(\d+)/.exec(c.titulo || ''); return m ? +m[1] : 0; }; P.sort(function (a, b) { return nP(a) - nP(b); });
+    var cli = ((D.comercial || {}).clientes || []).filter(function (x) { return (x.nome || x.titulo) === fat.cli; })[0] || {};
+    var tel = (/\(\d\d\) \d{4,5}-\d{4}/.exec(secao(cli, 'Contato')) || [''])[0], doc0 = fat.cliDoc || ((cli.ab && cli.ab.curtos) || []).map(function (x) { return x[0]; }).filter(function (x) { return /\d{2}\.\d{3}\.\d{3}\/|\d{3}\.\d{3}\.\d{3}-/.test(x); })[0] || '';
+    var V = (window.FAT_VAL || {})[F] || null, it = V ? V.it : [], cu = (V && V.cu) || [], dg = (V && V.dg) || 0;
+    var cod = F.replace(/^F-/, ''), cliEnd = secao(cli, 'Endereço');
+    document.title = 'Auvo # Relatório fatura  #' + cod;
+
+    /* o cabeçalho da produção (_LayoutRelatorioComCliente.cshtml:302-372; InformacoesController.cs:1616-1643): o título «Fatura #<número>»; a empresa com Telefone, CNPJ,
+       Email e Endereço (só os que tem); «Emitida para:» com o cliente, CPF/CNPJ, Telefone, Endereço e Data de emissão; o logo à direita */
+    var par = function (r, v) { return '<p><span>' + r + ':</span> ' + esc(v) + '</p>'; };
+    var h = '<h1>Fatura #' + esc(cod) + '</h1><header class="fc-cab"><div><p class="t">' + esc(EMP.nome) + '</p>' + par('Telefone', EMP.tel) + par('CNPJ', EMP.cnpj) + par('Email', EMP.email) + par('Endereço', EMP.end) + '</div>' +
+      '<div><p class="t">Emitida para:</p><p>' + esc(fat.cli || '-') + '</p>' + par('CPF/CNPJ', doc0 || '-') + par('Telefone', tel) + par('Endereço', cliEnd || '-') + par('Data de emissão', (V && V.em) || '-') + '</div>' +
+      '<div class="fc-logo" role="img" aria-label="Logo de ' + esc(EMP.nome) + '">FC</div></header>';
+
+    /* Forma de pagamento e parcelas (RelatorioFatura.cshtml:93-250): «À vista» ou «Parcelado em NX» «no» a forma; com várias formas, a coluna Forma de pagamento */
+    var fs = P.map(forma).filter(Boolean), mult = fs.some(function (x) { return x !== fs[0]; }), um = P.length === 1, cart = fs.indexOf('Cartão de crédito') >= 0, N = function (c) { return (P.indexOf(c) + 1) + '/' + P.length; };
+    VP = (V && V.vp) || {};
+    var P1 = P.filter(function (c) { return doc(c) !== 'Pix'; }), px = P.filter(function (c) { return doc(c) === 'Pix'; });
+    if (P1.length) {
+      h += '<table><caption>Forma de pagamento</caption><thead>' + (mult || !fs.length ? '' : '<tr><th class="fc-cond" colspan="5">' + esc((um ? 'À vista' : 'Parcelado em ' + P.length + 'X') + ' no ' + fs[0]) + '</th></tr>') +
+        '<tr>' + (um ? '' : '<th>Parcela</th>') + '<th class="n">Valor</th><th>Vencimento</th>' + (mult ? '<th>Forma de pagamento</th>' : '') + '<th>Informação</th></tr></thead><tbody>' +
+        P1.map(function (c) { return '<tr>' + (um ? '' : '<td>' + N(c) + '</td>') + '<td class="n">' + brl(valorDe(c)) + '</td><td>' + (forma(c) === 'Cartão de crédito' ? '—' : venc(c)) + '</td>' + (mult ? '<td>' + esc(forma(c)) + '</td>' : '') + '<td>' + info(c) + '</td></tr>'; }).join('') + '</tbody></table>' +
+        (cart ? '<p class="fc-ajuda">Para pagamentos no cartão de crédito, as datas de vencimento das parcelas não são exibidas, pois são definidas pela administradora do cartão de acordo com a data de fechamento da fatura.</p>' : ''); }
+
+    /* Resumo (RelatorioFatura.cshtml:255-370): só as linhas com valor; o Total sempre */
+    var soma = function (t, dsc) { return it.filter(function (x) { return x[1] === t || (t === 'Produto' && x[1] === 'Equipamento'); }).reduce(function (a, x) { var b = x[2] * x[3]; return a + (dsc ? b * (x[4] || 0) / 100 : b); }, 0); };
+    var pr = soma('Produto'), dp = soma('Produto', 1), sv = soma('Serviço'), ds = soma('Serviço', 1), ct = cu.reduce(function (a, x) { return a + x[1]; }, 0), tot = V ? pr - dp + sv - ds + ct - dg : num((fat.cels || []).filter(function (x) { return x.tipo === 'moeda'; }).map(function (x) { return x.v; })[0]);
+    var lin = [['Produtos', pr], ['Desconto em Produtos', -dp], ['Serviços', sv], ['Desconto em Serviços', -ds], ['Custos Adicionais', ct], ['Desconto da Fatura', -dg]].filter(function (x) { return x[1]; });
+    h += '<table class="fc-res"><caption>Resumo</caption><tbody>' + lin.map(function (x) { return '<tr><td>' + x[0] + '</td><td class="n">' + (x[1] < 0 ? '− ' : '') + brl(Math.abs(x[1])) + '</td></tr>'; }).join('') + '<tr class="tot"><td>Total</td><td class="n">' + brl(tot) + '</td></tr></tbody></table>';
+
+    /* Itens: uma tabela por tipo que a fatura tem; a coluna Desconto só com desconto naquele tipo (RelatorioFatura.cshtml:377-590) */
+    var tab = function (tit, col, l) { if (!l.length) return ''; var dc = l.some(function (x) { return x[4]; });
+      return '<table><caption>' + tit + '</caption><thead><tr><th>' + col + '</th><th class="n">Quantidade</th><th class="n">Valor unitário</th>' + (dc ? '<th class="n">Desconto</th>' : '') + '<th class="n">Subtotal</th></tr></thead><tbody>' +
+        l.map(function (x) { var b = x[2] * x[3], dd = b * (x[4] || 0) / 100; return '<tr><td>' + esc(x[0]) + '</td><td class="n">' + String(x[2]).replace('.', ',') + '</td><td class="n">' + brl(x[3]) + '</td>' + (dc ? '<td class="n">' + (x[4] ? String(x[4]).replace('.', ',') + '%' : '—') + '</td>' : '') + '<td class="n">' + brl(b - dd) + '</td></tr>'; }).join('') + '</tbody></table>'; };
+    h += tab('Produtos', 'Produto', it.filter(function (x) { return x[1] !== 'Serviço'; })) + tab('Serviços', 'Serviço', it.filter(function (x) { return x[1] === 'Serviço'; }));
+    if (cu.length) h += '<table><caption>Custos Adicionais</caption><thead><tr><th>Custo Adicional</th><th class="n">Valor</th></tr></thead><tbody>' + cu.map(function (x) { return '<tr><td>' + esc(x[0]) + '</td><td class="n">' + brl(x[1]) + '</td></tr>'; }).join('') + '</tbody></table>';
+    /* Observações só com texto; Anexos só com arquivo, cada um um link (RelatorioFatura.cshtml:598-640) */
+    if (V && V.obs) h += '<table><caption>Observações</caption><tbody><tr><td>' + esc(V.obs) + '</td></tr></tbody></table>';
+    if (V && V.anx && V.anx.length) h += '<table><caption>Anexos</caption><tbody>' + V.anx.map(function (x) { return '<tr><td><a href="#" data-fc-doc="O anexo abre em outra aba.">' + esc(x) + '</a></td></tr>'; }).join('') + '</tbody></table>';
+
+    /* a segunda tabela, com as parcelas que têm documento de Pix, pagas ou não; elas não saem na primeira (RelatorioFatura.cshtml:93, :175, :655-760): «Parcelado em NX no» a forma
+       sempre que a fatura tem uma forma só, mesmo com uma parcela, e a coluna Parcela sempre. A produção numera as linhas de cada tabela a partir de 1; aqui vai o número da parcela */
+    if (px.length) h += '<table><caption>Forma de pagamento</caption><thead>' + (mult ? '' : '<tr><th class="fc-cond" colspan="5">' + esc('Parcelado em ' + P.length + 'X no ' + (fs[0] || 'Pix')) + '</th></tr>') +
+      '<tr><th>Parcela</th><th class="n">Valor</th><th>Vencimento</th>' + (mult ? '<th>Forma de pagamento</th>' : '') + '<th>Informação</th></tr></thead><tbody>' +
+      px.map(function (c) { return '<tr><td>' + N(c) + '</td><td class="n">' + brl(valorDe(c)) + '</td><td>' + venc(c) + '</td>' + (mult ? '<td>' + esc(forma(c)) + '</td>' : '') + '<td>' + info(c) + '</td></tr>'; }).join('') + '</tbody></table>';
+
+    /* o rodapé da fatura, no fim (Mais dados › Rodapé; a Nota interna não sai para o cliente) */
+    if (V && V.rod) h += '<footer class="fc-rod">' + esc(V.rod) + '</footer>';
+    M.innerHTML = '<article class="fc">' + h + '</article><button type="button" class="fc-imp" data-fc-imp>Imprimir</button>';
+    if (q.has('imprimir')) setTimeout(function () { window.print(); }, 300);
+  }
+
+  document.addEventListener('click', function (e) { var t = e.target;
+    if (t.closest('[data-fc-imp]')) { window.print(); return; }
+    if (t.closest('[data-fc-ini]')) { location.href = '../index.html'; return; }
+    var a = t.closest('[data-fc-doc]'); if (!a) return; e.preventDefault(); var m = document.querySelector('.fc-msg'); if (m) m.remove();
+    document.body.insertAdjacentHTML('beforeend', '<div class="fc-msg" role="status">' + esc(a.getAttribute('data-fc-doc')) + '</div>'); setTimeout(function () { var x = document.querySelector('.fc-msg'); if (x) x.remove(); }, 3000); });
+})();
+</script>
+</body>
+</html>

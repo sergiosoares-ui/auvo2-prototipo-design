@@ -1,0 +1,150 @@
+{
+ "id": "detalhe-ticket",
+ "objeto": "Ticket",
+ "nome": "{_titulo}",
+ "buscaEm": [
+  "atendimento"
+ ],
+ "cartao": {
+  "grade": "44px 120px 120px minmax(0,1fr) 320px"
+ },
+ "_nota": "Página de detalhe (3ª passada, 10/11). O conteúdo de cada item vem da cópia da v142 em dados.json › detalhe.paginas; o resumo abaixo só vale para item sem cópia.",
+ "maisOrdem":{"Aguardando":["Responder","Criar OS","Criar orçamento","Editar","Adicionar lembrete","Excluir"],"Em atendimento":["Criar OS","Editar","Adicionar lembrete","Encerrar","Responder","Criar orçamento","Excluir"],"Encaminhado":["Responder","Criar orçamento","Editar","Adicionar lembrete","Criar OS","Encerrar","Excluir"],"Encerrado":["Criar OS","Responder","Criar orçamento","Editar","Adicionar lembrete","Excluir"]},"_maisOrdemNota":"DIV-ATE (26/11): ordem fixa do «Mais opções» da página, por status, a dos Exemplos de detalhe-ticket.feature («Mais opções» da página, por status; como na v142, v1-detalhe-r114.js:291-315, que ordenava pelo Modelo do status). O que não está na lista vai antes do Excluir.","abas": [
+  "Resumo",
+  "Anexos",
+  "Atividades"
+ ],
+ "resumo": {
+  "principal": [
+   {
+    "tipo": "vinculos",
+    "itens": []
+   }
+  ],
+  "apoio": [
+   {
+    "tipo": "atividades",
+    "titulo": "Últimas atividades",
+    "link": "Ver todas as atividades",
+    "itens": []
+   }
+  ]
+ },
+ "conteudo": {
+  "Anexos": [
+   {
+    "tipo": "lista",
+    "titulo": "Anexos",
+    "botao": "+ Anexar arquivo",
+    "itens": []
+   }
+  ],
+  "Atividades": [
+   {
+    "tipo": "atividades",
+    "titulo": "Atividades",
+    "itens": [
+     {
+      "t": "Ticket 5512 aberto por WhatsApp: Chiller do bloco B parou",
+      "quem": "Automático · Hoje 09:00",
+      "txt": "A responder",
+      "se": {
+       "id": "t5512"
+      }
+     },
+     {
+      "t": "Mensagem de Marina Duarte",
+      "quem": "Marina Duarte · facilities · Hoje 09:00",
+      "txt": "“O chiller parou de novo, sala cirúrgica sem climatização”",
+      "se": {
+       "id": "t5512"
+      }
+     },
+     {
+      "t": "Mensagem de Fernanda Kloss",
+      "quem": "Fernanda Kloss · governança · Hoje 08:00",
+      "txt": "“Hóspede reclamou duas vezes”",
+      "se": {
+       "id": "t5500"
+      }
+     },
+     {
+      "t": "Ticket 5500 aberto por Aberto pela equipe: Ar do quarto 214 não gela",
+      "quem": "Automático · Ontem 08:00",
+      "txt": "A responder",
+      "se": {
+       "id": "t5500"
+      }
+     },
+     {
+      "t": "Ticket 5507 aberto por Página de solicitação: Barulho forte na condensadora da cobertura, moradores reclamando desde segunda-feira à noite",
+      "quem": "Automático · 05/10 19:30",
+      "txt": "Aguardando cliente",
+      "se": {
+       "id": "t5507"
+      }
+     },
+     {
+      "t": "Mensagem de Maria Aparecida dos Santos Figueiredo",
+      "quem": "Maria Aparecida dos Santos Figueiredo · síndica · 05/10",
+      "txt": "“Vou mandar o vídeo do barulho amanhã”",
+      "se": {
+       "id": "t5507"
+      }
+     },
+     {
+      "t": "Mensagem de Carla Menezes",
+      "quem": "Carla Menezes · gerente · Hoje",
+      "txt": "“Qual e-mail eu passo?”",
+      "se": {
+       "id": "t5505"
+      }
+     },
+     {
+      "t": "Ticket 5505 aberto por WhatsApp: 2ª via do boleto",
+      "quem": "Automático · Ontem 10:00",
+      "txt": "Aguardando cliente",
+      "se": {
+       "id": "t5505"
+      }
+     },
+     {
+      "t": "Ticket 5509 aberto por E-mail: Dúvida sobre a nota",
+      "quem": "Automático · Hoje 13:00",
+      "txt": "A responder",
+      "se": {
+       "id": "t5509"
+      }
+     },
+     {
+      "t": "Mensagem de Marcos Lima",
+      "quem": "Marcos Lima · dono · Hoje 13:00",
+      "txt": "“A nota veio com o CNPJ antigo”",
+      "se": {
+       "id": "t5509"
+      }
+     },
+     {
+      "t": "Mensagem de Rogério Dias",
+      "quem": "Rogério Dias · manutenção · Hoje 16:10",
+      "txt": "“Pode vir esta semana?”",
+      "se": {
+       "id": "t5510"
+      }
+     },
+     {
+      "t": "Ticket 5510 aberto por E-mail: Ar da loja 3 pingando no balcão",
+      "quem": "Automático · Ontem 16:10",
+      "txt": "A encaminhar",
+      "se": {
+       "id": "t5510"
+      }
+     }
+    ],
+    "comTexto": true,
+    "semCab": true,
+    "vazio": "Nada aqui ainda. Escreva o primeiro comentário."
+   }
+  ]
+ }
+}

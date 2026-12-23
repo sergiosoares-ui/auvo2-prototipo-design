@@ -1,0 +1,62 @@
+/* ===== barra ===== (/desenho, Plano A, 10/11) — a barra da lista (busca, Filtros, Agrupar, Ordenar, Período, ⋯) fica fixa ao rolar, como na … (inteiro em dd01c11fe) */
+#conteudo .mt-barra{position:sticky;top:var(--barra-topo,-8px);z-index:8;background:var(--fundo-app);box-shadow:0 -8px 0 0 var(--fundo-app),0 8px 0 0 var(--fundo-app)}
+
+/* #1124-discovery-22: ver a regra e o mural */
+.ds-busca-lista{position:absolute;z-index:90;box-sizing:border-box;min-width:380px;max-width:580px;max-height:460px;overflow:auto;margin:0;padding:6px;list-style:none;background:var(--fundo-superficie);border:1px solid var(--borda-linha);border-radius:12px;box-shadow:var(--sombra-3);color:var(--texto-principal);font-size:var(--md-sys-typescale-title-small-size)}
+.ds-busca-grupo{cursor:default;padding:10px 10px 4px;font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--texto-terciario)}
+.ds-busca-grupo:not(:first-child){margin-top:4px;padding-top:10px;border-top:1px solid var(--borda-linha)}
+.ds-busca-op{cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:8px;transition:background-color .12s}
+.ds-busca-op[aria-selected="true"],.ds-busca-op:hover{background:var(--fundo-selecionado)}
+.ds-busca-op b{font-size:13.5px;font-weight:600;color:var(--texto-principal)}
+.ds-busca-op span{font-size:12px;color:var(--texto-secundario)}
+.ds-busca-op mark{background:rgba(91,70,214,.12);color:var(--acao-primaria);border-radius:4px;padding:0 3px;font-weight:600;text-decoration:none}
+.ds-busca-op[data-tipo="filtro"] b{font-weight:500}
+.ds-busca-op[data-tipo="filtro"] b i{font-style:normal;color:var(--texto-secundario)}
+.ds-busca-vazio{cursor:default;padding:var(--md-sys-space-8);font-size:var(--md-sys-typescale-body-medium-size);color:var(--texto-secundario)}
+.ds-busca-mais{cursor:default;padding:var(--md-sys-space-4) var(--md-sys-space-8);font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-secundario)}
+.ds-filtros-ativos,.ds-chip-filtro{all:unset;position:relative;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:var(--md-sys-space-4);height:28px;padding:0 var(--md-sys-space-8);border-radius:var(--md-sys-shape-corner-small);background:var(--fundo-selecionado);color:var(--texto-principal);font-size:var(--md-sys-typescale-label-large-size);font-weight:500}
+.ds-chip-filtro-st{display:inline-flex;flex:none;color:var(--texto-secundario)}.ds-chip-filtro-st svg{width:var(--texto-tamanho-14);height:var(--texto-tamanho-14)} /* CHIP-STATUS (08/12): o símbolo do status, na cor dele */
+.ds-chip-filtro-st[data-cor="azul"]{color:var(--status-azul)}.ds-chip-filtro-st[data-cor="azulclaro"]{color:var(--status-azul-claro)}.ds-chip-filtro-st[data-cor="amarelo"]{color:var(--status-amarelo)}.ds-chip-filtro-st[data-cor="verde"]{color:var(--sucesso-texto)}.ds-chip-filtro-st[data-cor="vermelho"]{color:var(--status-vermelho)}
+.ds-chip-filtro:focus-visible{outline:2px solid var(--borda-foco);outline-offset:2px}
+.ds-filtros-conta{color:var(--texto-secundario)}
+/* SVC-1216-611, SVC-1216-612, SVC-1216-613, SVC-1216-614: ver a regra e o mural */
+.ds-kbd{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:22px;height:21px;padding:0 6px;border:1px solid var(--borda-campo);border-radius:5px;background:var(--fundo-sutil);box-shadow:0 1px 0 var(--borda-campo);color:var(--texto-secundario);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;font-weight:600;line-height:1;white-space:nowrap}
+#topo .busca .ds-busca-atalho{flex:none}
+#topo .busca:focus-within .ds-busca-atalho,#topo .busca input:not(:placeholder-shown)~.ds-busca-atalho{display:none}
+.ds-busca-op[data-tipo="acao"] b{font-weight:600}
+.ds-busca-rodape{position:sticky;bottom:-6px;display:flex;flex-wrap:wrap;gap:var(--md-sys-space-16);margin:6px -6px -6px;padding:9px 12px;border-top:1px solid var(--borda-linha);background:var(--fundo-sutil);color:var(--texto-secundario);font-size:12px;cursor:default}
+.ds-busca-rodape>span{display:inline-flex;align-items:center;gap:var(--md-sys-space-4)}
+.ds-visoes{display:flex;flex-wrap:wrap;align-items:center;gap:var(--md-sys-space-8);margin:var(--md-sys-space-8) 0 var(--md-sys-space-4);font-size:var(--md-sys-typescale-body-medium-size)}
+.ds-visoes-tt{color:var(--texto-secundario);font-size:var(--md-sys-typescale-body-small-size);font-weight:500;margin-right:var(--md-sys-space-4)}
+.ds-visao{display:inline-flex;align-items:center;box-sizing:border-box;height:28px;border:1px solid var(--borda-campo);border-radius:var(--md-sys-shape-corner-small);background:var(--fundo-superficie);overflow:hidden}
+.ds-visao:has(>[aria-pressed="true"]){border-color:var(--borda-secundaria);background:var(--fundo-selecionado)}
+.ds-visao-b{all:unset;position:relative;box-sizing:border-box;cursor:pointer;height:100%;display:inline-flex;align-items:center;padding:0 var(--md-sys-space-4) 0 var(--md-sys-space-12);color:var(--texto-principal);font-size:var(--md-sys-typescale-label-large-size);font-weight:500;white-space:nowrap}
+.ds-visao-x{all:unset;position:relative;box-sizing:border-box;cursor:pointer;width:28px;height:100%;display:inline-flex;align-items:center;justify-content:center;color:var(--texto-secundario);font-size:var(--md-sys-typescale-title-small-size)}
+.ds-visao-x:hover{color:var(--texto-principal);background:var(--fundo-faixa)}
+.ds-visoes-link{all:unset;position:relative;box-sizing:border-box;cursor:pointer;height:28px;display:inline-flex;align-items:center;padding:0 var(--md-sys-space-8);border-radius:var(--md-sys-shape-corner-small);color:var(--texto-link);font-size:var(--md-sys-typescale-label-large-size);font-weight:600;white-space:nowrap}
+.ds-visoes-link:hover{background:var(--fundo-selecionado)}
+.ds-visoes-link[aria-disabled="true"]{cursor:default;color:var(--texto-secundario);background:none}
+.ds-visoes-diz{display:inline-flex;align-items:center;gap:var(--md-sys-space-4);color:var(--texto-secundario)}
+.ds-visao-b:focus-visible,.ds-visao-x:focus-visible,.ds-visoes-link:focus-visible{outline:2px solid var(--borda-foco);outline-offset:-2px}
+.ds-visoes-campo{display:flex;flex-direction:column;gap:var(--md-sys-space-4)}
+.ds-visoes-campo label{font-size:var(--texto-tamanho-13);font-weight:500;color:var(--texto-secundario)} /* SVC-1216-228: ver a regra */
+.ds-visoes-ob{font-style:normal;font-weight:600;color:var(--risco-texto)}
+.ds-visoes-campo input{box-sizing:border-box;width:100%;height:var(--altura-36);padding:0 var(--md-sys-space-12);border:1px solid var(--borda-campo);border-bottom-color:var(--borda-campo-linha);border-radius:var(--md-sys-shape-corner-small);background:var(--fundo-superficie);color:var(--texto-principal);font:inherit;font-size:var(--md-sys-typescale-title-small-size)}
+.ds-visoes-campo input:focus-visible{outline:2px solid var(--borda-foco);outline-offset:1px;border-color:var(--acao-primaria)}
+.ds-visoes-campo input[aria-invalid="true"]{border-color:var(--risco-borda)}
+.ds-visoes-erro{margin:0;font-size:var(--md-sys-typescale-body-small-size);color:var(--risco-texto)}
+
+/* PADRÃO V2 DAS LISTAS (frente A, 18/12; toda lista de objetos desde a SVC-1222-50): só em #conteudo[data-v2-lista] (01b-nucleo-lista.js) */
+#conteudo[data-v2-lista]>.mt-barra{box-shadow:0 -8px 0 0 var(--fundo-app)}
+#conteudo[data-v2p]>.mt-barra{margin-bottom:0;padding:var(--espaco-12) var(--espaco-16);background:var(--fundo-superficie);border:1px solid var(--borda-linha);border-bottom:0;border-radius:var(--canto-card) var(--canto-card) 0 0;box-shadow:0 -8px 0 0 var(--fundo-app)}
+#conteudo:not([data-v2p])>.mt-barra{box-sizing:border-box;min-height:57px;padding:var(--espaco-12) var(--espaco-16);margin-bottom:var(--espaco-12);background:var(--fundo-superficie);border:1px solid var(--borda-linha);border-radius:var(--canto-card);box-shadow:var(--sombra-1)}
+#conteudo[data-v2p]>#acx-lote{border-radius:0;border-left:1px solid var(--texto-principal);border-right:1px solid var(--texto-principal)}
+#conteudo[data-v2p]>#acx-pop,#conteudo>#acx-pop{width:100%!important;max-width:none!important;margin:0!important;background:var(--fundo-superficie);border:1px solid var(--borda-linha);border-top:0;border-bottom:0;box-sizing:border-box}
+/* SVC-1216-703: ver a regra */
+.ds-busca-grupo{font-size:var(--texto-tamanho-12);line-height:16px;font-weight:600;letter-spacing:0;text-transform:none}
+/* SVC-1216-709: ver a regra */
+.mt-barra .v2-bt-t{display:none}
+@media (min-width:1280px){
+#conteudo[data-v2-lista]>.mt-barra .v2-bt-t{display:inline;font-size:var(--texto-tamanho-14);line-height:20px;font-weight:500;color:var(--texto-principal);white-space:nowrap}
+#conteudo[data-v2-lista]>.mt-barra button[data-v2-rot],#conteudo[data-v2-lista]>.mt-barra :is(.mt-ord,.fin-sel):has(> .v2-bt-t){width:auto;padding:0 var(--espaco-12);gap:var(--espaco-8)}
+}

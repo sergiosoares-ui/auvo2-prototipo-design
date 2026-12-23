@@ -1,0 +1,77 @@
+/* bloco 81 do protótipo v142 (menu em trilho), copiado sem mudança */
+
+:root{--mn-ind:var(--acao-primaria)}
+@media (min-width:600px){nav[aria-label="Cadastros"]:not(.aj-coln),nav[aria-label="Configurações"]:not(.aj-coln){display:none !important}} /* 23/11: a coluna de Ajustes (.aj-coln) tem o mesmo nome acessível e não se esconde */
+#mn-i{position:fixed;left:var(--v1-nav);top:65px;right:0;bottom:0;overflow:auto;z-index:69;background:var(--fundo-app);padding:var(--md-sys-space-24);box-sizing:border-box;color:var(--texto-principal);display:none} #mn-i.ab{display:block}
+#mn-i input{width:min(420px,100%);height:40px;box-sizing:border-box;padding:0 var(--md-sys-space-12);border:1px solid var(--borda-campo);border-radius:var(--md-sys-shape-corner-small);font:inherit;margin-bottom:20px;display:block}
+#mn-i .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--md-sys-space-12);align-items:start}
+#mn-i .bl{background:var(--fundo-superficie);border:1px solid var(--borda-linha);border-radius:var(--canto-card);box-shadow:var(--sombra-1);padding:var(--md-sys-space-12)}
+#mn-i h5{margin:0 0 var(--md-sys-space-8);font-size:12.5px;font-weight:600;color:var(--texto-secundario)}
+#mn-i button{all:unset;position:relative;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:6px var(--md-sys-space-8);border-radius:6px;font-size:var(--texto-tamanho-14);color:var(--acao-primaria)} #mn-i button:hover{background:var(--fundo-selecionado)} #mn-i button:focus-visible{outline:2px solid var(--realce-lilas)}
+.mn-voando [role=menu]{opacity:0 !important}
+
+/* 20/11 ML-2 (Maira, 19/11: (inteiro em dd01c11fe) */
+:root{--mn-trilho:72px;--mn-largo:216px;--mn-linha:rgba(255,255,255,.07);--mn-hover:rgba(255,255,255,.06)}
+@media (min-width:600px){:root{--v1-nav-trilho:var(--mn-trilho) !important;--v1-nav:var(--mn-trilho) !important}:root.mn-larga{--v1-nav:var(--mn-largo) !important}}
+#mn-r{position:fixed;left:0;top:0;bottom:0;width:var(--v1-nav);z-index:90;background:linear-gradient(180deg,#130F24 0%,#191431 100%);color:var(--texto-sobre-acao);border-right:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;align-items:stretch;padding:0 0 var(--md-sys-space-8);box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+/* 20/11 ML-2, conserto: (inteiro em dd01c11fe) */
+#mn-r,#topo{transition:width .15s cubic-bezier(.2,0,0,1),left .15s cubic-bezier(.2,0,0,1)} #conteudo{transition:margin-left .15s cubic-bezier(.2,0,0,1)}
+@media (prefers-reduced-motion:reduce){#mn-r,#topo,#conteudo,#mn-r button,#mn-r .sv svg{transition:none}}
+/* logo «Auvo 2.0 v1»: 2.0 em branco; v1 como no estudo (12, lilás claro) */
+#mn-r .lg{position:sticky;top:0;z-index:1;background:var(--menu-fundo);height:64px;flex:none;display:flex;flex-wrap:wrap;align-items:center;align-content:center;column-gap:var(--md-sys-space-4);padding:0 var(--md-sys-space-16);border-bottom:1px solid var(--mn-linha);white-space:nowrap;overflow:hidden;line-height:1.1}
+/* #1204-discovery-46: ver a regra e o mural */
+#mn-r .lg img{display:block;flex:none}
+#mn-r .lg .lg-simb{display:none}
+#mn-r .lg .lg-ver{margin-left:calc(var(--md-sys-space-32) + var(--md-sys-space-8))}
+#mn-r .lg b{font-size:var(--md-sys-typescale-title-medium-size);font-weight:800;letter-spacing:-.2px;color:var(--fundo-app)}
+#mn-r .lg small{font-size:var(--md-sys-typescale-label-medium-size);font-weight:600;color:var(--menu-texto-secundario)}
+#mn-r.fe .lg{justify-content:center;padding:0;row-gap:var(--md-sys-space-4)}
+#mn-r.fe .lg .lg-logo{display:none}
+#mn-r.fe .lg .lg-simb{display:block}
+#mn-r.fe .lg .lg-ver{flex-basis:100%;margin-left:0;text-align:center}
+#mn-r.fe .lg .ver,#mn-r.fe .lg small{font-size:var(--md-sys-typescale-label-small-size)}
+#mn-r .mid{flex:1 0 auto;display:flex;flex-direction:column;gap:var(--md-sys-space-4);padding-top:var(--md-sys-space-8)} /* 25/11 MEN-2: vão de 4 entre os itens (DS 478:5330) */
+#mn-r .rod{flex:none;display:flex;flex-direction:column;gap:var(--md-sys-space-2);border-top:1px solid var(--mn-linha);padding-top:var(--md-sys-space-4)}
+/* item (1º nível, botão de abrir/recolher, usuário): ícone e nome lado a lado; no trilho, só o ícone, centrado (o nome fica no texto acessível e na dica) */
+#mn-r button:not(.lec-bt){all:unset;position:relative;box-sizing:border-box;cursor:pointer;display:flex;flex:none;align-items:center;gap:var(--md-sys-space-12);min-height:38px;margin:0 var(--md-sys-space-8);padding:0 var(--md-sys-space-12);border-radius:var(--md-sys-shape-corner-small);color:var(--menu-texto-secundario);font-size:var(--md-sys-typescale-body-medium-size);font-weight:500;line-height:1.2;white-space:nowrap;text-align:left;transition:background-color .14s cubic-bezier(.2,0,0,1),color .14s cubic-bezier(.2,0,0,1)}
+#mn-r button:not([data-at="1"]):not(.lec-bt):hover{background:var(--mn-hover);color:var(--texto-sobre-acao)}
+#mn-r button[data-at="1"]{background:rgba(139,118,240,.2);color:var(--texto-sobre-acao);font-weight:600;box-shadow:inset 3px 0 0 #8B76F0,inset 0 0 0 1px rgba(139,118,240,.22)}
+#mn-r button:not(.lec-bt):focus-visible{outline:2px solid var(--realce-lilas);outline-offset:1px}
+#mn-r .ic{position:relative;width:20px;height:20px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--menu-texto-secundario);transition:color .14s cubic-bezier(.2,0,0,1)}
+#mn-r .ic svg{width:20px !important;height:20px !important}
+#mn-r button:not(.lec-bt):hover .ic,#mn-r button[data-at="1"] .ic,#mn-r .it[aria-expanded="true"] .ic{color:var(--texto-sobre-acao)} /* 25/11 MEN-3: branco ativo e hover */
+#mn-r .nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#mn-r .sv{flex:none;display:flex;color:var(--menu-texto-secundario)} #mn-r .sv svg{width:16px !important;height:16px !important;transition:transform .15s cubic-bezier(.2,0,0,1)}
+#mn-r [aria-expanded="true"] > .sv svg{transform:rotate(180deg)}
+#mn-r .pt{position:absolute;top:-2px;right:-3px;width:6px;height:6px;border-radius:50%;background:var(--risco-sobre-escuro);box-shadow:0 0 0 2px var(--menu-fundo)}
+/* #1204-discovery-56, #1206-desenho-revisao-45: ver a regra e o mural */
+#mn-r .lec-bt{position:sticky;top:calc(64px + var(--md-sys-space-8));z-index:2;align-self:flex-end;margin:var(--md-sys-space-8) var(--md-sys-space-12) 0 0;background:transparent;border:0;color:var(--menu-texto-secundario)}
+#mn-r.ab .lg{overflow:visible}
+#mn-r.ab .lg::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 1px);height:calc(var(--md-sys-space-32) + var(--md-sys-space-16) - 1px);background:var(--menu-fundo)}
+#mn-r .lec-bt:hover{background:var(--mn-hover);color:var(--fundo-app)} /* 25/11 MEN-2: «Recolher do menu» do DS (477:1730): botão de ícone de 32 da cor do menu, sem a caixa branca */
+#mn-r.fe .lec-bt{position:relative;top:auto;align-self:center;margin:var(--md-sys-space-8) 0}
+#mn-r .us .ic{width:var(--md-sys-control-height-small);height:var(--md-sys-control-height-small);margin-left:calc(var(--md-sys-space-8) * -1);border-radius:50%;background:var(--acao-primaria);color:var(--texto-sobre-acao);font-size:var(--md-sys-typescale-label-medium-size);font-weight:700;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+#mn-r.fe button:not(.lec-bt){justify-content:center;padding:0} /* MEN-3: sem tirar fundo e fio; o mouse por cima e o marcado do trilho são os do menu aberto */
+#mn-r.fe button.us{background:transparent;box-shadow:none}
+#mn-r.fe .nm,#mn-r.fe .sv{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+#mn-r.fe .us .ic{margin-left:0}
+/* sanfona do 2º e do 3º nível, logo abaixo do item, com o fio à esquerda (estudo B) */
+#mn-r .sanf{flex:none;display:flex;flex-direction:column;gap:var(--md-sys-space-2);margin:0 var(--md-sys-space-8) var(--md-sys-space-4) calc(var(--md-sys-space-24) + var(--md-sys-space-4));border-left:1px solid var(--mn-linha)}
+#mn-r .sanf.n3{margin:0 0 var(--md-sys-space-4) var(--md-sys-space-12)}
+#mn-r .sanf button{margin:0;min-height:var(--md-sys-control-height-small);padding:0 var(--md-sys-space-8) 0 var(--md-sys-space-12);border-radius:0 var(--md-sys-shape-corner-small) var(--md-sys-shape-corner-small) 0;color:var(--menu-texto-secundario)}
+#mn-r .sanf button[data-at="1"],#mn-r .sanf .sf[aria-expanded="true"]{color:var(--fundo-app)}
+#mn-r .sanf .sf[aria-expanded="true"]{font-weight:700}
+#mn-r .sanf h4{margin:var(--md-sys-space-12) var(--md-sys-space-12) var(--md-sys-space-2);font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--menu-texto-secundario)}
+#mn-r .sanf .pto{flex:none;width:var(--md-sys-space-8);height:var(--md-sys-space-8);border-radius:50%;background:var(--risco-texto)}
+#mn-r .sanf .num{flex:none;min-width:20px;height:18px;padding:0 var(--md-sys-space-8);box-sizing:border-box;border-radius:999px;background:var(--mn-linha);color:var(--fundo-app);font-size:var(--md-sys-typescale-label-small-size);font-weight:700;line-height:18px;text-align:center}
+
+/* #1125-discovery-47: ver a regra e o mural */
+#mn-r.fe button:not(.lec-bt):not(.us) .pt{top:var(--md-sys-space-2);right:calc(50% - var(--md-sys-space-12) - var(--md-sys-space-2))} /* o ponto de risco fica no canto do ícone (20) */
+/* 25/11 MEN-2: Dica (tooltip simples) do DS (411:1836): o nome do item do trilho, a 8 à direita dele, centrada na altura; não cobre o item de baixo */
+.ds-dica{position:fixed;z-index:200;pointer-events:none;box-sizing:border-box;max-width:240px;background:var(--texto-principal);color:var(--fundo-superficie);font-size:var(--md-sys-typescale-body-small-size);font-weight:500;line-height:1.3;padding:var(--md-sys-space-4) var(--md-sys-space-8);border-radius:var(--md-sys-shape-corner-extra-small);white-space:nowrap;opacity:0;transform:translate(-4px,-50%);transition:opacity .12s,transform .12s}
+.ds-dica.on{opacity:1;transform:translate(0,-50%)}
+@media (prefers-reduced-motion:reduce){.ds-dica{transition:none}}
+/* 25/11 MEN-2 (Maira, MEN-1 p1: (inteiro em dd01c11fe) */
+:root{--mn-coluna:232px}
+:root.mn-temcol #topo{left:calc(var(--v1-nav) + var(--mn-coluna))}
+:root.mn-temcol #conteudo{margin-left:calc(var(--v1-nav) + var(--mn-coluna))}

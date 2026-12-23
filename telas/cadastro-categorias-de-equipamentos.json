@@ -1,0 +1,136 @@
+{
+ "id": "cadastro-categorias-de-equipamentos",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Inventários e serviços"
+ ],
+ "fonte": "v142: Ajustes › Cadastro › Inventários e serviços › Categorias de equipamentos, que eram abas do cadastro; AJC-1 (#1124-discovery-7): a navegação é só pela coluna (MIG-AJUSTES-026)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Inventários e serviços",
+  "item": "Categorias de equipamentos",
+  "indice": "ajustes-cadastro",
+  "topo": [
+   {
+    "t": "?",
+    "tipo": "ajuda"
+   },
+   {
+    "t": "+ Novo ▾",
+    "tipo": "pri"
+   },
+   {
+    "t": "⋮",
+    "tipo": "mais"
+   }
+  ],
+  "tipo": "lista",
+  "barra": {
+   "busca": "Buscar",
+   "filtros": true,
+   "ordenar": [
+    "Ordenar: padrão",
+    "Nome A–Z",
+    "Nome Z–A"
+   ]
+  },
+  "usado": "usado no Equipamento",
+  "criado": {
+   "Criar equipamento": {
+    "em": "cadastro-equipamentos",
+    "s": "{Cliente}|Sem cliente · da empresa",
+    "d": [
+     "{Categoria}",
+     "Equipamento"
+    ]
+   },
+   "Criar categoria de equipamento": {
+    "em": "cadastro-categorias-de-equipamentos",
+    "op": "tela|cadastro-equipamentos|+ Novo ▾|Categoriaagrupa os equipamentos",
+    "s": "{Modelo de especificação}",
+    "d": [
+     "Categoria de equipamento"
+    ]
+   },
+   "Criar modelo de especificação": {
+    "em": "cadastro-modelos-de-especificacao",
+    "op": "tela|cadastro-equipamentos|+ Novo ▾|Modeloitens que o equipamento da categoria já traz",
+    "s": "{Itens do modelo}",
+    "d": [
+     "Modelo de especificação"
+    ]
+   }
+  },
+  "criarDe": "cadastro-equipamentos",
+  "topoDe": true,
+  "de": "ajustes.cadastros.categorias-de-equipamentos",
+  "dados": [
+   {
+    "titulo": "Categorias de equipamentos",
+    "cols": [
+     "",
+     "Nome",
+     "Tipo",
+     "Ações"
+    ],
+    "grade": "28px minmax(0px, 1fr) minmax(120px, 180px) max-content",
+    "linhas": [
+     {
+      "t": "Split",
+      "s": "Split padrão",
+      "d": [
+       "Categoria de equipamento"
+      ],
+      "acao": [
+       "Editar"
+      ],
+      "mais": true,
+      "v": {
+       "Nome": "Split",
+       "Modelo de especificação": "Split padrão"
+      }
+     },
+     {
+      "t": "Chiller",
+      "s": "Chiller",
+      "d": [
+       "Categoria de equipamento"
+      ],
+      "acao": [
+       "Editar"
+      ],
+      "mais": true,
+      "v": {
+       "Nome": "Chiller",
+       "Modelo de especificação": "Chiller"
+      }
+     },
+     {
+      "t": "Self contained",
+      "s": "",
+      "d": [
+       "Categoria de equipamento"
+      ],
+      "acao": [
+       "Editar"
+      ],
+      "mais": true,
+      "v": {
+       "Nome": "Self contained",
+       "Modelo de especificação": ""
+      }
+     }
+    ]
+   }
+  ],
+  "depois": [],
+  "_simulado": "itens de exemplo da v142 (cadastro-config-dados-v2.js: catequip, modespec, catprod e estoque; base-simulada-v2.js: ESTOQUES_SIM)",
+  "filtros": {
+   "Status": "ativos"
+  },
+  "filtrosDe": "cadastro-equipes"
+ }
+}

@@ -1,0 +1,541 @@
+{
+ "id": "planejamento",
+ "titulo": "Planos",
+ "menu": [
+  "Planos"
+ ],
+ "area": "Agenda",
+ "capturasDe": {
+  "Projetos": "projetos",
+  "PMOC": "pmoc",
+  "Manutenção": "manutencao",
+  "*": "projetos"
+ },
+ "nota": "13/11 (Maira, #1113-discovery-60): tela única no trilho com os cards de Projetos, PMOC e Manutenção e um indicador totalizador por tipo, que filtra os cards. Os cards são os mesmos de telas/projetos.json e telas/pmoc.json (tipos projeto e recorrente, sem card novo, #1113-discovery-11); «grupo» marca o tipo de cada card para o indicador. Base: dados.json › projetos e recorrentes (PMOC e Manutenção), com operacao.*. 15/11 (Maira, #1115-discovery-22: «Na tela de planejamento so aparece planejamento, nao é para aparecer card de terefa»; Desenho B): PMOC e manutenção vêm como card do plano (objeto PMOC ou Manutenção, status do plano stRec, ícone do tipo), não mais como «Tarefa N»; os indicadores contam PMOC e manutenções, não «tarefas recorrentes». Card aberto, Mais opções e detalhe ficam como estavam. 15/11 (#1115-discovery-24, Desenho B): o «+ Novo» oferece Novo projeto (aba de criar do projeto), Novo PMOC (EQ-016, Cadastrar PMOC) e Nova manutenção (CT-002, o contrato: a manutenção nasce do contrato ou da tarefa com repetição, OB-2); nenhuma aba nova. 16/11 (Maira, #1116-discovery-25: «Eles tem os mesmo status de projeto»; Desenho B): o card do plano de PMOC e de Manutenção usa os status de Projeto (op.st), com o mesmo texto, cor e ícone do card de Projeto; saem Ativa, Perto do fim e Encerrada do card do plano. A «Situação do contrato» (stRec) segue onde já estava, em A planejar. 16/11 (Maira, #1116-discovery-41 item 2: «No indicador totalizador, deve aparecer os status cross tipo de card… E ao clicar no indicador de um tipo de card, na barra de ferramentas, deve aparecer os filtros por status… do lado de fora»; Desenho B): o «Todos» quebra pelo status (op.st) nos três tipos; filtrosStatus põe as pílulas de status na barra quando Projetos, PMOC ou Manutenção está ligado. 16/11 (Maira, #1116-discovery-43, itens 10 a 12): sem OS vinculada = A planejar, com OS vinculada = Em andamento (mudam o projeto 1026, o PMOC 12 lojas e o PMOC anual 20 aparelhos); a Manutenção diz o status no feminino (Atrasada, Finalizada) e o objeto se chama «Manutenção preventiva» no card, no indicador e no «+ Novo».",
+ "barra": {
+  "busca": "Buscar projeto, tarefa, cliente, contrato ou responsável",
+  "periodo": "Período",
+  "seta": true,
+  "rotulos": {
+   "filtro": "Filtros",
+   "agrupar": "Agrupar por",
+   "ordenar": "Ordenar por"
+  }
+ },
+ "fontes": [
+  {
+   "tipo": "projeto",
+   "de": "projetos"
+  },
+  {
+   "tipo": "recorrente",
+   "de": "recorrentes",
+   "onde": {
+    "tipo": {
+     "em": [
+      "PMOC",
+      "Manutenção"
+     ]
+    }
+   }
+  }
+ ],
+ "ordenar": [
+  {
+   "campo": "grupo",
+   "valores": [
+    "Projetos",
+    "PMOC",
+    "Manutenção"
+   ]
+  },
+  {
+   "campo": "op.ordem",
+   "valores": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  }
+ ],
+ "tipos": {
+  "projeto": {
+   "porItem": true,
+   "junta": {
+    "de": "operacao.projetos",
+    "campo": "cod"
+   },
+   "filtro": {
+    "op.noPeriodo": true
+   },
+   "objeto": "Projeto",
+   "status": "{op.st}",
+   "cor": [
+    {
+     "se": {
+      "op.st": "Atrasado"
+     },
+     "v": "vermelho"
+    },
+    {
+     "se": {
+      "op.st": "A Planejar"
+     },
+     "v": "amarelo"
+    },
+    {
+     "se": {
+      "op.st": "Em Andamento"
+     },
+     "v": "azul"
+    },
+    {
+     "se": {
+      "op.st": "Finalizado"
+     },
+     "v": "verde"
+    },
+    {
+     "v": "cinza"
+    }
+   ],
+   "icone": [
+    {
+     "se": {
+      "op.st": "Atrasado"
+     },
+     "v": "agenda-ponta-critica"
+    },
+    {
+     "se": {
+      "op.st": "A Planejar"
+     },
+     "v": "ponta-agenda"
+    },
+    {
+     "se": {
+      "op.st": "Em Andamento"
+     },
+     "v": "agenda-ponta-andamento"
+    },
+    {
+     "v": "st-concluida"
+    }
+   ],
+   "grade": "44px 136px minmax(0px,1fr) 352px 112px 36px 16px",
+   "etiquetas": "op.alertas", "etiquetasNoId": true,
+   "titulo": "Projeto {cod} · {titulo}",
+   "sub": [
+    {
+     "texto": "{cliente} · {Contrato}"
+    }
+   ],
+   "celulas": [
+    {
+     "v": "{Tarefas}",
+     "r": "OS feitas",
+     "w": 88,
+     "tipo": "contagem"
+    },
+    {
+     "v": "{Período}",
+     "r": "Período",
+     "w": 120,
+     "tipo": "data"
+    },
+    {
+     "v": "{resp}",
+     "r": "Responsável",
+     "w": 112,
+     "tipo": "pessoa"
+    }
+   ],
+   "principal": "Abrir",
+   "maisDe": "op.mais",
+   "aberto": {
+    "de": "op.ab"
+   },
+   "abertoTopo": [
+    {
+     "v": "{Valor total|tira:^R. 0,00$}",
+     "r": "Valor",
+     "porCard": true
+    },
+    {
+     "v": "{resp|ou:—}",
+     "r": "Responsável"
+    },
+    {
+     "v": "{OS feitas|ou:—}",
+     "r": "OS feitas"
+    }
+   ],
+   "abertoTopoNota": "23/11 PL-2 (Maira, #1123-discovery-13 item 2: «(a) o card fica como está, e os três dados aparecem no card aberto»): Valor, Responsável e OS feitas na linha superior do card aberto; o card fechado não muda. Projeto: dados.json › projetos (Valor total, resp, OS feitas). 28/11 PLV-2 (pedido da Maestro W, regra do lote: «Valor total» na linha de cima do card aberto de Projeto, só com valor): o Valor entra só no projeto com valor (R$ 0,00 conta como sem valor; porCard guarda o lugar vazio, pedido 121338); o mesmo em Planos › Projetos (projetos.json).",
+   "grupo": "Projetos"
+  },
+  "recorrente": {
+   "porItem": true,
+   "junta": {
+    "de": "operacao.recorrentes",
+    "campo": "n"
+   },
+   "objeto": [
+    {
+     "se": {
+      "tipo": "PMOC"
+     },
+     "v": "PMOC"
+    },
+    {
+     "v": "Manutenção preventiva"
+    }
+   ],
+   "status": "{op.st}",
+   "cor": [
+    {
+     "se": {
+      "op.st": "Atrasada"
+     },
+     "v": "vermelho"
+    },
+    {
+     "se": {
+      "op.st": "Atrasado"
+     },
+     "v": "vermelho"
+    },
+    {
+     "se": {
+      "op.st": "A Planejar"
+     },
+     "v": "amarelo"
+    },
+    {
+     "se": {
+      "op.st": "Em Andamento"
+     },
+     "v": "azul"
+    },
+    {
+     "se": {
+      "op.st": "Finalizado"
+     },
+     "v": "verde"
+    },
+    {
+     "se": {
+      "op.st": "Finalizada"
+     },
+     "v": "verde"
+    },
+    {
+     "v": "cinza"
+    }
+   ],
+   "icone": [
+    {
+     "se": {
+      "op.st": "Atrasada"
+     },
+     "v": "agenda-ponta-critica"
+    },
+    {
+     "se": {
+      "op.st": "Atrasado"
+     },
+     "v": "agenda-ponta-critica"
+    },
+    {
+     "se": {
+      "op.st": "A Planejar"
+     },
+     "v": "ponta-agenda"
+    },
+    {
+     "se": {
+      "op.st": "Em Andamento"
+     },
+     "v": "agenda-ponta-andamento"
+    },
+    {
+     "se": {
+      "op.st": "Finalizada"
+     },
+     "v": "st-concluida"
+    },
+    {
+     "v": "st-concluida"
+    }
+   ],
+   "grade": "44px 136px minmax(0px,1fr) 352px 112px 36px 16px",
+   "titulo": "{titulo}",
+   "dica": "{tipo} · {titulo}",
+   "sub": [
+    {
+     "texto": "{cli|de:tabelas.clientes:nome} · Contrato {ct}"
+    }
+   ],
+   "celulas": [
+    {
+     "v": "{op.feitas}",
+     "r": "OS feitas",
+     "w": 88,
+     "tipo": "contagem"
+    },
+    {
+     "v": "{prox}",
+     "r": "Próxima OS",
+     "w": 120,
+     "tipo": "data"
+    },
+    {
+     "v": "{tec}",
+     "r": "Técnico",
+     "w": 112,
+     "tipo": "pessoa"
+    }
+   ],
+   "principal": "Abrir",
+   "maisDe": "op.mais",
+   "aberto": {
+    "de": "op.ab"
+   },
+   "abertoTopo": [
+    {
+     "v": "{valor|ou:—}",
+     "r": "Valor"
+    },
+    {
+     "v": "{resp|ou:—}",
+     "r": "Responsável"
+    },
+    {
+     "v": "{op.feitas|ou:—}",
+     "r": "OS feitas"
+    }
+   ],
+   "abertoTopoNota": "23/11 PL-2 (Maira, #1123-discovery-13 item 2: «(a) o card fica como está, e os três dados aparecem no card aberto»): Valor, Responsável e OS feitas na linha superior do card aberto; o card fechado não muda. PMOC e Manutenção: recorrentes não têm valor nem responsável no dado (aparece —); as OS feitas já estão na linha superior (op.ab, «OS feitas») e não se repetem.",
+   "grupo": [
+    {
+     "se": {
+      "tipo": "PMOC"
+     },
+     "v": "PMOC"
+    },
+    {
+     "v": "Manutenção"
+    }
+   ],
+   "detalhe": {
+    "objeto": "Tarefa",
+    "status": "{st}"
+   }
+  }
+ },
+ "indicadores": {
+  "estilo": "operacao",
+  "campo": "grupo",
+  "quebra": [
+   "Projetos",
+   "PMOC",
+   "Manutenção"
+  ],
+  "anel": [
+   [
+    "Projetos",
+    "#60606C"
+   ],
+   [
+    "PMOC",
+    "#949086"
+   ],
+   [
+    "Manutenção",
+    "#C9C5BC"
+   ]
+  ],
+  "zero": "nenhum agora",
+  "todas": {
+   "rotulo": "Todos",
+   "uni": [
+    "item",
+    "itens"
+   ],
+   "rod": [
+    {
+     "st": "A Planejar",
+     "rotulo": "A planejar",
+     "uni": [
+      "a planejar",
+      "a planejar"
+     ]
+    },
+    {
+     "st": "Em Andamento",
+     "rotulo": "Em andamento",
+     "uni": [
+      "em andamento",
+      "em andamento"
+     ]
+    },
+    {
+     "st": [
+      "Atrasado",
+      "Atrasada"
+     ],
+     "rotulo": "Atrasado",
+     "uni": [
+      "atrasado",
+      "atrasados"
+     ]
+    },
+    {
+     "st": [
+      "Finalizado",
+      "Finalizada"
+     ],
+     "rotulo": "Finalizado",
+     "uni": [
+      "finalizado",
+      "finalizados"
+     ]
+    }
+   ],
+   "dica": "Planejamento por status (Projetos, PMOC e Manutenção preventiva): {quebra}. Mostra todos os cards, sem filtros.",
+   "campo": "op.st",
+   "anel": [
+    [
+     "A Planejar",
+     "var(--status-amarelo)"
+    ],
+    [
+     "Em Andamento",
+     "#1D4ED8"
+    ],
+    [
+     [
+      "Atrasado",
+      "Atrasada"
+     ],
+     "#B91C1C"
+    ],
+    [
+     [
+      "Finalizado",
+      "Finalizada"
+     ],
+     "#15803D"
+    ]
+   ]
+  },
+  "itens": [
+   {
+    "rotulo": "Projetos",
+    "st": "Projetos",
+    "icone": "projetos",
+    "cor": "#60606C",
+    "onde": {
+     "grupo": "Projetos"
+    },
+    "uni": [
+     "projeto",
+     "projetos"
+    ],
+    "pessoa": "resp",
+    "dica": "{rotulo}: {k} de {n}. Clique para filtrar os cards; de novo, para desfazer."
+   },
+   {
+    "rotulo": "PMOC",
+    "st": "PMOC",
+    "icone": "pmoc",
+    "cor": "#60606C",
+    "onde": {
+     "grupo": "PMOC"
+    },
+    "uni": [
+     "PMOC",
+     "PMOC"
+    ],
+    "pessoa": "tec",
+    "dica": "{rotulo}: {k} de {n}. Clique para filtrar os cards; de novo, para desfazer."
+   },
+   {
+    "rotulo": "Manutenção preventiva",
+    "st": "Manutenção",
+    "icone": "manutencao",
+    "cor": "#60606C",
+    "onde": {
+     "grupo": "Manutenção"
+    },
+    "uni": [
+     "manutenção preventiva",
+     "manutenções preventivas"
+    ],
+    "pessoa": "tec",
+    "dica": "{rotulo}: {k} de {n}. Clique para filtrar os cards; de novo, para desfazer."
+   }
+  ]
+ },
+ "novo": [
+  [
+   "Novo projeto",
+   "Obra ou serviço longo, com várias tarefas."
+  ],
+  [
+   "Novo PMOC",
+   "Plano de manutenção com equipamentos, questionário e responsável técnico."
+  ],
+  [
+   "Nova manutenção preventiva",
+   "Pelo contrato: cliente, vigência, repetição, serviços e equipamentos cobertos."
+  ]
+ ],
+ "filtrosStatus": {
+  "indicadores": [
+   0,
+   1,
+   2
+  ],
+  "rotulo": "Status",
+  "itens": [
+   {
+    "rotulo": "A planejar",
+    "onde": {
+     "op.st": "A Planejar"
+    }
+   },
+   {
+    "rotulo": "Em andamento",
+    "onde": {
+     "op.st": "Em Andamento"
+    }
+   },
+   {
+    "rotulo": "Atrasado",
+    "onde": {
+     "op.st": {
+      "em": [
+       "Atrasado",
+       "Atrasada"
+      ]
+     }
+    }
+   },
+   {
+    "rotulo": "Finalizado",
+    "onde": {
+     "op.st": {
+      "em": [
+       "Finalizado",
+       "Finalizada"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "id": "config-monitoramento-do-app",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Colaboradores"
+ ],
+ "fonte": "v142: Ajustes › Configurações › Administrativo › Monitoramento do app (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Colaboradores",
+  "item": "Monitoramento do app",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "Estoque",
+    "n": "2",
+    "tela": "config-estoque"
+   },
+   {
+    "t": "Perfis e acesso",
+    "n": "5",
+    "tela": "config-perfis-e-acesso"
+   },
+   {
+    "t": "Monitoramento do app",
+    "n": "6",
+    "tela": "config-monitoramento-do-app"
+   }
+  ],
+  "topo": [],
+  "tipo": "config",
+  "de": "ajustes.config.monitoramento-do-app",
+  "vai": {
+   "Colaboradores ›": "ajustes-cadastro"
+  },
+  "avisoChave": [
+   "Alertas só dentro da jornada"
+  ],
+  "editar": {
+   "Usuário (técnico de campo)": {
+    "tipo": "escolha",
+    "opcoes": [
+     "1 min",
+     "2 min",
+     "5 min",
+     "10 min",
+     "15 min",
+     "30 min",
+     "Não monitorar"
+    ],
+    "padrao": "5 min"
+   },
+   "Gestor": {
+    "tipo": "escolha",
+    "opcoes": [
+     "1 min",
+     "2 min",
+     "5 min",
+     "10 min",
+     "15 min",
+     "30 min",
+     "Não monitorar"
+    ],
+    "padrao": "Não monitorar"
+   },
+   "Administrador": {
+    "tipo": "escolha",
+    "opcoes": [
+     "1 min",
+     "2 min",
+     "5 min",
+     "10 min",
+     "15 min",
+     "30 min",
+     "Não monitorar"
+    ],
+    "padrao": "Não monitorar"
+   },
+   "Financeiro": {
+    "tipo": "escolha",
+    "opcoes": [
+     "1 min",
+     "2 min",
+     "5 min",
+     "10 min",
+     "15 min",
+     "30 min",
+     "Não monitorar"
+    ],
+    "padrao": "Não monitorar"
+   },
+   "AuvoChat": {
+    "tipo": "escolha",
+    "opcoes": [
+     "1 min",
+     "2 min",
+     "5 min",
+     "10 min",
+     "15 min",
+     "30 min",
+     "Não monitorar"
+    ],
+    "padrao": "Não monitorar"
+   }
+  }
+ }
+}

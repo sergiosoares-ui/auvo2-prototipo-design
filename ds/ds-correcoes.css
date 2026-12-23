@@ -1,0 +1,264 @@
+/* Correções globais do DS no protótipo v1, por seletor (linha /ds-codigo, 28/10/2026).
+ * Pedido do revisor do Figma aprovado pela Maira: mural #1028-discovery-4 (etapa 2, campos e áreas de interação) e -5.
+ * Nenhuma tela é editada: o seletor pega o que já está no código. Carregar depois de ds-tokens.css.
+ * Medido antes e depois por produto/v1/verificador/a11y.mjs (sem e com a camada). */
+
+/* 1. Campo de formulário: altura 36, canto 8, borda --borda-campo e foco --borda-foco.
+ *    «Campo» = input de texto e seleção cuja borda já usa var(--borda-campo) no estilo da tela (formulários, Aba de ação,
+ *    Tela de cadastro, Tela focada), mais os campos desenhados por classe com a mesma borda (.at-campo, .fn-c, .nb-c,
+ *    .v1a-c, .v1cc-f, .v1f-campo a 38; .at-vinc-novo, .v1b-novo a 34; .v1imp-l). Ficam fora, de propósito: o controle
+ *    compacto de 32 da barra de ferramentas e dos filtros (borda --borda-sutil; exceção combinada), o campo da célula
+ *    de tabela (.at-tab, 30, compacto), as caixas do código de verificação (.at-otp), a busca do topo e as caixas de
+ *    seleção. !important porque o valor da tela está no atributo style ou numa classe da tela. */
+:is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]), select):is([style*="--borda-campo"], :is(.at-campo, .fn-c, .nb-c, .v1a-c, .v1cc-f, .v1f-campo, .at-vinc-novo, .v1b-novo, .v1imp-l) *) {
+  box-sizing: border-box !important;
+  height: var(--altura-36) !important;
+  min-height: var(--altura-36) !important;
+  border-radius: var(--canto-campo) !important;
+  border-color: var(--borda-campo) !important;
+}
+textarea:is([style*="--borda-campo"], :is(.at-campo, .fn-c, .nb-c, .v1a-c, .v1cc-f, .v1f-campo, .v1imp-l, .v1c-nota) *) {
+  border-radius: var(--canto-campo) !important;
+  border-color: var(--borda-campo) !important;
+}
+:is(input:not([type=checkbox]):not([type=radio]), select, textarea):is([style*="--borda-campo"], :is(.at-campo, .fn-c, .nb-c, .v1a-c, .v1cc-f, .v1f-campo, .at-vinc-novo, .v1b-novo, .v1imp-l, .v1c-nota) *):focus {
+  border-color: var(--borda-foco) !important;
+}
+
+/* 1b. Campo com a borda antiga escrita à mão (#BAB6AD, 2,02:1 sobre o branco; achado no a11y.mjs de 28/10 depois da
+ *     inclusão): os campos de 40 do novo item em Ajustes viram campo de 36 como os de cima; a seleção em pílula
+ *     (canto 15, «Equipe» do Agendar) é controle compacto e só troca a borda pelo token, sem mudar a forma. O runtime
+ *     do protótipo reescreve o style em rgb(), por isso as duas grafias. */
+:is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]), select):is([style*="#BAB6AD" i], [style*="186, 182, 173"]):not([style*="border-radius:15px"], [style*="border-radius: 15px"]) {
+  box-sizing: border-box !important;
+  height: var(--altura-36) !important;
+  min-height: var(--altura-36) !important;
+  border-radius: var(--canto-campo) !important;
+}
+:is(input, select, textarea):is([style*="#BAB6AD" i], [style*="186, 182, 173"]) {
+  border-color: var(--borda-campo) !important;
+}
+:is(input, select, textarea):is([style*="#BAB6AD" i], [style*="186, 182, 173"]):focus {
+  border-color: var(--borda-foco) !important;
+}
+
+/* 1c. Caixa de seleção com 16 px em todos os estados (vazia, marcada, parcial, foco, desabilitada), pedido da Maira de
+ *     28/10 (#1028-discovery-84). Pega a caixa nativa e a desenhada (role=checkbox que é a própria caixa: 14, 18 e 20 no
+ *     código de 28/10; o runtime embrulha o ✓ num elemento, por isso o filtro é «sem caixa com borda dentro»). Fica
+ *     fora o botão role=checkbox que embrulha caixa e rótulo (a caixa de dentro já tem 16) e o interruptor de Ajustes
+ *     (.v1a-tg input) e a Chave do DS (.ds-chave, FALTAS-1130). A área de clique de 24 vem da regra 3 (pseudo-elemento) na desenhada e do <label> em volta na
+ *     nativa; o anel de foco não muda. */
+:is(input[type=checkbox]:not(.v1a-tg input):where(:not(.ds-chave)), [role=checkbox]:not(:has([style*="border"]))) {
+  box-sizing: border-box !important;
+  width: var(--altura-caixa-selecao) !important;
+  height: var(--altura-caixa-selecao) !important;
+  min-width: var(--altura-caixa-selecao) !important;
+  min-height: var(--altura-caixa-selecao) !important;
+  flex: none !important;
+}
+[role=checkbox]:not(:has([style*="border"])) {
+  border-radius: var(--canto-caixa) !important;
+  padding: 0 !important;
+  font-size: var(--texto-tamanho-11) !important;
+  line-height: 1 !important;
+}
+
+/* 2. Anel de foco nas listas claras de Ajustes (Cadastros, Configurações): a regra «nav :focus-visible» trocava o anel
+ *    por #D3C8EE, feito para o menu escuro, e dava 1,58:1 sobre o branco. Fora do menu Principal, volta ao --borda-foco. */
+nav:not([aria-label="Principal"]) :focus-visible {
+  outline-color: var(--borda-foco);
+}
+
+/* 3. Área de clique de no mínimo 24 × 24 (WCAG 2.2, 2.5.8) sem mudar o desenho: um pseudo-elemento transparente cresce
+ *    só o que falta até 24 em cada eixo (min(0px, 50% − 12px)); controle de 24 ou mais fica igual. Vale para remover
+ *    filtro, Limpar filtros, setas, caixas de seleção dos cards e das linhas, chaves e botões de ajuda.
+ *    - Só em controle-folha (sem outro controle dentro), para o pseudo-elemento não cobrir um botão interno. Conta como
+ *      controle também role=link/menuitem/tab/option e qualquer [tabindex] focável (13/11: o ::after cobria o nome do cliente,
+ *      role=link, dentro da linha-botão do Painel, achado da /desenho em 750de51e).
+ *    - position: relative entra com especificidade zero (:where): se a tela já posiciona o controle (absolute, fixed,
+ *      sticky), vale o da tela. */
+:where(:is(button, [role=button], [role=checkbox], [role=switch], [role=tab], [role=menuitem], a[href], summary):not(:has(button, a[href], input, select, textarea, [role=button], [role=checkbox], [role=switch], [role=link], [role=menuitem], [role=tab], [role=option], [tabindex]:not([tabindex="-1"])))) {
+  position: relative; /* especificidade zero inteira (o :not(:has()) fica dentro do :where): .pular e outros posicionados por classe mantêm o deles */
+}
+:is(button, [role=button], [role=checkbox], [role=switch], [role=tab], [role=menuitem], a[href], summary):not(:has(button, a[href], input, select, textarea, [role=button], [role=checkbox], [role=switch], [role=link], [role=menuitem], [role=tab], [role=option], [tabindex]:not([tabindex="-1"])))::after {
+  content: "";
+  position: absolute;
+  top: min(0px, calc(50% - 12px));
+  bottom: min(0px, calc(50% - 12px));
+  left: min(0px, calc(50% - 12px));
+  right: min(0px, calc(50% - 12px));
+}
+
+/* 3b. all:unset zera o position; sem relative a área de 24 cobre o contêiner (pacote 00, #1112-ds-codigo-5). */
+html body :is(.r122-link, .r122-acao, .det-volta, .det-mais, .det-abas button, .det-bt2, .det-link, .aj-mig button, .aj-idx button, .aj-seta, .rel-modo-menu button),
+html body #topo .aj-ajuda {
+  position: relative;
+}
+/* 3b, 26/11 (VOLTA-24, achado da Desenho W): o acoes-1.css põe o «←» Voltar das abas da v142 em position:static; aí o ::after de 24 do
+   item 3 se prendia à aba inteira e todo clique em área vazia ia ao Voltar (776 de 777 abas). relative com inset:auto não move nada (o
+   acoes-1.css também dá left:12px ao .v1f-x.v1f-volta, que com static não valia e com relative empurraria o botão) */
+html body #acx-camada .v1f-cab.v1f-cab-ac > .v1f-volta {
+  position: relative;
+  inset: auto;
+}
+/* 3c, 26/11 (MELH, achado da Revisão W, #1126-desenho-revisao-11): as notas de trabalho .at-melh da v142 («v1 · EQ-016 · campos
+   atuais…», «… a confirmar») só aparecem na conferência. O acoes-1.css as esconde com «#acx-camada body:not(.v1-conferencia) .at-melh»,
+   que nunca casa (não há body dentro do #acx-camada). Aqui, na ordem certa: o body por fora. Também o invólucro que só tem a nota. */
+body:not(.v1-conferencia) #acx-camada .at-melh,
+body:not(.v1-conferencia) #acx-camada [data-tela-area] > div:has(> .at-melh:only-child) {
+  display: none !important;
+}
+
+/* 9. Ícones Material Symbols Rounded cheio (Maira, I-1 a I-3, #1112-discovery-41).
+   A troca do ic() do motor e dos componentes para <span class="ms">nome</span> é da /desenho (aplicacao-2026-11-12/mapa-icones-material.json).
+   A fonte fica no próprio leve (ds/material-symbols-cheio.woff2, 13.180 bytes, 143 ligaduras; 02/12 + star (e os apelidos grade, star_border e star_outline), EST-QST, #1202-ds-codigo-40; 02/12 rodada-1202: união do 30/11 + account_balance (FALTAS-1130, /ds-codigo) com o 02/12 + help (e o apelido help_outline), #1202-ds-codigo-13, recorte refeito pela /ds-codigo; 16/11 + calendar_clock, gps_off, signal_disconnected, cancel e repeat, #1116-discovery-35; 16/11 noite + tactic, pedido 190606, feito no Mac pelo método da /ds-codigo, #1116-discovery-96; licença Apache 2.0): nada vem do Google. */
+@font-face {
+  font-family: "Material Symbols Rounded";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("material-symbols-cheio.woff2?v=89") format("woff2"); /* ?v = quantos glifos: sobe quando a fonte mudar */
+}
+.ms {
+  font-family: "Material Symbols Rounded";
+  font-weight: 400 !important; /* o rótulo herdado com peso maior troca o glifo (achado da /desenho, c43da8b9) */
+  font-style: normal;
+  font-size: var(--md-sys-typescale-title-medium-size); /* o tamanho do ícone de hoje: 16, 18 ou 20 conforme o lugar */
+  line-height: 1;
+  letter-spacing: 0 !important; /* espaçamento herdado do rótulo quebra a ligadura e o ícone vira palavra (c43da8b9) */
+  text-transform: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  vertical-align: middle;
+}
+
+/* 10. Camada de estado do M3 (Maira, M-5 do pacote 09; + Botão de texto, Botão de ícone e Botões segmentados, FALTAS-1130): a cor do texto do controle a 8% com o mouse em cima e a 12% pressionado,
+   por cima do fundo; nenhum token de estado por cor. Nos controles do DS: barra, ação principal e ⋯ do card, linha de controles das
+   colunas (#1112-ds-codigo-34). */
+:is(.mt-barra > button, .mt-barra label.b, [data-v1-org] [data-ds-zona="acao"], [data-v1-org] [data-ds-zona="mais"], .ltec-ctl > button, .ap-ctl > button, .ltec-busca-ln > button, .ap-busca-ln > button, .ds-botao-texto, .ds-botao-icone:not(:disabled):not([aria-disabled="true"]), .ds-seg > button:not(:disabled)):hover {
+  background-image: linear-gradient(rgb(from currentColor r g b / var(--camada-estado-hover)), rgb(from currentColor r g b / var(--camada-estado-hover)));
+}
+:is(.mt-barra > button, [data-v1-org] [data-ds-zona="acao"], [data-v1-org] [data-ds-zona="mais"], .ltec-ctl > button, .ap-ctl > button, .ltec-busca-ln > button, .ap-busca-ln > button, .ds-botao-texto, .ds-botao-icone:not(:disabled):not([aria-disabled="true"]), .ds-seg > button:not(:disabled)):active {
+  background-image: linear-gradient(rgb(from currentColor r g b / var(--camada-estado-pressionado)), rgb(from currentColor r g b / var(--camada-estado-pressionado)));
+}
+
+/* 11. Borda de controle a 3:1 (P-2 do pacote 09, decidido 12/11): campo de busca e botões das barras e das colunas usavam
+   --borda-sutil, que agora é a divisória clara. Controle usa --borda-campo; área e divisória continuam claras. */
+:is(.mt-barra label.b, .mt-barra > button, .ltec-busca, .ap-busca, .ltec-ctl > button, .ap-ctl > button, .ltec-busca-ln > button, .ap-busca-ln > button, .ltec-x, .ap-x) {
+  border-color: var(--borda-campo) !important;
+}
+
+/* 12. Linha de baixo dos campos (LV-10, opção B, Maira 12/11): contorno claro --borda-campo e, embaixo, --borda-campo-linha a 3:1,
+   como o campo do M3. Só em campo de texto, seleção e busca; botões e caixas ficam só com o contorno claro.
+   13/11: não vale em campo com erro ([aria-invalid=true] ou dentro de .err): a cor de erro da tela fica nos 4 lados. */
+:is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), select, textarea, .mt-barra label.b, .ltec-busca, .ap-busca, .cr-seg):not([aria-invalid="true"]):not(.err *) {
+  border-bottom-color: var(--borda-campo-linha) !important;
+}
+
+/* 13. Caixa de seleção e chave desligada continuam a 3:1 (K6-4): com o contorno claro do LV-10, elas usam a cor da linha. */
+.mt-linha > label input[type=checkbox]:not(:checked), input[type=checkbox]:not(:checked):where(:not(.ds-chave)), .aj-liga {
+  border-color: var(--borda-campo-linha) !important;
+}
+
+/* 14. Botão do card fechado com o mouse em cima do card (13/11, pedido da Maira via /discovery: «o hover apaga os botões»):
+   o fundo de hover do card (--card-hover, #F0EFF5) fica quase igual ao do botão tonal (--acao-secundaria, #EEECE7) e Abrir e ⋮
+   somem. Com o card em hover, os dois ficam em --fundo-superficie, como no card aberto (card.css); o hover do próprio botão
+   fica branco com contorno interno de 1 px em --borda-campo (a camada de 8 % sobre o branco dá #EDECEF, quase o fundo do card) e,
+   pressionado, a camada de 12 % (o background !important do card.css apaga a camada da regra 10). Especificidade alta para vencer o :hover do card.css. */
+.mt-linha > article[data-ds-estado="fechado"]:hover [data-v1-org] :is([data-ds-zona="acao"], [data-ds-zona="mais"]) {
+  background-color: var(--fundo-superficie) !important;
+}
+.mt-linha > article[data-ds-estado="fechado"]:hover [data-v1-org] :is([data-ds-zona="acao"], [data-ds-zona="mais"]):hover {
+  background-color: var(--fundo-superficie) !important;
+  box-shadow: inset 0 0 0 1px var(--borda-campo) !important;
+}
+.mt-linha > article[data-ds-estado="fechado"]:hover [data-v1-org] :is([data-ds-zona="acao"], [data-ds-zona="mais"]):active {
+  background-color: color-mix(in srgb, currentColor calc(var(--camada-estado-pressionado) * 100%), var(--fundo-superficie)) !important;
+}
+
+/* 15. Barra de Ajustes › Cadastro alinhada (fila de qualidade Q-2, «botões desalinhados», Maira 13/11): na mesma linha a busca
+   tinha 36 com contorno #EEECE7 (1,07:1, sem a linha de baixo do LV-10), o Filtros 36 e o Ordenar 30 com canto reto. Os três ficam
+   em 36 (a altura do Filtros, --md-sys-control-height-medium), com o canto e o contorno do campo. 35 telas. */
+.aj-barra > .aj-ord {
+  height: var(--md-sys-control-height-medium, 36px);
+  border-radius: var(--canto-campo);
+  border-color: var(--borda-campo);
+  background-color: var(--fundo-superficie);
+}
+.aj-barra > .aj-b {
+  border-color: var(--borda-campo);
+  border-bottom-color: var(--borda-campo-linha);
+}
+
+/* 17. Pacote 10, cores por composição (Maira, 13/11 12h08, envio-2026-11-13-120805.json, #1113-discovery-15: K10-2, K10-3 e K10-4
+   decididos na opção a). Regra do componente dinâmico (#1113-discovery-11): o mesmo componente, parametrizado pelo fundo.
+   K10-2 · hover do card fechado = a camada de 8 % sobre o BRANCO do card (#F2F1F6, o valor do estudo LV-10), não sobre o bege da página. */
+.mt-linha > article[data-ds-estado="fechado"]:hover {
+  background: linear-gradient(var(--card-hover), var(--card-hover)), var(--fundo-superficie) !important;
+}
+/* K10-3 · botão secundário fora do card no padrão da barra: branco, contorno --borda-campo, texto --texto-principal. Selecionado,
+   aberto ou pressionado fica como está (é estado, não variação). */
+[data-ds="Barra de ferramentas"] > button[aria-label="Filtros"]:not([aria-expanded="true"]),
+.lj-chips > .lj-chip:not([aria-pressed="true"]), .lj-dest > .lj-seta,
+button:is([style*="211, 207, 199"], [style*="#D3CFC7" i]) {
+  border-color: var(--borda-campo) !important;
+}
+[data-ds="Filtro de período"] > button:not([aria-expanded="true"]) {
+  background: var(--fundo-superficie) !important;
+  border-color: var(--borda-campo) !important;
+}
+.r1-tiles > .r1-tile:not([aria-pressed="true"]) {
+  color: var(--texto-principal) !important;
+  border-color: var(--borda-campo) !important;
+}
+/* K10-4 · botão tonal sobre o bege da página (Mais ações e Configurações do topo de Cadastro) no padrão da barra; contorno por
+   sombra interna para não mudar o tamanho. O tonal dentro de superfície branca (card, seção) continua tonal. */
+.meio > :is(.aj-tmais, .aj-tsec) {
+  background: var(--fundo-superficie) !important;
+  box-shadow: inset 0 0 0 1px var(--borda-campo) !important;
+}
+
+/* 18. Nome do status de atenção em #CA8A04 (K10-1c, Maira 13/11: «Mude a cor do texto para #CA8A04, e encerre o assunto. Mais para
+   frente podemos rever.»). Só o texto do status amarelo sobre fundo claro; a ponta e o ícone ficam como estão (#EAB308 com ícone
+   branco); no card aberto (cabeçalho roxo) vale o #FDBA74 de lá. */
+[data-cor="amarelo"] [data-ds-zona="status-nome"]:not(article[data-ds-estado="aberto"] *) {
+  color: var(--status-amarelo-texto) !important;
+}
+
+
+/* 20. Anel de foco visível em todo controle (WCAG 2.4.7; anel --borda-foco, decisão de 28/10, #1028-discovery-2). A regra geral
+   «:focus-visible» do card.css perde para todo botão com all:unset escrito por id ou classe (Jonas, sino, + Novo, Filtros, Período…):
+   429 controles sem foco visível em 136 telas (a11y.mjs no leve, 14/11). Também troca o anel #A692D6 escrito à mão (2,59:1) pelo
+   --borda-foco (3,05 a 3,6:1 nos fundos claros). Fora: o menu escuro (anel próprio) e os campos (foco na borda). No topo roxo do card
+   aberto o anel é branco (#8E7BC9 lá dá 1,99:1). */
+:is(button, a[href], summary, [role=button], [role=link], [role=tab], [role=menuitem], [role=menuitemcheckbox], [role=menuitemradio], [role=option], [role=checkbox], [role=radio], [role=switch], [tabindex]:not([tabindex="-1"]):not(input, select, textarea)):focus-visible:not(#mn-i *, #mn-r *, #mn-p *, nav[aria-label="Principal"] *) {
+  outline: 2px solid var(--borda-foco) !important;
+  outline-offset: 2px !important;
+}
+article[data-ds-estado="aberto"] [data-v1-org] :focus-visible {
+  outline-color: var(--texto-sobre-acao, #FFFFFF) !important;
+}
+
+/* 30/11 FOCO-BUSCA (achado da /estudos via Maestro W, FALTAS-1130 pacote 1): na busca da barra das listas o anel caía no campo de dentro, porque a regra
+   geral «input:focus-visible{… !important}» (card.css) vence o outline:0 do .mt-barra label.b input. O anel passa para a caixa, como no Campo com
+   unidade (.ds-campo-un:focus-within, criar.css) e na busca de cliente ([data-busca-cli], card.css); o campo de dentro fica sem contorno. */
+/* 06/12 FOCO-UNIDADE (#1206-desenho-w-125 (2)): o mesmo na busca do Cadastro e da Lixeira (.aj-b) */
+.aj-b:focus-within,
+.mt-barra label.b:focus-within {
+  outline: 2px solid var(--borda-foco);
+  outline-offset: 1px;
+  border-color: var(--acao-primaria) !important;
+}
+.aj-b input:focus-visible,
+.mt-barra label.b input:focus-visible {
+  outline: none !important;
+}

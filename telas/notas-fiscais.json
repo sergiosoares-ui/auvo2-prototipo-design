@@ -1,0 +1,229 @@
+{
+ "id": "notas-fiscais",
+ "titulo": "Financeiro",
+ "item": "Notas fiscais",
+ "menu": [
+  "Financeiro",
+  "Notas fiscais"
+ ],
+ "nota": "Igual à v142 (Financeiro › Notas fiscais). Card sem data-status, como na v142. Dados em dados.json › financeiro.notas.",
+ "fontes": [
+  {
+   "tipo": "nota",
+   "de": "financeiro.notas"
+  }
+ ],
+ "tipos": {
+  "nota": {
+   "porItem": true,
+   "objeto": "{obj}",
+   "status": "{st}",
+   "cor": "{cor}",
+   "icone": "{icone}",
+   "grade": "44px 152px minmax(0px,1fr) 320px 112px 36px 16px",
+   "titulo": "{titulo}",
+   "dica": "{titulo}",
+   "sub": [
+    {
+     "texto": "{cli}"
+    }
+   ],
+   "celulas": [
+    {
+     "se": {
+      "cels.0.r": "Valor"
+     },
+     "v": "{cels.0.v}",
+     "r": "Valor",
+     "w": 96,
+     "tipo": "{cels.0.tipo}"
+    },
+    {
+     "v": "{cels.1.v}",
+     "r": [
+      {
+       "se": {
+        "cels.1.r": "Emitida em"
+       },
+       "v": "Emitida em"
+      },
+      {
+       "se": {
+        "cels.1.r": "Erro em"
+       },
+       "v": "Erro em"
+      }
+     ],
+     "w": 96,
+     "tipo": "{cels.1.tipo}"
+    },
+    {
+     "se": {
+      "cels.2.r": "Fatura"
+     },
+     "v": "{cels.2.v}",
+     "r": "Fatura",
+     "w": 96,
+     "tipo": "{cels.2.tipo}"
+    }
+   ],
+   "principal": "Abrir",
+   "mais": [],
+   "de": {
+    "mais": "mais",
+    "aberto": "ab"
+   },
+   "aberto": {},
+   "etiquetas": "alertas",
+   "etiquetasNoId": true
+  }
+ },
+ "fin": {
+  "linha": {
+   "id": "notas",
+   "blocos": [
+    {
+     "estilo": "anel",
+     "rotulo": "Todas",
+     "todas": true,
+     "n": 11,
+     "uni": "notas",
+     "per": "no mês",
+     "rod": "4 enviadas · 2 envio pendente · 1 em transmissão · 2 canceladas · 1 excluída · 1 com erro",
+     "pct": "36%",
+     "dica": "Notas fiscais: 4 enviadas, 2 com envio pendente, 1 em transmissão, 2 canceladas (na prefeitura ou na SEFAZ, ou só no Auvo), 1 excluída e 1 com erro. Fora da lista, 2 faturas ainda sem nota (a emitir). Abre as notas fiscais.",
+     "vai": "notas-fiscais",
+     "anel": [
+      [
+       4,
+       "var(--status-verde)"
+      ],
+      [
+       2,
+       "var(--status-amarelo)"
+      ],
+      [
+       1,
+       "var(--status-azul)"
+      ],
+      [
+       2,
+       "var(--texto-secundario)"
+      ],
+      [
+       1,
+       "var(--borda-sutil)"
+      ],
+      [
+       1,
+       "var(--status-vermelho)"
+      ]
+     ]
+    },
+    {
+     "estilo": "anel",
+     "rotulo": "Status das faturas",
+     "n": 8,
+     "uni": "faturas",
+     "per": "agora",
+     "rod": "2 em aberto · 1 sem cobrança · 1 erro · 1 envio atrasado · 3 cobrança enviada",
+     "dica": "Notas cuja fatura pede ação: fatura sem cobrança, com erro, em aberto ou com envio atrasado. Clique para filtrar a lista; de novo, para desfazer.",
+     "anel": [
+      [
+       2,
+       "var(--status-amarelo)"
+      ],
+      [
+       1,
+       "#B91C1C"
+      ],
+      [
+       1,
+       "#B91C1C"
+      ],
+      [
+       1,
+       "#B91C1C"
+      ],
+      [
+       3,
+       "#15803D"
+      ]
+     ],
+     "onde": {
+      "id": {
+       "em": [
+        "NFS-e da F-1190",
+        "NFS-e 1162",
+        "NFS-e de exemplo (duas faturas)"
+       ]
+      }
+     }
+    },
+    {
+     "estilo": "barra",
+     "rotulo": "Notas com erro",
+     "n": 1,
+     "uni": "nota",
+     "per": "agora",
+     "rodCrit": "1 erro de transmissão",
+     "crit": true,
+     "dica": "Notas com status Erro (o tipo do erro é a etiqueta no card). Filtra as notas com erro.",
+     "barra": [
+      [
+       1,
+       "#B91C1C"
+      ],
+      [
+       10,
+       "#EEECE7"
+      ]
+     ],
+     "onde": {
+      "st": {
+       "em": [
+        "Erro"
+       ]
+      }
+     }
+    },
+    {
+     "estilo": "barra",
+     "rotulo": "Pagamento das notas",
+     "n": 4,
+     "uni": "a receber",
+     "per": "agora",
+     "rod": "1 paga · 6 sem cobrança · ",
+     "rodCrit": "1 vencida",
+     "dica": "Pagamento da cobrança de cada nota: 1 paga, 4 a receber (1 vencida), 6 sem cobrança (nota com erro, cancelada, excluída, em transmissão ou com envio pendente). Filtra as notas a receber.",
+     "barra": [
+      [
+       4,
+       "#5B45B0"
+      ],
+      [
+       7,
+       "#EEECE7"
+      ]
+     ],
+     "onde": {
+      "pag": {
+       "em": [
+        "A receber"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "barra": {
+   "busca": "Buscar por: Nome, N° NF, Razão Social, CPF/CNPJ",
+   "ordenar": [
+    "Data de emissão",
+    "Cliente",
+    "Valor"
+   ],
+   "rotulos": true
+  }
+ }
+}

@@ -1,0 +1,241 @@
+{
+ "id": "pmoc",
+ "titulo": "Planos",
+ "item": "PMOC",
+ "menu": [
+  "Planos",
+  "PMOC"
+ ],
+ "nota": "Igual à v142 (Agenda › Operação › PMOC, v1-operacao-modulos-r112.js). Base em dados.json › recorrentes (tipo PMOC); tarefas feitas, ⋮ e card aberto da v142 em dados.json › operacao.recorrentes, pelo número.",
+ "barra": {
+  "busca": "Buscar OS, cliente, contrato ou técnico",
+  "periodo": "Período",
+  "seta": true,
+  "sem": [
+   "agrupar",
+   "ordenar"
+  ],
+  "rotulos": {
+   "filtro": "Filtros"
+  }
+ },
+ "fontes": [
+  {
+   "tipo": "recorrente",
+   "de": "recorrentes",
+   "onde": {
+    "tipo": "PMOC"
+   }
+  }
+ ],
+ "ordenar": [
+  {
+   "campo": "op.ordem",
+   "valores": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  }
+ ],
+ "tipos": {
+  "recorrente": {
+   "porItem": true,
+   "junta": {
+    "de": "operacao.recorrentes",
+    "campo": "n"
+   },
+   "objeto": "Tarefa",
+   "status": "{st}",
+   "cor": [
+    {
+     "se": {
+      "st": "A planejar"
+     },
+     "v": "amarelo"
+    },
+    {
+     "se": {
+      "st": "Atrasada"
+     },
+     "v": "vermelho"
+    },
+    {
+     "se": {
+      "st": "Finalizada"
+     },
+     "v": "verde"
+    },
+    {
+     "v": "cinza"
+    }
+   ],
+   "icone": [
+    {
+     "se": {
+      "st": "A planejar"
+     },
+     "v": "ponta-agenda"
+    },
+    {
+     "se": {
+      "st": "Atrasada"
+     },
+     "v": "agenda-ponta-critica"
+    },
+    {
+     "se": {
+      "st": "Finalizada"
+     },
+     "v": "st-concluida"
+    },
+    {
+     "v": "st-planejada"
+    }
+   ],
+   "grade": "44px 104px minmax(0px,1fr) 352px 112px 36px 16px",
+   "titulo": "{titulo}",
+   "dica": "OS {n} · {titulo}",
+   "sub": [
+    {
+     "texto": "{cli|de:tabelas.clientes:nome} · Contrato {ct}"
+    }
+   ],
+   "celulas": [
+    {
+     "v": "{op.feitas}",
+     "r": "OS feitas",
+     "w": 88,
+     "tipo": "contagem"
+    },
+    {
+     "v": "{prox}",
+     "r": "Próxima OS",
+     "w": 120,
+     "tipo": "data"
+    },
+    {
+     "v": "{tec}",
+     "r": "Técnico",
+     "w": 112,
+     "tipo": "pessoa"
+    }
+   ],
+   "principal": "Abrir",
+   "maisDe": "op.mais",
+   "aberto": {
+    "de": "op.ab"
+   }
+  }
+ },
+ "indicadores": {
+  "estilo": "operacao",
+  "campo": "st",
+  "tarefa": true,
+  "quebra": [
+   "A planejar",
+   "Planejada",
+   "Atrasada",
+   "Finalizada"
+  ],
+  "anel": [
+   [
+    "A planejar",
+    "var(--status-amarelo)"
+   ],
+   [
+    "Planejada",
+    "#60606C"
+   ],
+   [
+    "Atrasada",
+    "#B91C1C"
+   ],
+   [
+    "Finalizada",
+    "#949086"
+   ]
+  ],
+  "zero": "nenhuma agora",
+  "todas": {
+   "rotulo": "Todas",
+   "uni": [
+    "OS recorrente",
+    "OS recorrentes"
+   ],
+   "rod": [
+    {
+     "st": "A planejar",
+     "uni": [
+      "a planejar",
+      "a planejar"
+     ]
+    },
+    {
+     "st": "Planejada",
+     "uni": [
+      "planejada",
+      "planejadas"
+     ]
+    },
+    {
+     "st": "Atrasada",
+     "uni": [
+      "atrasada",
+      "atrasadas"
+     ]
+    }
+   ],
+   "dica": "Total da lista: {quebra}. Mostra a lista toda, sem filtros."
+  },
+  "itens": [
+   {
+    "rotulo": "A planejar",
+    "st": "A planejar",
+    "icone": "op-ind-planejar",
+    "cor": "var(--status-amarelo)",
+    "onde": {
+     "st": "A planejar"
+    },
+    "uni": [
+     "OS",
+     "OS"
+    ],
+    "dica": "{rotulo}: {k} (OS sem data ou sem técnico). Clique para filtrar a lista; de novo, para desfazer."
+   },
+   {
+    "rotulo": "Planejada",
+    "st": "Planejada",
+    "icone": "op-ind-planejada",
+    "cor": "#60606C",
+    "onde": {
+     "st": "Planejada"
+    },
+    "uni": [
+     "OS",
+     "OS"
+    ],
+    "dica": "{rotulo}: {k} (próxima OS marcada). Clique para filtrar a lista; de novo, para desfazer."
+   },
+   {
+    "rotulo": "Atrasada",
+    "st": "Atrasada",
+    "icone": "agenda-ind-atrasada",
+    "cor": "#B91C1C",
+    "crit": true,
+    "onde": {
+     "st": "Atrasada"
+    },
+    "uni": [
+     "OS",
+     "OS"
+    ],
+    "dica": "{rotulo}: {k} (a OS já devia ter começado). Clique para filtrar a lista; de novo, para desfazer."
+   }
+  ]
+ }
+}

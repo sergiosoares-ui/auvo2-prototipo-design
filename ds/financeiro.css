@@ -1,0 +1,211 @@
+/* financeiro.css: Financeiro (listas, páginas, gavetas e Conciliação); o porquê de cada bloco está na regra e no mural */
+#conteudo .fin-aviso{width:auto}
+.fin-cab{display:flex;flex-direction:column;gap:var(--md-sys-space-8)}
+.fin-dica{margin:0;font-size:var(--md-sys-typescale-body-medium-size);color:var(--texto-secundario)}
+.fin-tit{margin:0;padding:0 var(--md-sys-space-4);display:flex;align-items:baseline;gap:var(--md-sys-space-8)}
+.fin-tit b{font-size:var(--md-sys-typescale-title-small-size);font-weight:700}
+.fin-tit span{font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-terciario)}
+.fin-barra .fin-txt0{font-size:0}
+.fin-sel{position:relative;flex:none;box-sizing:border-box;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid var(--borda-sutil);border-radius:var(--md-sys-shape-corner-small);background:var(--fundo-superficie);font-size:0;color:var(--texto-principal);cursor:pointer}
+.fin-sel svg{width:16px;height:16px}
+.fin-sel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;cursor:pointer}
+/* 09/12 (D-102, UI-1 padrão 2): ver a regra e o mural */
+.fin-barra .ds-seg{flex:none}
+.fin-barra .ds-seg>button{width:auto;padding:0 var(--md-sys-space-12);gap:var(--md-sys-space-8)}
+.fin-grupo{margin:var(--md-sys-space-24) 0 0}
+/* 09/12 (D-102, UI-1 padrão 10): com a ação em lote ligada, o cabeçalho de grupo reserva a coluna da caixa, como os cards (casca.css:40-41: caixa de 24, mais 4 e o vão de 4), e começa na mesma borda deles */
+#conteudo.lote-on .fin-grupo{margin-left:var(--md-sys-space-32)}
+.fin-grupo:first-child{margin-top:var(--md-sys-space-8)}
+.fin-grupo button{cursor:pointer;font-family:inherit;display:flex;align-items:baseline;gap:var(--md-sys-space-8);padding:var(--md-sys-space-4) var(--md-sys-space-2) var(--md-sys-space-8);background:none;border:0;text-align:left;color:var(--texto-principal);line-height:1.3;white-space:nowrap;max-width:100%}
+.fin-grupo button>span:first-child{font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-terciario);width:10px;flex:none}
+.fin-grupo button b{font-size:var(--md-sys-typescale-title-small-size)}
+.fin-grupo button>span:last-child{font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-terciario)}
+.fin-msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:var(--menu-fundo);color:var(--texto-sobre-acao);border-radius:10px;padding:var(--md-sys-space-12) var(--md-sys-space-16);font-size:var(--md-sys-typescale-body-medium-size);box-shadow:var(--sombra-3)}
+/* Conciliação bancária */
+.fin-conc{display:flex;flex-direction:column;gap:var(--md-sys-space-24);padding:var(--md-sys-space-24) 0}
+.fin-conc-top{display:flex;gap:var(--md-sys-space-8)}
+.fin-bt{cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:500;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--borda-campo);background:var(--fundo-superficie);color:var(--texto-principal);box-shadow:0 1px 2px rgba(15,23,42,.04);white-space:nowrap;transition:background-color .14s,border-color .14s,color .14s}
+.fin-bt:hover{background:var(--fundo-sutil);border-color:#94A3B8}
+.fin-bt.sec{color:var(--acao-primaria);font-weight:600;border-color:var(--borda-secundaria)}
+.fin-bt.sec:hover{background:var(--fundo-selecionado);border-color:var(--acao-primaria)}
+.fin-bt.pri{background:var(--acao-primaria);color:var(--texto-sobre-acao);border-color:var(--acao-primaria);font-weight:600;box-shadow:0 1px 2px rgba(91,70,214,.26)}
+.fin-bt.pri:hover{background:var(--acao-primaria-hover);border-color:var(--acao-primaria-hover)}
+.fin-conc-contas{display:flex;align-items:center;gap:var(--md-sys-space-16)}
+.fin-conc-contas>span:first-child{font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-secundario)}
+.fin-tabs{display:inline-flex;background:var(--fundo-faixa);border:1px solid var(--borda-linha);border-radius:9px;padding:3px;gap:2px}
+.fin-tabs button{cursor:pointer;font-family:inherit;border:0;background:none;padding:5px 12px;border-radius:6px;font-size:13px;color:var(--texto-secundario);transition:background-color .14s,color .14s}
+.fin-tabs button:hover{color:var(--texto-principal)}
+.fin-tabs button[aria-pressed="true"]{background:var(--fundo-superficie);color:var(--acao-primaria);font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+.fin-conc-saldos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--md-sys-space-16)}
+.fin-conc-saldos>div{background:var(--fundo-superficie);border-radius:var(--canto-card);padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.fin-conc-saldos span{font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--texto-secundario)}
+.fin-conc-saldos b{font-size:var(--md-sys-typescale-title-medium-size);font-weight:700}
+.fin-conc-saldos b.aten,.fin-cl-s.aten{color:var(--atencao-texto)}
+.fin-conc-sec{background:var(--fundo-superficie);border-radius:var(--md-sys-shape-corner-medium)}
+.fin-conc-sec header{display:flex;align-items:center;gap:var(--md-sys-space-16);padding:var(--md-sys-space-16);border-bottom:1px solid var(--borda-linha)}
+.fin-conc-sec header span{font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-secundario)}
+.fin-cl{display:grid;grid-template-columns:56px minmax(0,1fr) auto 100px auto;gap:var(--md-sys-space-16);align-items:center;padding:var(--md-sys-space-12) var(--md-sys-space-16);border-bottom:1px solid var(--borda-linha)}
+.fin-cl:last-child{border-bottom:0}
+.fin-cl-d{font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-secundario)}
+.fin-cl-t{display:flex;flex-direction:column;gap:var(--md-sys-space-2);min-width:0}
+.fin-cl-t b{font-size:var(--md-sys-typescale-body-medium-size);font-weight:600}
+.fin-cl-t span{font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-secundario)}
+.fin-cl-v{font-weight:700;text-align:right}
+.fin-cl-v.ent{color:var(--sucesso-texto,#15803D)}
+.fin-cl-s{font-size:var(--md-sys-typescale-body-small-size);font-weight:600}
+.fin-cl-s.ok{color:var(--acao-primaria)}
+.fin-cl-s.media{color:var(--texto-secundario)}
+.fin-cl-a{display:flex;flex-direction:column;align-items:flex-end;gap:var(--md-sys-space-8)}
+.fin-conc-dob{cursor:pointer;font-family:inherit;display:flex;align-items:baseline;gap:var(--md-sys-space-8);background:none;border:0;padding:0;color:var(--texto-principal)}
+.fin-conc-dob span{font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-secundario)}
+#conteudo:has(.fin-linha) [data-v1-org] [data-ds-zona="alertas"] .mt-et{border:0;padding:0 var(--md-sys-space-8);height:16px;line-height:16px;border-radius:var(--md-sys-shape-corner-extra-small);background:var(--risco-texto);color:var(--texto-sobre-acao);font-size:var(--texto-tamanho-11)}
+/* 19/11 (lote margens, pedido 175534; Financeiro pelo sim da Maira, #1118-discovery-6): ver a regra e o mural */
+#conteudo .fin-aviso + .fin-linha[data-fin-lados][data-r122-linha="financeiro"]{height:104px}
+/* Conciliação bancária: medidas da v142 */
+.fin-conc-top,.fin-conc-contas{padding:0 var(--md-sys-space-2)}
+.fin-conc-top .fin-bt{border:0;border-radius:6px;font-weight:400}
+.fin-conc-contas .fin-bt{font-size:var(--md-sys-typescale-body-small-size);font-weight:600;border-radius:6px}
+.fin-tabs button{font-weight:500}
+.fin-tabs button[aria-pressed="true"]{font-weight:700}
+.fin-conc-saldos span{font-size:var(--md-sys-typescale-body-small-size)}
+.fin-conc-saldos b{font-size:var(--texto-tamanho-18);line-height:20.7px}
+.fin-conc-sec header{border-bottom:0}
+.fin-conc-sec header b{font-size:var(--md-sys-typescale-body-medium-size)}
+.fin-cl{grid-template-columns:56px minmax(0,1fr) 112px 140px 140px;align-items:start;border-bottom:0;border-top:1px solid var(--borda-linha);transition:background-color .12s}
+.fin-cl:hover{background:var(--fundo-sutil)}
+.fin-cl>span:not(.fin-cl-a),.fin-cl>b{min-height:36px;display:flex;flex-direction:column;justify-content:center}
+.fin-cl-v{font-size:var(--md-sys-typescale-body-medium-size);align-items:flex-end;font-variant-numeric:tabular-nums}
+.fin-cl-s{font-weight:600}
+.fin-cl-a{gap:var(--md-sys-space-12)}
+.fin-cl-a .fin-bt{height:32px;font-weight:500;border-radius:8px}
+.fin-cl-a .fin-bt.sec{height:34px;width:96px;padding:1px var(--md-sys-space-8);font-weight:600;border-color:var(--borda-secundaria)}
+/* 09/12 (UI-3 itens 2 e 3, PM do Financeiro; motor/08q): ver a regra e o mural */
+.fin-conc-top[data-fq-barra]{align-items:center;flex-wrap:wrap}
+.fq-mn{position:relative;display:inline-flex;flex:none}.fq-mn .mt-menu{top:calc(100% + 4px);right:0;width:max-content;min-width:200px;max-width:320px}.fq-mn .mt-menu button[aria-disabled="true"]{color:var(--texto-desativado);cursor:default}
+.fin-conc-sec[aria-label="Sem correspondência"] .fin-cl-a{flex-direction:row;align-items:center;justify-content:flex-end;gap:var(--md-sys-space-8)}
+#conteudo .fin-linha[data-r122-linha="faturas"], #conteudo .fin-linha[data-r122-linha="notas"], #conteudo .fin-linha[data-r122-linha="conciliacao"]{max-width:none}
+/* ===== listas ===== (/desenho, acabamento do Plano A, 10/11): ver a regra e o mural */
+#conteudo:has(> [data-r122-linha="faturas"], > [data-r122-linha="notas"], > [data-r122-linha="conciliacao"]){display:flex;flex-direction:column;overflow:hidden}
+#conteudo:has(> [data-r122-linha="faturas"], > [data-r122-linha="notas"], > [data-r122-linha="conciliacao"]) > *{flex:none}
+#conteudo:has(> [data-r122-linha="faturas"]) > .mt-lista, #conteudo:has(> [data-r122-linha="notas"]) > .mt-lista{flex:1 1 0;min-height:0;overflow-y:auto;margin:0;padding:0}
+#conteudo:has(> [data-r122-linha="faturas"]) > .mt-lista > .fin-grupo:first-child{margin-top:0}
+#conteudo:has(> [data-r122-linha="conciliacao"]) > .fin-conc{flex:1 1 0;min-height:0;overflow-y:auto}
+
+/* 12/11 (07E, L-3): o cabeçalho de grupo da lista de cards igual ao do Lista_em_coluna: 32, 12/500 sem caixa alta, fundo da página,
+   contagem em pílula de 18, chevron 16 do DS à direita */
+.fin-grupo .pl-grupo{display:flex;align-items:center;gap:var(--md-sys-space-8);width:100%;height:32px;padding:0 var(--md-sys-space-16);border:0;border-bottom:1px solid var(--borda-linha);border-radius:0;background:var(--fundo-app);font:inherit;font-size:var(--md-sys-typescale-body-small-size);font-weight:500;line-height:16px;letter-spacing:0;text-transform:none;color:var(--texto-secundario);cursor:pointer;text-align:left}
+.fin-grupo .pl-gn{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fin-grupo .pl-gc{box-sizing:border-box;height:18px;min-width:18px;padding:0 var(--md-sys-space-8);border-radius:9px;font-size:var(--md-sys-typescale-label-small-size);font-weight:500;line-height:18px;background:var(--fundo-faixa);color:var(--texto-principal);display:inline-flex;align-items:center;justify-content:center}
+.fin-grupo .pl-grupo svg{margin-left:auto;flex:none;width:16px;height:16px}
+.fin-grupo .pl-grupo>span:first-child{width:auto;flex:0 1 auto;font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-secundario)}
+/* MIG-LOTE C (Desenho W2, 26/11): a caixa da ação em lote nas Sugestões da Conciliação (na v142, antes da linha e só nas Sugestões); é a caixa das listas (.mt-linha>label, casca.css) e some sem o lote ligado */
+#conteudo.lote-on .fin-cl[data-lote-row]{grid-template-columns:24px 56px minmax(0,1fr) 112px 120px 96px}
+.fin-cl>label[data-lote-cxl]{width:24px;min-height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.fin-cl>label[data-lote-cxl] input{width:16px;height:16px;margin:0;accent-color:var(--acao-primaria)}
+#conteudo:not(.lote-on) .fin-cl>label[data-lote-cxl]{display:none}
+/* 09/12 (UI-3 itens 9 e 10, PM do Financeiro): ver a regra e o mural */
+#cr-aba:is([data-fl-tr],[data-fx-ofx],[data-fen],[data-fx-historico]) .cr-corpo .cr-sec{display:flex;flex-direction:column;gap:var(--md-sys-space-24)}
+#cr-aba:is([data-fl-tr],[data-fx-ofx],[data-fen],[data-fx-historico]) .cr-c{gap:var(--md-sys-space-8)}
+#cr-aba:is([data-fl-tr],[data-fx-ofx],[data-fen],[data-fx-historico]) .cr-sec>p.d:not(.cr-nota){font-size:var(--md-sys-typescale-body-medium-size);line-height:1.45}
+#cr-aba:is([data-fl-tr],[data-fx-ofx],[data-fen],[data-fx-historico]) .cr-sec>p.d.cr-nota{margin:0}
+.cr-c input.fq-vh{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:-1px!important;border:0!important;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cr-c:has(> .fq-vh:focus-visible)>.ds-upload{outline:2px solid var(--borda-foco);outline-offset:2px}
+#acx-camada .v1f-aba:has([data-fa117-lanc])>header.v1f-cab.v1f-cab-ac{min-height:64px!important;box-sizing:border-box;padding:0 calc(var(--md-sys-padding-dialog) + var(--md-sys-control-height-small) + var(--md-sys-space-12)) 0 var(--md-sys-padding-dialog)!important}
+#acx-camada .v1f-aba:has([data-fa117-lanc])>header.v1f-cab-ac>.v1f-x:not(.v1f-volta){top:var(--md-sys-space-16);right:var(--md-sys-padding-dialog)}
+#acx-camada .v1f-aba:has([data-fa117-lanc])>.v1f-corpo{padding:var(--md-sys-padding-dialog)}
+#acx-camada .v1f-aba:has([data-fa117-lanc])>.v1f-rod{min-height:64px;box-sizing:border-box;padding:0 var(--md-sys-padding-dialog);align-items:center}
+/* 09/12 (UI-3 item 4, PM do Financeiro): ver a regra e o mural */
+.fin-conc .fin-tit,.fin-conc .fin-conc-top,.fin-conc .fin-conc-contas{padding-left:0;padding-right:0}
+.aj-lista:is([aria-label="Contas bancárias"],[aria-label="Centros de custo"])>.aj-cabl>[role=columnheader]:last-child{display:flex;justify-content:flex-end;white-space:nowrap;min-width:0}
+/* 09/12 (UI-3 item 13, PM do Financeiro): rótulo de cada grupo do menu do Filtros (Tipo, Status, Comportamento) em Centros de custo e Categorias financeiras */
+.aj-lixmenu .fr-gr{display:block;padding:var(--md-sys-space-8) var(--md-sys-space-12) var(--md-sys-space-4);font-size:var(--md-sys-typescale-label-small-size);font-weight:600;color:var(--texto-secundario)}
+/* 09/12 (conferência de tela UI-2, item 9, PM do Financeiro): ver a regra e o mural */
+/* 09/12 (D-102, UI-1 padrão 11): sem rodapé nas células do Financeiro (DS ind-12); saiu o limite de 3 linhas dele */
+/* 09/12 (conferência de tela UI-2, item 6, PM do Financeiro): ver a regra e o mural */
+.st-tab .fin-parc-rot{grid-column:1/-1;display:flex;flex-wrap:wrap;column-gap:var(--md-sys-space-4);min-width:0}
+.st-tab .fin-parc-rot>span+span::before{content:"· "}
+.st-tab .li-lin>.fin-parc-rot{color:var(--texto-secundario);font-size:var(--md-sys-typescale-body-small-size)}
+.st-tab .li-cab:has(>.fin-parc-rot),.st-tab .li-lin:has(>.fin-parc-rot){row-gap:var(--md-sys-space-4)}
+.st-tab .li-in,.st-tab .li-sel{min-height:40px;border-radius:var(--md-sys-shape-corner-extra-small-increased);border-bottom-color:var(--borda-campo);font-size:var(--md-sys-typescale-title-small-size)}
+/* 09/12 (conferência de tela UI-2, item 7, PM do Financeiro): ver a regra e o mural */
+.cr[data-cr^="nota"] .cr-rod .cr-b2,.cr[data-cr^="nota"] [data-cr-vincular]{box-sizing:border-box;height:36px;min-height:36px;font-size:var(--md-sys-typescale-title-small-size)}
+/* 09/12 (D-102, conferência de tela UI-1, item 26): na Nova fatura, a caixa «Utilizar múltiplas formas» fica embaixo na célula e centrada na altura do campo (40), na mesma linha do controle de «Vencimento», e não na linha do rótulo */
+#cr-aba [data-cob-alvo] [data-cob-chk]{justify-content:flex-end}
+#cr-aba [data-cob-alvo] [data-cob-chk]>.cr-chk{min-height:var(--altura-40);align-items:center}
+/* 09/12 (D-102, retorno da conferência de tela ao grupo 4, ponto 2): ver a regra e o mural */
+#cr-aba[data-cr=fatura] .cr-sec[data-cr-grupo="Para quem"]>.cr-grade{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+/* 09/12 (D-102, UI-1 padrão 6; pagina-detalhes.json «cada célula fica no lugar da célula do card com o mesmo rótulo»): ver a regra e o mural */
+.det-cab article:is([data-objeto="Nota fiscal"],[data-objeto="Fatura"],[data-objeto="Cobrança recorrente"],[data-objeto="Compra"],[data-objeto="Compra a pagar"],[data-objeto="Conta fixa a pagar"],[data-objeto="Parcela a receber"],[data-objeto="Serviço a receber"],[data-objeto="Serviço tomado"]) [data-v1-org]:has(>[data-ds-zona="alertas"]:not(:empty)){row-gap:var(--espaco-4);padding-top:var(--espaco-12);padding-bottom:var(--espaco-12)}
+.det-cab article:is([data-objeto="Nota fiscal"],[data-objeto="Fatura"],[data-objeto="Cobrança recorrente"],[data-objeto="Compra"],[data-objeto="Compra a pagar"],[data-objeto="Conta fixa a pagar"],[data-objeto="Parcela a receber"],[data-objeto="Serviço a receber"],[data-objeto="Serviço tomado"]) [data-v1-org]:has(>[data-ds-zona="alertas"]:not(:empty))>[data-ds-zona="ponta"]{grid-area:1/1/3/2}
+.det-cab article:is([data-objeto="Nota fiscal"],[data-objeto="Fatura"],[data-objeto="Cobrança recorrente"],[data-objeto="Compra"],[data-objeto="Compra a pagar"],[data-objeto="Conta fixa a pagar"],[data-objeto="Parcela a receber"],[data-objeto="Serviço a receber"],[data-objeto="Serviço tomado"]) [data-v1-org]:has(>[data-ds-zona="alertas"]:not(:empty))>[data-ds-zona="status"]{grid-area:1/2/3/3}
+.det-cab article:is([data-objeto="Nota fiscal"],[data-objeto="Fatura"],[data-objeto="Cobrança recorrente"],[data-objeto="Compra"],[data-objeto="Compra a pagar"],[data-objeto="Conta fixa a pagar"],[data-objeto="Parcela a receber"],[data-objeto="Serviço a receber"],[data-objeto="Serviço tomado"]) [data-v1-org]:has(>[data-ds-zona="alertas"]:not(:empty))>[data-v1-org-id]{grid-area:1/4/2/5;align-self:end}
+.det-cab article:is([data-objeto="Nota fiscal"],[data-objeto="Fatura"],[data-objeto="Cobrança recorrente"],[data-objeto="Compra"],[data-objeto="Compra a pagar"],[data-objeto="Conta fixa a pagar"],[data-objeto="Parcela a receber"],[data-objeto="Serviço a receber"],[data-objeto="Serviço tomado"]) [data-v1-org]:has(>[data-ds-zona="alertas"]:not(:empty))>[data-ds-zona="alertas"]{grid-area:2/4/3/5;align-self:start}
+.det-cab article:is([data-objeto="Nota fiscal"],[data-objeto="Fatura"],[data-objeto="Cobrança recorrente"],[data-objeto="Compra"],[data-objeto="Compra a pagar"],[data-objeto="Conta fixa a pagar"],[data-objeto="Parcela a receber"],[data-objeto="Serviço a receber"],[data-objeto="Serviço tomado"]) [data-v1-org]:has(>[data-ds-zona="alertas"]:not(:empty))>[data-v1-org-de]{grid-area:1/5/3/6}
+
+/* 12/12 (conferência de tela UI-2, itens 10 e 37, PM do Financeiro): ver a regra e o mural */
+.cr:is([data-cr=nota-fiscal],[data-cr=nota-de-servico]) .cr-seg{width:max-content;max-width:100%}
+@media (min-width:761px){.cr:is([data-cr=nota-fiscal],[data-cr=nota-de-servico]) .cr-corpo.dados>[data-cr-col=contexto]{position:sticky;top:0}}
+/* UI-2 item 36: AuvoPay › Minha Conta, a coluna «Vantagens, Taxas, Como funciona?» com a altura de linha do texto de 14 */
+[data-ap] aside li{line-height:var(--md-sys-typescale-body-large-line-height)}
+/* UI-3 (12/12; itens 32, 33, 38, 39, 40): ver a regra e o mural */
+[data-fl-lanc] .fin-cl{grid-template-columns:56px minmax(0,1fr) 112px 220px 60px}
+[data-fx-hist-l]{gap:0!important}[data-fx-hist-l]>li{padding:var(--md-sys-space-12) 0;border-top:1px solid var(--borda-linha)}[data-fx-hist-l] span:last-child{font-size:var(--md-sys-typescale-body-small-size)}
+[data-cc-exp="0"],[data-fx2-exp="0"],[data-dre-exp="0"]{margin-right:var(--md-sys-space-12)}
+[data-cc-no] .aj-ti>span[aria-hidden]:first-child{width:var(--altura-36)!important}
+/* D-130 (19/12/2026, pedido do PM do Financeiro): ver a regra e o mural */
+#cr-aba[data-cr=fatura] .cr-corpo.dados{grid-template-columns:minmax(0,1fr)}
+#cr-aba .cr-abas [role=tab][data-cr-pend]::after{content:"";position:static;inset:auto;display:inline-block;width:var(--md-sys-space-8);height:var(--md-sys-space-8);margin-left:var(--md-sys-space-4);border-radius:50%;background:var(--risco-texto);vertical-align:middle}
+.cr-rod .cr-tot{white-space:nowrap;color:var(--texto-principal);font-weight:600}
+.cr-rod .cr-tot+.msg{margin-left:var(--md-sys-space-16)}
+.cr-rod .msg[data-cr-vai]{cursor:pointer;text-decoration:underline}
+/* D-133 (20/12/2026, conferência do lote 2): ver a regra e o mural */
+#cr-aba[data-cr=fatura] .cr-sec:has([data-cr-campo="Cobrança"])>.cr-grade{grid-template-columns:repeat(3,minmax(0,1fr))}
+#cr-aba[data-cr=fatura] .cr-sec>.cr-grade>[data-cr-campo="Data de emissão"]{grid-column:auto}
+#cr-aba[data-cr=fatura] :is([data-cr-campo="Cobrança"],[data-cr-campo="Cobrança"]>[data-cob-alvo],[data-cob-alvo]>.cr-grade){display:contents}
+#cr-aba[data-cr=fatura] :is([data-cr-campo="Cobrança"]>:not([data-cob-alvo]),[data-cob-alvo]>:not(.cr-grade)){grid-column:1/-1}
+.cob-parcs-cab .cob-parc{align-items:center;padding-bottom:var(--md-sys-space-4)}
+.cob-parcs-cab .cob-parc-n{padding-bottom:0}
+.cob-parcs-cab .cob-parc-cab{border-bottom-color:var(--borda-sutil);font-size:var(--md-sys-typescale-label-medium-size);font-weight:600;color:var(--texto-secundario)}
+.cob-parcs-cab .cob-parc-cab span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cob-parc-n [data-pfe-mot]{display:block;margin-top:var(--md-sys-space-4)}
+.li-nome.li-nome-2 b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:break-word}
+#cr-aba[data-cr=fatura] .cr-sec>.cr-acc:first-child{border-top:0}
+.li-fisc{display:inline-flex;align-items:center;gap:var(--md-sys-space-4);margin-left:var(--md-sys-space-8);padding:0 var(--md-sys-space-8) 0 var(--md-sys-space-4);border:1px solid currentColor;border-radius:var(--md-sys-shape-corner-small);background:transparent;color:var(--risco-texto);font:inherit;font-size:var(--md-sys-typescale-body-small-size);cursor:pointer;white-space:nowrap}
+.li-fisc .li-ms{font-size:var(--texto-tamanho-16)}
+.li-fisc:focus-visible{outline:2px solid var(--borda-foco);outline-offset:1px}
+/* D-134 (20/12/2026): a NF-e da fatura recusada enquanto houver produto sem dado fiscal (aba Notas fiscais da página) */
+#conteudo [data-pfat-nf][aria-disabled="true"]{opacity:var(--md-sys-state-disabled-content-opacity);cursor:not-allowed}
+#conteudo [data-pfat-fisc]{margin:0 0 var(--md-sys-space-12);padding:var(--md-sys-space-12) var(--md-sys-space-16);border:1px solid var(--risco-borda);border-radius:var(--md-sys-shape-corner-small);background:var(--risco-fundo);font-size:var(--md-sys-typescale-body-medium-size)}
+#conteudo [data-pfat-fisc] li{margin-top:var(--md-sys-space-4)}
+/* D-131, Lote 3 item 3 (20/12): os três modos à vista em toda linha do extrato ainda não conciliada; a fila de botões ocupa a largura da linha, abaixo do texto */
+.fin-conc .fin-cl>.fin-cl-a[data-fq-l]{grid-column:2/-1;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--md-sys-space-8)}
+.fin-conc .fin-cl>.fin-cl-a[data-fq-l] .fin-bt{width:auto;height:32px;padding:0 var(--md-sys-space-12)}
+/* D-135 (3b-2): ritmo das gavetas, 24/16/6, grupo 16/600; D-140 (20/12): também a Nova/Editar nota fiscal, que perde a coluna lateral e usa a largura toda */
+#cr-aba:is([data-cr=nota-fiscal],[data-cr=nota-de-servico]) .cr-corpo.dados{grid-template-columns:minmax(0,1fr)}
+/* D-144 (20/12): nenhuma gaveta do Financeiro com coluna lateral; o selo do Status no cabeçalho e a linha «Vínculos: nenhum · Vincular» no fim do primeiro grupo (12-criar.js, crGrupoCampos) */
+#cr-aba .cr-corpo.dados[data-cr-semlado]{grid-template-columns:minmax(0,1fr)}
+:is(#cr-aba,#cp-aba) .cr-topo .cr-selo{display:inline-flex;align-items:center;height:22px;margin-top:var(--md-sys-space-4);padding:0 var(--md-sys-space-8);border-radius:var(--md-sys-shape-corner-extra-small);font-size:var(--md-sys-typescale-label-small-size);font-weight:700;white-space:nowrap;background:var(--fundo-faixa);color:var(--texto-secundario)}
+:is(#cr-aba,#cp-aba) .cr-topo .cr-selo[data-tom=ok]{background:var(--sucesso-bg);color:var(--sucesso-texto)}
+#cr-aba .cr-grade>.cr-vinc-lin{grid-column:1/-1}
+#cr-aba .cr-vinc-lin>.cr-c[data-cr-ctx=vinculos]{flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--md-sys-space-4);font-size:var(--texto-tamanho-13);font-weight:500;color:var(--texto-secundario)}
+#cr-aba .cr-vinc-lin>.cr-c[data-cr-ctx=vinculos]>.lb{font:inherit;color:inherit;text-transform:none;letter-spacing:0}
+#cr-aba .cr-vinc-lin>.cr-c[data-cr-ctx=vinculos]>.lb::after{content:":"}
+#cr-aba .cr-vinc-lin .cr-res{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--md-sys-space-4);width:auto;min-height:0;padding:0;border:0;background:none;font:inherit;color:var(--texto-principal)}
+#cr-aba .cr-vinc-lin .cr-res>.vazio{color:var(--texto-secundario)}
+#cr-aba .cr-vinc-lin [data-cr-vincular]{height:auto;min-height:0;margin:0;padding:0;border:0;background:none;color:var(--acao-primaria);font:inherit;font-weight:600;cursor:pointer}
+#cr-aba .cr-vinc-lin .cr-ponto{flex:none;font-weight:700;color:var(--texto-secundario)}
+#cr-aba .cr-vinc-lin>.cr-c>#cr-vin{flex-basis:100%}
+/* D-144: serviço tomado (08m) e compra importada (compras.js, passo 3): o que estava na coluna é o grupo do alto, em duas colunas (stSemLado) */
+:is(#st-aba,#ci-aba) .cr-corpo.dados{grid-template-columns:minmax(0,1fr)}
+:is(#st-aba,#ci-aba) [data-st-dados] .cr-grade>.cr-c{grid-column:auto}
+#cr-aba:is([data-cr=fatura],[data-cr^=conta-a-],[data-cr=cobranca-recorrente],[data-cr=fornecedor],[data-cr=nota-fiscal],[data-cr=nota-de-servico]) :is([data-cr-col],.cr-corpo.dados){gap:var(--espaco-24)}
+#cr-aba:is([data-cr=fatura],[data-cr^=conta-a-],[data-cr=cobranca-recorrente],[data-cr=fornecedor],[data-cr=nota-fiscal],[data-cr=nota-de-servico]) .cr-sec>h3{margin-bottom:var(--espaco-16);font-size:var(--texto-tamanho-16);line-height:24px}
+#cr-aba:is([data-cr=fatura],[data-cr^=conta-a-],[data-cr=cobranca-recorrente],[data-cr=fornecedor],[data-cr=nota-fiscal],[data-cr=nota-de-servico]) :is(.cr-grade,.cr-in){gap:var(--espaco-16)}
+#cr-aba:is([data-cr=fatura],[data-cr^=conta-a-],[data-cr=cobranca-recorrente],[data-cr=fornecedor],[data-cr=nota-fiscal],[data-cr=nota-de-servico]) .cr-c{gap:calc(var(--espaco-4) + var(--espaco-2))}
+#cr-aba:is([data-cr=fatura],[data-cr^=conta-a-],[data-cr=cobranca-recorrente],[data-cr=fornecedor],[data-cr=nota-fiscal],[data-cr=nota-de-servico]) .cr-c>.d{font-size:var(--texto-tamanho-12)}
+#cr-aba:is([data-cr=fatura],[data-cr^=conta-a-],[data-cr=cobranca-recorrente],[data-cr=fornecedor],[data-cr=nota-fiscal],[data-cr=nota-de-servico]){container-type:inline-size}
+@container (max-width:719px){#cr-aba .cr-grade>.par{grid-column:1/-1}}
+.of-pergunta{display:flex;align-items:flex-start;gap:var(--md-sys-space-24)}
+.of-pergunta>div{flex:1;min-width:0}
+.of-marca{flex:none;height:36px;width:auto;display:block}
+@media (max-width:575px){.of-pergunta{flex-direction:column-reverse;gap:var(--md-sys-space-8)}.of-marca{height:26px}}

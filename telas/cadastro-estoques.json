@@ -1,0 +1,245 @@
+{
+ "id": "cadastro-estoques",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Inventários e serviços"
+ ],
+ "fonte": "v142: Ajustes › Cadastro › Inventários e serviços › Estoques, que eram abas do cadastro; AJC-1 (#1124-discovery-7): a navegação é só pela coluna (MIG-AJUSTES-026)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Inventários e serviços",
+  "item": "Estoques",
+  "indice": "ajustes-cadastro",
+  "topo": [
+   {
+    "t": "?",
+    "tipo": "ajuda"
+   },
+   {
+    "t": "+ Novo ▾",
+    "tipo": "pri"
+   },
+   {
+    "t": "⋮",
+    "tipo": "mais"
+   }
+  ],
+  "tipo": "lista",
+  "barra": {
+   "busca": "Buscar",
+   "filtros": true,
+   "ordenar": [
+    "Ordenar: padrão",
+    "Nome A–Z",
+    "Nome Z–A"
+   ]
+  },
+  "usado": "usado em Produtos (quantidade por estoque), OS (baixa de peças) e Orçamento",
+  "criado": {
+   "Criar produto": {
+    "em": "cadastro-produtos",
+    "s": "{Unidade}",
+    "d": [
+     "{NCM=Fiscal completo}|Falta NCM",
+     "Produto"
+    ]
+   },
+   "Criar categoria de produto": {
+    "em": "cadastro-categorias-de-produtos",
+    "op": "tela|cadastro-produtos|+ Novo ▾|Categoriaagrupa os produtos e peças",
+    "s": "=0 produtos",
+    "d": [
+     "Categoria de produto"
+    ]
+   },
+   "Criar estoque": {
+    "em": "cadastro-estoques",
+    "op": "tela|cadastro-produtos|+ Novo ▾|Estoqueum lugar com nome livre onde ficam produtos: depósito, carro, colaborador ou cliente",
+    "s": "{Responsável}",
+    "d": [
+     "=0 produtos",
+     "Estoque"
+    ]
+   }
+  },
+  "criarDe": "cadastro-produtos",
+  "topoDe": true,
+  "de": "ajustes.cadastros.estoques",
+  "dados": [
+   {
+    "titulo": "Estoques",
+    "cols": [
+     "",
+     "Nome",
+     "Produtos",
+     "Tipo",
+     "Ações"
+    ],
+    "grade": "28px minmax(0px, 1fr) minmax(120px, 180px) minmax(120px, 180px) max-content",
+    "linhas": [
+     {
+      "t": "Depósito Florianópolis",
+      "s": "Marcos (gestor)",
+      "d": [
+       "10 produtos · 132 un.",
+       "Estoque"
+      ],
+      "acao": [
+       "Editar"
+      ],
+      "mais": true,
+      "v": {
+       "Nome": "Depósito Florianópolis",
+       "Tipo": "Depósito",
+       "Responsável": "Marcos (gestor)",
+       "Onde fica": "Sede da Brisa Norte · Florianópolis",
+       "Cliente": ""
+      }
+     },
+     {
+      "t": "Fiorino QHT-2B41",
+      "s": "Paulo Antunes",
+      "d": [
+       "3 produtos · 6 un.",
+       "Estoque"
+      ],
+      "acao": [
+       "Editar"
+      ],
+      "mais": true,
+      "v": {
+       "Nome": "Fiorino QHT-2B41",
+       "Tipo": "Veículo",
+       "Responsável": "Paulo Antunes",
+       "Onde fica": "Van 1",
+       "Cliente": ""
+      }
+     },
+     {
+      "t": "Fiorino QHT-7C18",
+      "s": "Bruno Rocha",
+      "d": [
+       "1 produto · 6 un.",
+       "Estoque"
+      ],
+      "acao": [
+       "Editar"
+      ],
+      "mais": true,
+      "v": {
+       "Nome": "Fiorino QHT-7C18",
+       "Tipo": "Veículo",
+       "Responsável": "Bruno Rocha",
+       "Onde fica": "Van 2",
+       "Cliente": ""
+      }
+     },
+     {
+      "t": "Strada RKM-4D05",
+      "s": "Carlos Mendes",
+      "d": [
+       "2 produtos · 4 un.",
+       "Estoque"
+      ],
+      "acao": [
+       "Editar"
+      ],
+      "mais": true,
+      "v": {
+       "Nome": "Strada RKM-4D05",
+       "Tipo": "Veículo",
+       "Responsável": "Carlos Mendes",
+       "Onde fica": "Carro 3",
+       "Cliente": ""
+      }
+     },
+     {
+      "t": "Estoque da Ana",
+      "s": "Ana Silveira",
+      "d": [
+       "2 produtos · 9 un.",
+       "Estoque"
+      ],
+      "acao": [
+       "Editar"
+      ],
+      "mais": true,
+      "v": {
+       "Nome": "Estoque da Ana",
+       "Tipo": "Colaborador",
+       "Responsável": "Ana Silveira",
+       "Onde fica": "",
+       "Cliente": ""
+      }
+     },
+     {
+      "t": "Estoque do Lucas",
+      "s": "Lucas Machado",
+      "d": [
+       "1 produto · 8 un.",
+       "Estoque"
+      ],
+      "acao": [
+       "Editar"
+      ],
+      "mais": true,
+      "v": {
+       "Nome": "Estoque do Lucas",
+       "Tipo": "Colaborador",
+       "Responsável": "Lucas Machado",
+       "Onde fica": "",
+       "Cliente": ""
+      }
+     },
+     {
+      "t": "Estoque do Rafael",
+      "s": "Rafael Souza",
+      "d": [
+       "1 produto · 3 un.",
+       "Estoque"
+      ],
+      "acao": [
+       "Editar"
+      ],
+      "mais": true,
+      "v": {
+       "Nome": "Estoque do Rafael",
+       "Tipo": "Colaborador",
+       "Responsável": "Rafael Souza",
+       "Onde fica": "",
+       "Cliente": ""
+      }
+     },
+     {
+      "t": "Almoxarifado Hospital São Lucas",
+      "s": "Marina Duarte (Facilities)",
+      "d": [
+       "1 produto · 3 un.",
+       "Estoque"
+      ],
+      "acao": [
+       "Editar"
+      ],
+      "mais": true,
+      "v": {
+       "Nome": "Almoxarifado Hospital São Lucas",
+       "Tipo": "No cliente",
+       "Responsável": "Marina Duarte (Facilities)",
+       "Onde fica": "Bloco B · Casa de máquinas",
+       "Cliente": "Hospital São Lucas"
+      }
+     }
+    ]
+   }
+  ],
+  "depois": [],
+  "_simulado": "itens de exemplo da v142 (cadastro-config-dados-v2.js: catequip, modespec, catprod e estoque; base-simulada-v2.js: ESTOQUES_SIM)",
+  "filtros": {
+   "Status": "ativos"
+  },
+  "filtrosDe": "cadastro-equipes"
+ }
+}

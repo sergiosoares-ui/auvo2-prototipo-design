@@ -1,0 +1,119 @@
+{
+ "id": "contratos",
+ "titulo": "Comercial",
+ "item": "Contratos",
+ "menu": [
+  "Comercial",
+  "Contratos"
+ ],
+ "nota": "Igual à v142 (Comercial › Contratos). Dados em dados.json › comercial.contratos, na ordem da lista da v142.",
+ "barra": {
+  "busca": "Buscar orçamento, contrato ou cliente",
+  "periodo": "Todo o período",
+  "periodoTexto": "Período"
+ },
+ "fontes": [
+  {
+   "tipo": "contrato",
+   "de": "comercial.contratos"
+  }
+ ],
+ "tipos": {
+  "contrato": {
+   "porItem": true,
+   "objeto": "Contrato",
+   "status": "{st}",
+   "cor": "{cor}",
+   "icone": "{icone}",
+   "grade": "44px 96px minmax(0px,1fr) 208px 112px 36px 16px",
+   "titulo": "{titulo}",
+   "dica": "Contrato {id} · {titulo}",
+   "sub": [
+    {
+     "texto": "{pre}"
+    },
+    {
+     "texto": "{cli}",
+     "link": true
+    }
+   ],
+   "celulas": [
+    {
+     "v": "{resp}",
+     "r": "Responsável",
+     "w": 96,
+     "tipo": "pessoa"
+    },
+    {
+     "v": "{valor}",
+     "r": [
+      {
+       "se": {
+        "valorR": "Valor por mês"
+       },
+       "v": "Valor por mês"
+      },
+      {
+       "se": {
+        "valorR": "Valor"
+       },
+       "v": "Valor"
+      }
+     ],
+     "w": 96,
+     "tipo": "moeda"
+    }
+   ],
+   "principal": "Abrir",
+   "mais": [
+    {
+     "t": "Duplicar"
+    },
+    "Editar",
+    "Adicionar lembrete",
+    "-",
+    "Excluir"
+   ],
+   "aberto": {
+    "de": "ab"
+   }
+  }
+ },
+ "indicadores": {
+  "estilo": "status",
+  "uni": [
+   "contrato",
+   "contratos"
+  ],
+  "todas": {
+   "rotulo": "Todos"
+  },
+  "itens": [
+   {
+    "rotulo": "Ativo",
+    "onde": {
+     "st": "Ativo"
+    },
+    "cor": "#1D4ED8",
+    "icone": "com-ind-ativo"
+   },
+   {
+    "rotulo": "A vencer",
+    "onde": {
+     "st": "A Vencer"
+    },
+    "cor": "var(--status-amarelo)",
+    "icone": "com-ind-a-vencer"
+   },
+   {
+    "rotulo": "Expirado",
+    "onde": {
+     "st": "Expirado"
+    },
+    "cor": "#B91C1C",
+    "crit": true,
+    "icone": "com-ind-expirado"
+   }
+  ]
+ }
+}

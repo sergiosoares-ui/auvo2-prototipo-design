@@ -1,0 +1,93 @@
+{
+ "id": "conversa",
+ "_nota": "CONVERSA-1 (Desenho W, 26/11). Organismo «Conversa» da aba da página de detalhe. Maira, #1126-discovery-43 (3): recomendada C do estudo estudos/conversa-2026-11-25 (um componente, dois lugares; objetos: Ticket, OS, Orçamento, Contrato, Oportunidade; sem a compra, a aba aparece com as pessoas e «Abre no seu WhatsApp», sem o campo de mensagem, com o selo «Funcionalidade paga»; ninguém exclui, mensagem nem pessoa). Desenho da opção C do estudo: as mensagens (quem · quando, o texto) e o campo «Digite / para as mensagens prontas» de um lado; as pessoas envolvidas do outro, cada uma com o ícone de pessoa. Os textos marcados «proposta» não estão no estudo: proposta da Desenho W, para veto.",
+ "objetos": [
+  "Ticket",
+  "Tarefa",
+  "Orçamento",
+  "Contrato",
+  "Oportunidade"
+ ],
+ "aba": "Conversa",
+ "depoisDe": "Resumo",
+ "mensagens": "Mensagens",
+ "pessoas": "Pessoas envolvidas",
+ "campo": "Digite / para as mensagens prontas",
+ "whatsapp": "Abre no seu WhatsApp",
+ "selo": "Funcionalidade paga",
+ "vazio": "Sem conversa pelo Auvo.",
+ "papel": {
+  "Tarefa": "Técnico",
+  "Ticket": "Responsável",
+  "*": "Responsável"
+ },
+ "aviso": "A conversa abre no seu WhatsApp.",
+ "upsell": {
+  "_nota": "WHATS-CONVERSAR (Mac, 10/12). Estudo estudos/conversar-upsell-previa-2026-12-10, respostas da Maira de 10/12 (literais): 1 «A opção A agora, e a simulação da C entra depois como «Experimente escrever» dentro da própria A. · Misture a ideia A e C»; 2 «Os da página de funil: «Testar grátis» como primário, «Comprar agora» e «Falar com um consultor», iguais em toda função paga.»; 3 «Sim: o exemplo usa o nome do contato e o número da OS, com o selo «exemplo» em cada balão e a faixa «Nada foi enviado».». Sem janela: o painel Conversar abre com a conversa de exemplo, a simulação e o convite preso ao pé. Botões, preço, teste e confirmações: os da página de funil (telas/vantagens.json › comercial, ramo mac-1210-cvt-com). Conversa de exemplo, textos da simulação e resposta simulada: proposta, para veto. Em exemplo: {nome}, {primeiro}, {ref} (a OS #n (título)), {refCurta} (OS #n).",
+  "aria": "Convite do Conversar",
+  "tag": "Conversar · funcionalidade paga",
+  "titulo": "Converse com o cliente pelo WhatsApp sem sair do Auvo",
+  "preco": "Teste grátis, sem cobrança automática no fim · a partir de R$ …/mês",
+  "botoes": {
+   "testar": "Testar grátis",
+   "comprar": "Comprar agora",
+   "consultor": "Falar com um consultor"
+  },
+  "fitaTitulo": "Conversa de exemplo.",
+  "fita": "Nada foi enviado a {nome}.",
+  "selos": {
+   "exemplo": "exemplo",
+   "naoEnviado": "exemplo · não enviado"
+  },
+  "voce": "Você",
+  "rodape": "mensagem de exemplo",
+  "rodapeEu": "não foi enviado",
+  "exemplo": [
+   [
+    "eu",
+    "Bom dia, {primeiro}! Aqui é da equipe técnica, sobre {ref}."
+   ],
+   [
+    "ele",
+    "Bom dia! Qual o horário previsto?"
+   ],
+   [
+    "eu",
+    "{refCurta}: o técnico chega no horário combinado e eu envio o relatório por aqui."
+   ]
+  ],
+  "resposta": "Recebido, obrigado!",
+  "simulacao": {
+   "selo": "simulação",
+   "titulo": "Experimente escrever.",
+   "texto": "O que você escrever fica só nesta tela. Nada é enviado.",
+   "campo": "Experimente escrever (simulação, nada é enviado)",
+   "campoAria": "Mensagem de simulação, nada é enviado",
+   "enviar": "Enviar na simulação (nada é enviado)"
+  },
+  "teste": {
+   "dias": 14,
+   "faixa": "Teste grátis do Conversar · {dias} dias · sem cobrança automática.",
+   "texto": "No fim do teste nada é cobrado sozinho."
+  },
+  "compra": {
+   "titulo": "Pedido de compra registrado.",
+   "texto": "Pedido de compra do Conversar registrado. O comercial confirma o valor e libera.",
+   "fechar": "Fechar",
+   "aria": "Pedido de compra"
+  },
+  "consultor": {
+   "titulo": "Pedido enviado.",
+   "texto": "Um consultor da Auvo vai falar com você sobre o Conversar, com o valor para a sua equipe.",
+   "fechar": "Fechar",
+   "aria": "Pedido ao consultor"
+  }
+ },
+ "_proposta": [
+  "mensagens",
+  "pessoas",
+  "papel",
+  "aviso",
+  "upsell"
+ ]
+}

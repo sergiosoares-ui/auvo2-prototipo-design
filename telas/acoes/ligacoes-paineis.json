@@ -1,0 +1,389 @@
+[
+ {
+  "tela": "*",
+  "obj": "*",
+  "rotulo": "Configurar o que você recebe",
+  "id": "RB-149-pessoa",
+  "titulo": "Minhas notificações",
+  "pre": "sino",
+  "testeTela": "painel"
+ },
+ {
+  "tela": "config-agenda",
+  "obj": "*",
+  "rotulo": "Regras da tarefa",
+  "id": "CF-002",
+  "titulo": "Regras da tarefa"
+ },
+ {
+  "tela": "config-agenda",
+  "obj": "*",
+  "rotulo": "Ordem de serviço",
+  "id": "CF-005",
+  "titulo": "Ordem de serviço"
+ },
+ {
+  "tela": "config-agenda",
+  "obj": "*",
+  "rotulo": "Campos personalizados na OS",
+  "id": "A10-b",
+  "titulo": "Campos personalizados na OS"
+ },
+ {
+  "tela": "config-agenda",
+  "obj": "*",
+  "rotulo": "Relatório da OS no padrão Auvo",
+  "id": "RB-83",
+  "titulo": "Relatório da OS no padrão Auvo"
+ },
+ {
+  "tela": "config-atendimento",
+  "obj": "*",
+  "rotulo": "Campos, horários, feriados e e-mail do atendimento",
+  "id": "DK-008",
+  "titulo": "Campos, horários, feriados e e-mail do atendimento"
+ },
+ {
+  "tela": "config-avisos",
+  "obj": "*",
+  "rotulo": "Envios",
+  "id": "A9 (parte)",
+  "titulo": "Envios"
+ },
+ {
+  "tela": "config-avisos",
+  "obj": "*",
+  "rotulo": "Modelos de aviso",
+  "id": "RB-07",
+  "titulo": "Modelos de aviso"
+ },
+ {
+  "tela": "config-avisos",
+  "obj": "*",
+  "rotulo": "Limite dos avisos",
+  "id": "RB-13",
+  "titulo": "Limite dos avisos"
+ },
+ {
+  "tela": "config-canal-do-whatsapp",
+  "obj": "*",
+  "rotulo": "Conexão e licenças",
+  "id": "D11",
+  "titulo": "Conexão e licenças"
+ },
+ {
+  "tela": "config-configuracoes-da-conta",
+  "obj": "*",
+  "rotulo": "Dados da empresa",
+  "id": "CF-001",
+  "titulo": "Dados da empresa"
+ },
+ {
+  "tela": "config-configuracoes-da-conta",
+  "obj": "*",
+  "rotulo": "Idioma",
+  "id": "CF-019",
+  "titulo": "Idioma"
+ },
+ {
+  "tela": "config-configuracoes-da-conta",
+  "obj": "*",
+  "rotulo": "Fuso horário da empresa",
+  "id": "OU-003",
+  "titulo": "Fuso horário da empresa"
+ },
+ {
+  "tela": "config-configuracoes-da-conta",
+  "obj": "*",
+  "rotulo": "Segurança",
+  "id": "CF-007",
+  "titulo": "Segurança"
+ },
+ {
+  "tela": "config-configuracoes-da-conta",
+  "obj": "*",
+  "rotulo": "Permissões por módulo e adesão",
+  "id": "OU-002",
+  "titulo": "Permissões por módulo e adesão"
+ },
+ {
+  "tela": "config-configuracoes-da-conta",
+  "obj": "*",
+  "rotulo": "Visibilidade por hierarquia de gestão",
+  "id": "EC-008",
+  "titulo": "Visibilidade por hierarquia de gestão"
+ },
+ {
+  "tela": "config-configuracoes-da-conta",
+  "obj": "*",
+  "rotulo": "Notificações ao cliente",
+  "id": "CF-003",
+  "titulo": "Notificações ao cliente"
+ },
+ {
+  "tela": "config-configuracoes-da-conta",
+  "obj": "*",
+  "rotulo": "Mensagens prontas",
+  "id": "RB-148",
+  "titulo": "Mensagens prontas"
+ },
+ {
+  "tela": "config-configuracoes-da-conta",
+  "obj": "*",
+  "rotulo": "E-mail de envio e modelos",
+  "id": "CF-004",
+  "titulo": "E-mail de envio e modelos"
+ },
+ {
+  "tela": "config-configuracoes-da-conta",
+  "obj": "*",
+  "rotulo": "Relatórios",
+  "id": "CF-009",
+  "titulo": "Relatórios"
+ },
+ {
+  "tela": "config-configuracoes-da-conta",
+  "obj": "*",
+  "rotulo": "App do técnico",
+  "id": "CF-011",
+  "titulo": "App do técnico"
+ },
+ {
+  "tela": "config-configuracoes-da-conta",
+  "obj": "*",
+  "rotulo": "Contratar o Atendimento (AuvoDesk)",
+  "id": "DK-013",
+  "titulo": "Contratar o Atendimento (AuvoDesk)"
+ },
+ {
+  "tela": "config-configuracoes-da-conta",
+  "obj": "*",
+  "rotulo": "Conta que nasce pronta",
+  "id": "RN-29",
+  "titulo": "Conta que nasce pronta"
+ },
+ {
+  "tela": "config-configuracoes-da-conta",
+  "obj": "*",
+  "rotulo": "Padrão de cada configuração",
+  "id": "RN-73",
+  "titulo": "Padrão de cada configuração"
+ },
+ {
+  "tela": "config-configuracoes-da-conta",
+  "obj": "*",
+  "rotulo": "Preenchimento automático na implantação",
+  "id": "RB-52",
+  "titulo": "Preenchimento automático na implantação"
+ },
+ {
+  "tela": "config-configuracoes-da-conta",
+  "obj": "*",
+  "rotulo": "Minha conta e empresa",
+  "id": "RB-109",
+  "titulo": "Minha conta e empresa"
+ },
+ {
+  "tela": "config-configuracoes-da-conta",
+  "obj": "*",
+  "rotulo": "Uso do sistema",
+  "id": "RB-04",
+  "titulo": "Uso do sistema"
+ },
+ {
+  "tela": "config-configuracoes-da-conta",
+  "obj": "*",
+  "rotulo": "Dados identificados nas notas",
+  "id": "FA117-DADOSID",
+  "titulo": "Dados identificados nas notas"
+ },
+ {
+  "tela": "config-configuracoes-da-conta",
+  "obj": "*",
+  "rotulo": "Cadastro de clientes",
+  "id": "FA117-SEGOBR",
+  "titulo": "Cadastro de clientes"
+ },
+ {
+  "tela": "config-financeiro",
+  "obj": "*",
+  "rotulo": "Nota, estoque, boleto e cobrança",
+  "id": "CF-012",
+  "titulo": "Nota, estoque, boleto e cobrança"
+ },
+ {
+  "tela": "config-financeiro",
+  "obj": "*",
+  "rotulo": "Km rodado",
+  "id": "CF-010",
+  "titulo": "Km rodado"
+ },
+ {
+  "tela": "config-financeiro",
+  "obj": "*",
+  "rotulo": "Emissão da nota fiscal",
+  "id": "NF-012",
+  "titulo": "Emissão da nota fiscal"
+ },
+ {
+  "tela": "config-financeiro",
+  "obj": "*",
+  "rotulo": "Configuração automática da nota",
+  "id": "NF-013",
+  "titulo": "Configuração automática da nota"
+ },
+ {
+  "tela": "config-financeiro",
+  "obj": "*",
+  "rotulo": "Provedor da nota (PlugNotas)",
+  "id": "NF-015",
+  "titulo": "Provedor da nota (PlugNotas)"
+ },
+ {
+  "tela": "config-integracoes",
+  "obj": "*",
+  "rotulo": "Webhooks de entrada (nota e deslocamento)",
+  "id": "IN-014",
+  "titulo": "Webhooks de entrada (nota e deslocamento)"
+ },
+ {
+  "tela": "config-integracoes",
+  "obj": "*",
+  "rotulo": "Cadastros auxiliares na API",
+  "id": "IN-011",
+  "titulo": "Cadastros auxiliares na API"
+ },
+ {
+  "tela": "config-integracoes",
+  "obj": "*",
+  "rotulo": "Conta Azul",
+  "id": "IN-002",
+  "titulo": "Conta Azul"
+ },
+ {
+  "tela": "config-integracoes",
+  "obj": "*",
+  "rotulo": "Bling",
+  "id": "IN-004",
+  "titulo": "Bling"
+ },
+ {
+  "tela": "config-integracoes",
+  "obj": "*",
+  "rotulo": "Sigma",
+  "id": "IN-005",
+  "titulo": "Sigma"
+ },
+ {
+  "tela": "config-integracoes",
+  "obj": "*",
+  "rotulo": "Catálogo de integrações",
+  "id": "IN-009",
+  "titulo": "Catálogo de integrações"
+ },
+ {
+  "tela": "config-integracoes",
+  "obj": "*",
+  "rotulo": "Situação das integrações",
+  "id": "AJ-INTEG",
+  "titulo": "Situação das integrações"
+ },
+ {
+  "tela": "config-nota-fiscal",
+  "obj": "*",
+  "rotulo": "Nota de serviço nacional",
+  "id": "RB-101",
+  "titulo": "Nota de serviço nacional"
+ },
+ {
+  "tela": "config-nota-fiscal",
+  "obj": "*",
+  "rotulo": "Emissão e emissor da nota",
+  "id": "NF-012",
+  "titulo": "Emissão e emissor da nota"
+ },
+ {
+  "tela": "config-nota-fiscal",
+  "obj": "*",
+  "rotulo": "Certificado digital",
+  "id": "B7",
+  "titulo": "Certificado digital"
+ },
+ {
+  "tela": "config-nota-fiscal",
+  "obj": "*",
+  "rotulo": "Numeração da nota",
+  "id": "B6",
+  "titulo": "Numeração da nota"
+ },
+ {
+  "tela": "config-nota-fiscal",
+  "obj": "*",
+  "rotulo": "Pendências da configuração",
+  "id": "RQ-ICP-3",
+  "titulo": "Pendências da configuração"
+ },
+ {
+  "tela": "config-notificacoes",
+  "obj": "*",
+  "rotulo": "O que cada perfil recebe",
+  "id": "RB-149",
+  "titulo": "O que cada perfil recebe"
+ },
+ {
+  "tela": "config-orcamento",
+  "obj": "*",
+  "rotulo": "Configurações do orçamento",
+  "id": "OR-015",
+  "titulo": "Configurações do orçamento"
+ },
+ {
+  "tela": "config-orcamento",
+  "obj": "*",
+  "rotulo": "Status, recusa e aprovação do orçamento",
+  "id": "CF-006",
+  "titulo": "Status, recusa e aprovação do orçamento"
+ },
+ {
+  "tela": "config-orcamento",
+  "obj": "*",
+  "rotulo": "Etapas e quadro (kanban) do orçamento, da OS e do ticket",
+  "id": "RB-112",
+  "titulo": "Etapas e quadro (kanban) do orçamento, da OS e do ticket"
+ },
+ {
+  "tela": "config-orcamento",
+  "obj": "*",
+  "rotulo": "Catálogo auxiliar",
+  "id": "RB-111",
+  "titulo": "Catálogo auxiliar"
+ },
+ {
+  "tela": "config-orcamento",
+  "obj": "*",
+  "rotulo": "Código no seu sistema",
+  "id": "RB-121",
+  "titulo": "Código no seu sistema"
+ },
+ {
+  "tela": "config-orcamento",
+  "obj": "*",
+  "rotulo": "Casas no valor unitário",
+  "id": "B99-3b",
+  "titulo": "Casas no valor unitário"
+ },
+ {
+  "tela": "config-sla-da-empresa",
+  "obj": "*",
+  "rotulo": "SLA por tipo de solicitação e trilha",
+  "id": "D99-1",
+  "titulo": "SLA por tipo de solicitação e trilha"
+ },
+ {
+  "tela": "relatorio-dre",
+  "obj": "*",
+  "rotulo": "Categorizar",
+  "id": "FI-024",
+  "titulo": "Classificar lançamentos sem categoria"
+ }
+]

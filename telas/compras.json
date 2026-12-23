@@ -1,0 +1,138 @@
+{
+ "id": "compras",
+ "titulo": "Financeiro",
+ "item": "Compras e serviços",
+ "ordenar": [
+  {
+   "campo": "_ordCad",
+   "_fonte": "12/12 (volta 50): abre pela data de cadastro, da mais nova à mais antiga (ComprasQueries.cs:272); a chave é o código ao contrário (08o-financeiro-compras-ganchos.js)"
+  }
+ ],
+ "menu": ["Financeiro", "Compras e serviços"],
+ "novo": [
+  [
+   "Nova compra",
+   "Compra de um fornecedor; entra no estoque e gera a conta a pagar"
+  ],
+  [
+   "Novo produto",
+   "Item de estoque ou serviço vendido"
+  ],
+  [
+   "Novo equipamento",
+   "Aparelho do cliente, com histórico de manutenção"
+  ],
+  [
+   "Novo fornecedor",
+   "Empresa de quem você compra"
+  ]
+ ],
+ "nota": "Igual à v142 (Admin › Compras): sem linha de indicadores. Dados em dados.json › admin.compras.",
+ "barra": {
+  "busca": "Buscar compra ou fornecedor",
+  "periodo": "Todo o período",
+  "periodoTexto": "Período",
+  "textos": []
+ },
+ "fontes": [
+  {
+   "tipo": "compra",
+   "de": "admin.compras"
+  }
+ ],
+ "tipos": {
+  "compra": {
+   "porItem": true,
+   "adm": true,
+   "objeto": "Compra",
+   "status": "{st}",
+   "cor": "{cor}",
+   "icone": "{icone}",
+   "grade": "44px 152px minmax(0px,1fr) 368px 112px 36px 16px",
+   "titulo": "{titulo}",
+   "dica": "{titulo}",
+   "sub": [
+    {
+     "texto": "{sub}",
+     "link": true
+    }
+   ],
+   "celulas": [
+    {
+     "se": {
+      "cod": {
+       "vazio": false
+      }
+     },
+     "v": "{cod}",
+     "r": "{origemCompra}",
+     "w": 128
+    },
+    {
+     "se": {
+      "dataC": {
+       "vazio": false
+      }
+     },
+     "v": "{dataC}",
+     "r": "Data da compra",
+     "w": 96,
+     "tipo": "data"
+    },
+    {
+     "se": {
+      "cel.1": {
+       "vazio": false
+      },
+      "cel.1.1": "Valor"
+     },
+     "v": "{cel.1.0}",
+     "r": "Valor",
+     "w": 112,
+     "tipo": "{cel.1.2}"
+    }
+   ],
+   "principal": "Abrir",
+   "mais": [
+    {
+     "se": {
+      "menu": "m0"
+     },
+     "v": [
+      "Pagar",
+      "Editar",
+      "Adicionar lembrete",
+      "Excluir"
+     ]
+    },
+    {
+     "se": {
+      "menu": "m1"
+     },
+     "v": [
+      "Pagar",
+      "Desmarcar como paga",
+      "Editar",
+      "Adicionar lembrete",
+      "Excluir"
+     ]
+    },
+    {
+     "se": {
+      "menu": "m2"
+     },
+     "v": [
+      "Desmarcar como paga",
+      "Editar",
+      "Adicionar lembrete",
+      "Excluir"
+     ]
+    }
+   ],
+   "aberto": {
+    "de": "ab"
+   }
+  }
+ },
+ "filtrosDado": {"Status":{"de":"st","dinamico":true}}
+}

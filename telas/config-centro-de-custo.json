@@ -1,0 +1,78 @@
+{
+ "id": "config-centro-de-custo",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Financeiro"
+ ],
+ "fonte": "v142: Ajustes › Configurações › Financeiro › Centro de custo (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Financeiro",
+  "item": "Centro de custo",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "Financeiro",
+    "n": "15",
+    "tela": "config-financeiro"
+   },
+   {
+    "t": "Centro de custo",
+    "n": "3",
+    "tela": "config-centro-de-custo"
+   },
+   {
+    "t": "AuvoPay",
+    "n": "1",
+    "tela": "config-conta-digital-auvobank"
+   },
+   {
+    "t": "Nota fiscal",
+    "n": "10",
+    "tela": "config-nota-fiscal"
+   }
+  ],
+  "topo": [],
+  "tipo": "config",
+  "de": "ajustes.config.centro-de-custo",
+  "vai": {
+   "Centros de custo ›": "ajustes-cadastro"
+  },
+  "editar": {
+   "Clientes": {
+    "tipo": "escolha",
+    "opcoes": [
+     "Operação · Equipe Norte",
+     "Operação · Equipe Sul",
+     "Administrativo",
+     "Comercial"
+    ],
+    "padrao": "Operação · Equipe Norte"
+   },
+   "Colaboradores": {
+    "tipo": "escolha",
+    "opcoes": [
+     "Sem centro de custo",
+     "Operação · Equipe Norte",
+     "Operação · Equipe Sul",
+     "Administrativo",
+     "Comercial"
+    ],
+    "padrao": "Operação · Equipe Norte"
+   },
+   "Contas a pagar": {
+    "tipo": "escolha",
+    "opcoes": [
+     "Operação · Equipe Norte",
+     "Operação · Equipe Sul",
+     "Administrativo",
+     "Comercial"
+    ],
+    "padrao": "Administrativo"
+   }
+  }
+ }
+}

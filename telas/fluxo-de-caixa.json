@@ -1,0 +1,157 @@
+{
+ "id": "fluxo-de-caixa",
+ "titulo": "Financeiro",
+ "item": "Fluxo de caixa",
+ "menu": [
+  "Financeiro",
+  "Fluxo de caixa"
+ ],
+ "nota": "Igual à v142 (Financeiro › Fluxo de caixa): Tudo · A receber · A pagar lado a lado. Dados em dados.json › financeiro.contas. 19/12 (D-123): o lado se escolhe só pelos indicadores Saldo do caixa (Tudo), A pagar e A receber; o barra.seletor fica como dado (o «onde» de cada lado) e não vira botão na barra.",
+ "fontes": [
+  {
+   "tipo": "conta",
+   "de": "financeiro.contas"
+  }
+ ],
+ "tipos": {
+  "conta": {
+   "porItem": true,
+   "objeto": "{obj}",
+   "status": "{st}",
+   "cor": "{cor}",
+   "icone": "{icone}",
+   "grade": "44px 176px minmax(0px,1fr) 208px 112px 36px 16px",
+   "titulo": "{titulo}",
+   "dica": "{titulo}",
+   "sub": [
+    {
+     "texto": "{pre}"
+    },
+    {
+     "texto": "{cli}",
+     "link": true
+    }
+   ],
+   "celulas": [
+    { "v": "{cels.0.v}", "r": [{ "se": { "cels.0.r": "Vence em" }, "v": "Vence em" }, { "se": { "cels.0.r": "Paga em" }, "v": "Paga em" }, { "se": { "cels.0.r": "Venceu há" }, "v": "Venceu há" } ], "w": 96, "tipo": "{cels.0.tipo}" },
+    { "se": { "cels.1.r": "Valor" }, "v": "{cels.1.v}", "r": "Valor", "w": 96, "tipo": "{cels.1.tipo}" }
+   ],
+   "principal": "Abrir",
+   "mais": [],
+   "de": {
+    "mais": "mais",
+    "aberto": "ab"
+   },
+   "aberto": {}
+  }
+ },
+ "fin": {
+  "linha": {
+   "id": "financeiro",
+   "comp": "B",
+   "blocos": [
+    {
+     "estilo": "valor",
+     "rotulo": "Saldo do caixa",
+     "soma": "saldo",
+     "moeda": true,
+     "per": "hoje",
+     "rod": "previsto R$ 22,1 mil em 4 semanas · menor −R$ 1,2 mil em 28/10",
+     "dica": "Saldo do caixa hoje e a projeção das 4 semanas (tracejado). Clique para ver tudo: a receber e a pagar.",
+     "seg": 0,
+     "serie": {
+      "aria": "Saldo previsto nas próximas 4 semanas: Sem. 1 R$ 12,5 mil, Sem. 2 R$ 10,7 mil, Sem. 3 −R$ 1,2 mil, Sem. 4 R$ 22,1 mil. Negativo de 28/10 a 31/10",
+      "serie": [
+       52.6,
+       28.3,
+       39.4,
+       39.4,
+       39.4,
+       39.4,
+       39.4,
+       39.4,
+       39.4,
+       39.4,
+       39.4,
+       43.9,
+       43.9,
+       43.9,
+       45.2,
+       45.2,
+       45.2,
+       45.2,
+       45.2,
+       83.9,
+       83.9,
+       83.9,
+       83.9,
+       12.4,
+       8.0,
+       8.0,
+       8.0,
+       8.0,
+       8.0
+      ],
+      "limite": 80,
+      "origem": "telas/painel.json › caixa (mesmos dados do card Saldo do caixa do Painel)"
+     },
+     "dest": true
+    },
+    {
+     "estilo": "valor",
+     "rotulo": "A pagar",
+     "soma": "pagar",
+     "moeda": true,
+     "per": "em aberto",
+     "rod": "{3} em aberto · ",
+     "crit": true,
+     "dica": "A pagar: R$ {1} já pago de R$ {2} previsto. Clique para ver só as contas a pagar; de novo, para voltar a Tudo.",
+     "seg": 2
+    },
+    {
+     "estilo": "valor",
+     "rotulo": "A receber",
+     "soma": "receber",
+     "moeda": true,
+     "per": "em aberto",
+     "rod": "falta receber · {4}% já recebido",
+     "dica": "A receber: falta R$ {0} de R$ {2} previsto. Clique para ver só as contas a receber; de novo, para voltar a Tudo.",
+     "seg": 1
+    }
+   ],
+   "nota": "16/11 (#1116-discovery-30): ordem pedida pela Maira: Saldo do caixa com gráfico de flutuação, A pagar, A receber. A pagar e A receber ligam o seletor (seg) no próprio Fluxo; #fluxo-de-caixa?ind=a-receber|a-pagar abre já filtrado.",
+   "nota1119": "19/11 (Maira, pedido 123038: «O Indicador a pagar, deve ser do mesmo tamanho e tipo do a receber. E o Indicadore de saldo de caixa,  é o maior, e ele mostra a ocilaçao, e momento de saldo de caixa negativo do mês .»): A pagar perde o destaque (2 colunas) e a barra, e fica como o A receber; o Saldo do caixa ganha o destaque (2 colunas) e o gráfico pinta de vermelho o trecho em que o saldo fica abaixo de zero (linha tracejada)."
+  },
+  "barra": {
+   "busca": "Buscar conta, cliente ou fornecedor",
+   "agrupar": [
+    "Sem agrupar",
+    "Cliente",
+    "Status"
+   ],
+   "ordenar": [
+    "Padrão",
+    "Cronológica"
+   ],
+   "periodo": "05/10 – 10/10",
+   "periodoTexto": "Esta semana, 05/10 – 10/10",
+   "seletor": [
+    {
+     "rotulo": "Tudo"
+    },
+    {
+     "rotulo": "A receber",
+     "onde": {
+      "lado": "receber"
+     }
+    },
+    {
+     "rotulo": "A pagar",
+     "onde": {
+      "lado": "pagar"
+     }
+    }
+   ]
+  }
+ }
+}

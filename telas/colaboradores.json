@@ -1,0 +1,208 @@
+{
+ "id": "colaboradores",
+ "titulo": "Administração",
+ "item": "Colaboradores",
+ "menu": [
+  "Administração",
+  "Colaboradores"
+ ],
+ "novo": [
+  [
+   "Nova compra",
+   "Compra de um fornecedor; entra no estoque e gera a conta a pagar"
+  ],
+  [
+   "Novo produto",
+   "Item de estoque ou serviço vendido"
+  ],
+  [
+   "Novo equipamento",
+   "Aparelho do cliente, com histórico de manutenção"
+  ],
+  [
+   "Novo fornecedor",
+   "Empresa de quem você compra"
+  ]
+ ],
+ "nota": "Igual à v142 (Admin › Colaboradores). Dados em dados.json › admin.colaboradores. «GPS desligado» é crítico (v140). 15/12 (CAD-2, tela de Colaboradores): os filtros são os de colaboradores.feature «Filtros, agrupar, ordenar e busca» (Situação com os sete status, Equipe, Perfil, Como a OS é iniciada, Centro de custo, Situação do app, Cadastro); «Cargo» entra no dado do filtro para a busca achar pelo cargo.",
+ "barra": {
+  "busca": "Buscar colaborador, equipe ou função",
+  "periodo": "01/10 – 31/10",
+  "periodoTexto": "Outubro, 01/10 – 31/10",
+  "textos": [
+   "Filtros",
+   "Agrupar por",
+   "Ordenar por"
+  ]
+ },
+ "fontes": [
+  {
+   "tipo": "colaborador",
+   "de": "admin.colaboradores"
+  }
+ ],
+ "tipos": {
+  "colaborador": {
+   "porItem": true,
+   "adm": true,
+   "objeto": "Colaborador",
+   "status": "{st}",
+   "cor": "{cor}",
+   "icone": "{icone}",
+   "grade": "44px 40px 96px 120px minmax(0px,1fr) 308px 112px 36px 16px",
+   "titulo": "{titulo}",
+   "dica": "{titulo}",
+   "sub": [
+    {
+     "texto": "{sub}"
+    }
+   ],
+   "celulas": [
+    {
+     "se": {
+      "cel.0": {
+       "vazio": false
+      },
+      "cel.0.1": "Carga semanal"
+     },
+     "v": "{cel.0.0}",
+     "r": "Carga semanal",
+     "w": 88,
+     "tipo": "{cel.0.2}"
+    },
+    {
+     "se": {
+      "cel.1": {
+       "vazio": false
+      },
+      "cel.1.1": "Disponível"
+     },
+     "v": "{cel.1.0}",
+     "r": "Disponível",
+     "w": 64,
+     "tipo": "{cel.1.2}"
+    },
+    {
+     "se": {
+      "cel.2": {
+       "vazio": false
+      },
+      "cel.2.1": "Bateria do celular"
+     },
+     "v": "{cel.2.0}",
+     "r": "Bateria do celular",
+     "w": 124,
+     "tipo": "{cel.2.2}"
+    }
+   ],
+   "principal": "Abrir",
+   "mais": [
+    {
+     "se": {
+      "menu": "m0"
+     },
+     "v": [
+      "Ver no mapa",
+      "Definir férias",
+      "Adicionar lembrete",
+      "Transferir tarefas",
+      "Editar",
+      "Excluir"
+     ]
+    },
+    {
+     "se": {
+      "menu": "m1"
+     },
+     "v": [
+      "Definir férias",
+      "Adicionar lembrete",
+      "Transferir tarefas",
+      "Ver no mapa",
+      "Editar",
+      "Excluir"
+     ]
+    },
+    {
+     "se": {
+      "menu": "m2"
+     },
+     "v": [
+      "Definir férias",
+      "Adicionar lembrete",
+      "Transferir tarefas",
+      "Ver agenda",
+      "Editar",
+      "Excluir"
+     ]
+    }
+   ],
+   "aberto": {
+    "de": "ab"
+   },
+   "etiquetas": "alertas",
+   "etiquetasNeutras": [
+    "App sem registro",
+    "Inativo"
+   ]
+  }
+ },
+ "indicadores": {
+  "estilo": "admin",
+  "uni": [
+   "pessoa",
+   "pessoas"
+  ],
+  "todas": {
+   "rotulo": "Todos",
+   "per": "agora",
+   "dica": "Colaboradores: {quebra}. Mostra a lista toda.",
+   "partes": [
+    {
+     "rotulo": "em campo",
+     "onde": {
+      "grupo": "em campo"
+     },
+     "cor": "#5B45B0"
+    },
+    {
+     "rotulo": "fora de campo",
+     "onde": {
+      "grupo": "fora de campo"
+     },
+     "cor": "#8E7BC9"
+    }
+   ]
+  },
+  "itens": [
+   {
+    "rotulo": "Em campo agora",
+    "onde": {
+     "emCampo": true
+    },
+    "dica": "Em campo agora: clique para filtrar a lista; de novo, para desfazer.",
+    "per": "agora",
+    "rod": "de {n} · {pct}%"
+   },
+   {
+    "rotulo": "Horas a acertar",
+    "onde": {
+     "horasAcertar": true
+    },
+    "dica": "Horas a acertar: clique para filtrar a lista; de novo, para desfazer.",
+    "per": "no mês",
+    "rod": "de {n} · {pct}%"
+   },
+   {
+    "rotulo": "Ausentes hoje",
+    "onde": {
+     "ausenteHoje": true
+    },
+    "dica": "Ausentes hoje: clique para filtrar a lista; de novo, para desfazer.",
+    "per": "hoje",
+    "rod": "de {n} · {pct}%"
+   }
+  ]
+ },
+ "filtrosDado": {"Situação":{"ops":{"Em campo":"st=Em campo","Disponível":"st=Disponível","Indisponível":"st=Indisponível","Em movimento":"st=Em movimento","Parado":"st=Parado","GPS desligado":"st=GPS desligado","Sem sinal":"st=Sem sinal"}},"Colaborador":{"de":"titulo","dinamico":true},"Situação do app":{"ops":{"Com alerta":"appAlerta","GPS desligado":"gpsDesligado","App sem registro":"appSemRegistro","App desatualizado":"appDesatualizado","Sem alerta":"!appAlerta"}},"Cadastro":{"ops":{"Inativos":"inativo"}},"Equipe":{"de":"equipe"},"Perfil":{"de":"perfil"},"Como a OS é iniciada":{"de":"inicia"},"Centro de custo":{"de":"cc","vazio":"Sem centro de custo"},"Cargo":{"de":"cargo"}}
+}

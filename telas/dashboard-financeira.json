@@ -1,0 +1,115 @@
+{
+  "id": "dashboard-financeira",
+  "titulo": "Painel",
+  "menu": ["Painel", "Financeiro"],
+  "_menu": "08/12 D-89 (PM do Financeiro): a dashboard é a visão Financeiro do Painel, por qualquer entrada (Painel › Ver como › Financeiro, Relatórios › Financeiro › Dashboard financeira, endereço). No topo, «Painel» e o «Ver como» do Painel com Financeiro marcado (telas/painel.json › topo.modo.opcoes, a opção com «tela»; motor/06-painel.js); no menu lateral, o Painel marcado. Antes: titulo «Relatórios», item «Financeiro», menu Relatórios › Financeiro › Dashboard financeira. O item de Relatórios no menu.json fica até a resposta do PM; ele continua abrindo esta tela.",
+  "_leia": "FIN-8 (AT-8872), D-72, D-78, D-79, D-81 (PM do Financeiro, 07/12/2026). Dashboard financeira nova, como a produção (Relatórios › Dashboard financeira, AT-6718, versão 3.83.0); regra em regras/dashboard-financeira.feature. O módulo é motor/08h-financeiro-dashboard.js (núcleo) e motor/08h2-financeiro-dashboard-caixa.js (aba Caixa). Abre pelo endereço index.html#dashboard-financeira, com ?aba=acoes|analise e ?exemplo=<chave de «exemplos»> (o item do menu é pedido à /discovery). Os números da aba Caixa saem do dados.json (financeiro.contas e financeiro.conciliacao) com o HOJE do protótipo; o que a base do protótipo não tem (saldo no fim de cada mês, pagamentos dos 3 meses fechados, custo fixo, centros de custo, resultado do centro, perfis) é DADO DE EXEMPLO, fictício, no bloco «exemplo» abaixo.",
+  "novo": [
+    ["Adicionar recebimento", "Valor que o cliente vai pagar."],
+    ["Adicionar pagamento", "Fornecedor ou despesa."],
+    ["Nova fatura", "Cobrança de um serviço feito."]
+  ],
+  "dashboard": {
+    "abas": [
+      { "id": "caixa", "rotulo": "Caixa" },
+      { "id": "acoes", "rotulo": "Operacional" },
+      { "id": "analise", "rotulo": "Indicadores" }
+    ],
+    "novo": {
+      "Adicionar recebimento": { "criar": "conta-a-receber", "pede": ["criarReceber"] },
+      "Adicionar pagamento": { "criar": "conta-a-pagar", "pede": ["criarPagar"] },
+      "Nova fatura": { "criar": "fatura", "pede": ["criarFatura", "telaFaturas"] }
+    },
+    "_catalogo": "Os 21 cards do Personalizar, na ordem fixa das abas (feature:1056), e o bloco do centro de custo. pede = todas as permissões; algumaDe = basta uma; escopo = aparece para o Gestor e o Usuário; centro = aparece com centro de custo no filtro; so = só para esses tipos de usuário; fileira e peso = a grade da aba (a fileira some quando os cards dela estão ocultos).",
+    "catalogo": [
+      { "id": "saldo", "aba": "caixa", "nome": "Saldo atual", "pede": ["bancos"], "fileira": "kpis", "peso": 1 },
+      { "id": "previsto", "aba": "caixa", "nome": "Previsto no período", "pede": ["fluxo"], "fileira": "kpis", "peso": 1 },
+      { "id": "folego", "aba": "caixa", "nome": "Fôlego do caixa", "pede": ["bancos", "pagar"], "fileira": "kpis", "peso": 1, "config": true },
+      { "id": "fluxo", "aba": "caixa", "nome": "Fluxo projetado", "pede": ["fluxo"], "fileira": "grandes", "peso": 2, "config": true },
+      { "id": "contas", "aba": "caixa", "nome": "Saldo por conta bancária", "pede": ["bancos"], "fileira": "grandes", "peso": 1 },
+      { "id": "resultado", "aba": "caixa", "nome": "Resultado do centro de custo", "pede": ["receber", "pagar"], "soCentro": true, "centro": true, "fixo": true, "fileira": "centro", "peso": 1 },
+      { "id": "receber", "aba": "acoes", "nome": "A receber", "pede": ["receber"], "escopo": true, "centro": true },
+      { "id": "pagar", "aba": "acoes", "nome": "A pagar", "pede": ["pagar"], "centro": true },
+      { "id": "faturar", "aba": "acoes", "nome": "A faturar", "pede": ["faturas"], "escopo": true, "config": true },
+      { "id": "conciliacao", "aba": "acoes", "nome": "Conciliação", "pede": ["bancos"] },
+      { "id": "cobrancas", "aba": "acoes", "nome": "Cobranças pendentes", "pede": ["receber"] },
+      { "id": "contratos", "aba": "acoes", "nome": "Contratos", "pede": ["contratos"], "escopo": true },
+      { "id": "notas", "aba": "acoes", "nome": "Notas fiscais", "pede": ["notas"], "escopo": true },
+      { "id": "semcat", "aba": "acoes", "nome": "Sem categoria ou centro de custo", "algumaDe": ["receber", "pagar"] },
+      { "id": "inadimplencia", "aba": "analise", "nome": "Inadimplência", "pede": ["receber"], "escopo": true, "centro": true },
+      { "id": "inadmes", "aba": "analise", "nome": "Inadimplência do mês", "pede": ["receber"], "escopo": true, "centro": true },
+      { "id": "atraso", "aba": "analise", "nome": "Atraso médio de recebimento", "pede": ["receber"], "escopo": true, "centro": true },
+      { "id": "despesas", "aba": "analise", "nome": "Despesas por categoria", "pede": ["pagar"], "centro": true },
+      { "id": "recorrente", "aba": "analise", "nome": "Receita recorrente de contratos", "pede": ["contratos"], "escopo": true },
+      { "id": "clientes", "aba": "analise", "nome": "Maiores clientes", "pede": ["receber"] },
+      { "id": "auvopay", "aba": "analise", "nome": "AuvoPay", "pede": [], "so": ["Administrador"] },
+      { "id": "pesa", "aba": "analise", "nome": "O que mais pesa no caixa", "pede": ["fluxo"] }
+    ],
+    "_perfis": "Quem abre a tela, por ?exemplo= (DADO DE EXEMPLO, fictício). O protótipo não tem permissão por card (pedido na entrega do FIN-8): «pode» lista o que o perfil tem; «tudo» = todas.",
+    "permissoes": ["bancos", "fluxo", "receber", "pagar", "faturas", "contratos", "notas", "criarReceber", "criarPagar", "criarFatura", "telaFaturas", "cadastrarBanco", "conciliar", "categorias", "dre", "download"],
+    "perfis": {
+      "padrao": { "tipo": "Administrador", "nome": "Administrador", "pode": "tudo" },
+      "gestor": { "tipo": "Gestor", "nome": "Rafael Moura", "equipes": ["Equipe Sul"], "pode": "tudo" },
+      "gestor-2": { "tipo": "Gestor", "nome": "Rafael Moura", "equipes": ["Equipe Oeste", "Equipe Norte"], "pode": "tudo" },
+      "gestor-3": { "tipo": "Gestor", "nome": "Rafael Moura", "equipes": ["Equipe Sul", "Equipe Oeste", "Equipe Norte"], "pode": "tudo" },
+      "gestor-sem-equipe": { "tipo": "Gestor", "nome": "Rafael Moura", "equipes": [], "pode": "tudo" },
+      "usuario": { "tipo": "Usuário", "nome": "Ana Silveira", "pode": "tudo" },
+      "sem-permissao": { "tipo": "Usuário", "nome": "Ana Silveira", "pode": [] },
+      "sem-criar": { "tipo": "Financeiro", "nome": "Financeiro", "pode": ["bancos", "fluxo", "receber", "pagar", "faturas", "contratos", "notas", "conciliar", "categorias", "dre", "download"] },
+      "sem-fluxo": { "tipo": "Financeiro", "nome": "Financeiro", "pode": ["bancos", "receber", "pagar", "faturas", "contratos", "notas", "criarReceber", "criarPagar", "criarFatura", "telaFaturas", "conciliar", "categorias", "dre", "download"] }
+    },
+    "_exemplos": "Cada ?exemplo= do endereço: o perfil e o estado da tela. Os estados de carga (carregando, recarga, erro, erro-card) só simulam o tempo e a falha: o protótipo não busca nada. sem-banco: a empresa com contas a receber ou a pagar e sem conta bancária ativa; a aba Caixa sai e a tela abre na Operacional.",
+    "exemplos": {
+      "gestor": { "perfil": "gestor" },
+      "gestor-2": { "perfil": "gestor-2" },
+      "gestor-3": { "perfil": "gestor-3" },
+      "gestor-sem-equipe": { "perfil": "gestor-sem-equipe" },
+      "usuario": { "perfil": "usuario" },
+      "sem-permissao": { "perfil": "sem-permissao" },
+      "sem-criar": { "perfil": "sem-criar" },
+      "sem-fluxo": { "perfil": "sem-fluxo" },
+      "centro": { "centro": "Operação" },
+      "carregando": { "estado": "carregando" },
+      "recarga": { "estado": "recarga" },
+      "erro": { "estado": "erro" },
+      "erro-card": { "estado": "erro-card", "card": "fluxo" },
+      "base-nova": { "estado": "base-nova", "temBanco": false },
+      "base-nova-com-banco": { "estado": "base-nova", "temBanco": true },
+      "sem-banco": { "semBanco": true },
+      "tudo-oculto": { "ocultos": "todos" },
+      "sem-custo-fixo": { "semCustoFixo": true },
+      "negativo": { "extras": "negativo" }
+    },
+    "exemplo": {
+      "_nota": "DADO DE EXEMPLO, fictício. Hoje do protótipo: 09/10/2026. Por conta bancária, com os nomes da conciliação do 2.0 (D-51).",
+      "mesesFechados": ["2026-05", "2026-06", "2026-07", "2026-08", "2026-09"],
+      "saldoFimDoMes": {
+        "Banco do Brasil · 12345-6": [2610.15, 3402.8, 2988.4, 3905.22, 3620.47],
+        "Conta digital": [510.25, 607.35, 514.4, 583.68, 485.25],
+        "Caixa interno": [0, 0, 0, 0, 0]
+      },
+      "_pagos": "Pago por mês nos 3 últimos meses fechados (jul, ago, set), pela data do pagamento, pela conta bancária da conta a pagar: todas as despesas e só as das categorias com comportamento Custo fixo.",
+      "mesesFolego": ["2026-07", "2026-08", "2026-09"],
+      "pagos": {
+        "Banco do Brasil · 12345-6": { "todas": [3640.4, 3860, 3430.6], "fixo": [1900, 1900, 1900] },
+        "Conta digital": { "todas": [270, 260, 254], "fixo": [0, 0, 0] },
+        "Caixa interno": { "todas": [0, 0, 0], "fixo": [0, 0, 0] }
+      },
+      "categoriasCustoFixo": ["Folha de pagamento", "Aluguel e condomínio"],
+      "centros": ["Administrativo", "Comercial", "Operação"],
+      "_resultado": "Resultado do centro de custo no mês corrente (01/10 a 09/10) e no mesmo intervalo do mês anterior (01/09 a 09/09); anterior null = sem baixa do centro no intervalo.",
+      "resultado": {
+        "Operação": { "recebido": 4380, "pago": 1270.4, "anterior": 2640 },
+        "Comercial": { "recebido": 1920, "pago": 640, "anterior": 1410 },
+        "Administrativo": { "recebido": 0, "pago": 1080, "anterior": null }
+      },
+      "primeiroAnoComDados": 2025,
+      "_extras": "Contas a pagar a mais, só no exemplo «negativo», para mostrar o saldo projetado negativo (não estão no dados.json; a lista do Fluxo de caixa não as tem).",
+      "extras": {
+        "negativo": [
+          { "lado": "pagar", "venc": "2026-10-20", "v": 21000, "conta": "Banco do Brasil · 12345-6", "desc": "Folha de pagamento · outubro" }
+        ]
+      }
+    }
+  }
+}

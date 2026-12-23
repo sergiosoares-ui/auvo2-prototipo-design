@@ -1,0 +1,275 @@
+{
+ "id": "detalhe-colaborador",
+ "objeto": "Colaborador",
+ "nome": "{_titulo}",
+ "buscaEm": [
+  "colaboradores"
+ ],
+ "cartao": {
+  "grade": "44px 120px 120px minmax(0,1fr) 320px"
+ },
+ "_nota": "Página de detalhe (3ª passada, 10/11). O conteúdo de cada item vem da cópia da v142 em dados.json › detalhe.paginas; o resumo abaixo só vale para item sem cópia.",
+ "abas": [
+  "Resumo",
+  "Dia",
+  "Dados",
+  "Produtos",
+  "Anexos",
+  "Atividades"
+ ],
+ "resumo": {
+  "principal": [
+   {
+    "tipo": "vinculos",
+    "itens": []
+   }
+  ],
+  "apoio": [
+   {
+    "tipo": "campos",
+    "titulo": "Situação e números",
+    "colunas": 1,
+    "campos": [
+     {
+      "r": "Status",
+      "v": "{st}"
+     },
+     {
+      "r": "OS de hoje",
+      "v": "{osHojeTx}"
+     },
+     {
+      "r": "Horas na semana",
+      "v": "{horasTx}"
+     },
+     {
+      "r": "Conexão",
+      "v": "{ab.curtos.0.0}"
+     },
+     {
+      "r": "Bateria",
+      "v": "{ab.curtos.1.0}"
+     },
+     {
+      "r": "GPS",
+      "v": "{ab.curtos.2.0}"
+     },
+     {
+      "r": "Versão do app",
+      "v": "{ab.curtos.3.0}"
+     },
+     {
+      "r": "Próxima ausência",
+      "v": "{ausTx}"
+     },
+     {
+      "r": "Custo da hora",
+      "v": "{custoHora}"
+     }
+    ],
+    "_leia": "15/12 (CAD-2): a página do colaborador sem cópia da v142 (o criado na sessão) tem o mesmo «Situação e números» da regra (colaboradores.feature «Abas da página do colaborador»)"
+   },
+   {
+    "tipo": "atividades",
+    "titulo": "Últimas atividades",
+    "link": "Ver todas as atividades",
+    "itens": []
+   }
+  ]
+ },
+ "conteudo": {
+  "Anexos": [
+   {
+    "tipo": "lista",
+    "titulo": "Anexos",
+    "botao": "+ Anexar arquivo",
+    "itens": []
+   }
+  ],
+  "Atividades": [
+   {
+    "tipo": "atividades",
+    "titulo": "Atividades",
+    "itens": []
+   }
+  ],
+  "Dados": [
+   {
+    "tipo": "campos",
+    "titulo": "Cadastro do colaborador",
+    "colunas": 3,
+    "campos": [
+     {
+      "r": "Nome",
+      "v": "{titulo}"
+     },
+     {
+      "r": "Perfil",
+      "v": "{perfil}"
+     },
+     {
+      "r": "Equipes",
+      "v": "{equipesTx}"
+     },
+     {
+      "r": "Cargo",
+      "v": "{cargo}"
+     },
+     {
+      "r": "Celular",
+      "v": "{celular}"
+     },
+     {
+      "r": "E-mail",
+      "v": "{emailTx}"
+     }
+    ]
+   },
+   {
+    "tipo": "campos",
+    "titulo": "Trabalho",
+    "colunas": 3,
+    "campos": [
+     {
+      "r": "Executa OS",
+      "v": "{executaOS}"
+     },
+     {
+      "r": "Tipos de OS que executa",
+      "v": "{tiposOSTx}"
+     },
+     {
+      "r": "Como a OS é iniciada",
+      "v": "{inicia}"
+     },
+     {
+      "r": "Ponto base",
+      "v": "{pontoBaseTx}",
+      "larg": 2
+     },
+     {
+      "r": "Gerencia as equipes",
+      "v": "{gerenciaTx}"
+     }
+    ]
+   },
+   {
+    "tipo": "campos",
+    "titulo": "Custos e centro de custo",
+    "colunas": 3,
+    "campos": [
+     {
+      "r": "Custo da hora",
+      "v": "{custoHora}"
+     },
+     {
+      "r": "Custo por km",
+      "v": "{custoKmTx}"
+     },
+     {
+      "r": "Centro de custo",
+      "v": "{ccTx}"
+     }
+    ]
+   },
+   {
+    "tipo": "campos",
+    "titulo": "Preferências",
+    "colunas": 3,
+    "campos": [
+     {
+      "r": "Tela de início",
+      "v": "{telaInicioTx}"
+     },
+     {
+      "r": "Idioma",
+      "v": "{idiomaTx}"
+     },
+     {
+      "r": "Notificações",
+      "v": "{notifTx}"
+     }
+    ]
+   },
+   {
+    "tipo": "campos",
+    "titulo": "O que o perfil libera",
+    "colunas": 3,
+    "campos": [
+     {
+      "r": "Agenda",
+      "v": "{perm.0}"
+     },
+     {
+      "r": "Planos",
+      "v": "{perm.1}"
+     },
+     {
+      "r": "Clientes",
+      "v": "{perm.2}"
+     },
+     {
+      "r": "Comercial",
+      "v": "{perm.3}"
+     },
+     {
+      "r": "Atendimento",
+      "v": "{perm.4}"
+     },
+     {
+      "r": "Administração",
+      "v": "{perm.5}"
+     },
+     {
+      "r": "Financeiro",
+      "v": "{perm.6}"
+     },
+     {
+      "r": "Relatórios",
+      "v": "{perm.7}"
+     },
+     {
+      "r": "Configurações",
+      "v": "{perm.8}"
+     },
+     {
+      "r": "Alcance",
+      "v": "{permAlc}"
+     },
+     {
+      "r": "Chaves ligadas",
+      "v": "{permCh}",
+      "larg": 2
+     }
+    ]
+   }
+  ]
+ },
+ "cadastro": {
+  "titulo": "Cadastro do colaborador",
+  "campos": [
+   {
+    "r": "Perfil",
+    "v": "{perfil}"
+   },
+   {
+    "r": "Equipes",
+    "v": "{equipesTx}"
+   },
+   {
+    "r": "Cargo",
+    "v": "{cargo}"
+   },
+   {
+    "r": "Celular",
+    "v": "{celular}"
+   },
+   {
+    "r": "E-mail",
+    "v": "{emailTx}"
+   }
+  ],
+  "_leia": "14/12 (correção dos achados livres do Service, Cad #5 e Cad #31; o Editar tem os campos do Novo: clientes.feature «Criar o cliente» e «Quem é», colaboradores.feature, produtos.feature; telas/criar.json): os campos do bloco são os do Novo, com os rótulos dele («Nome fantasia», não «Nome»); o que o dado de exemplo não tem fica «—». Saíram «Detalhe» (a linha de baixo do card, que junta dois campos) e «Cliente desde» (data de cadastro, que não se edita). O formulário do Editar, com os controles de cada campo, é o comum (motor/11-detalhe-editar.js), pedido ao PM de DS. 15/12 (CAD-2, tela de Colaboradores; colaboradores.feature «Abas da página do colaborador»: «Cadastro do colaborador» (Perfil, Equipes, Cargo, Celular, E-mail)): os campos do bloco são os da regra; o Nome fica no cartão do alto. O «Editar» do bloco abre a aba «Editar colaborador», com os campos do Novo (motor/11x-colaborador-pagina.js)."
+ },
+ "_leia_dados": "15/12 (CAD-2, tela de Colaboradores; colaboradores.feature «Abas da página do colaborador»: «Dados mostra o cadastro inteiro, com Editar por bloco, e o que o perfil dele libera»): a aba tinha só Nome, E-mail, Equipe e Cargo. Os blocos têm «Editar», que abre a aba «Editar colaborador» (11x); os valores de fábrica do perfil são os da sanfona «Permissões» (12t), a confirmar na FUN-10."
+}

@@ -1,0 +1,18 @@
+{
+ "id": "ajustes-configuracoes",
+ "titulo": "Configurações",
+ "item": "Configurações",
+ "redireciona": "ajustes-cadastro",
+ "menu": [
+  "Configurações",
+  "Configurações"
+ ],
+ "fonte": "v142: página-índice #mn-i de v1-menu-niveis.js (busca e grupos)",
+ "ajustes": {
+  "tipo": "indice",
+  "lado": "Configurações",
+  "arvore": "ajustes.arvore.Configurações",
+  "busca": "Buscar em Configurações",
+  "topo": []
+ }
+}

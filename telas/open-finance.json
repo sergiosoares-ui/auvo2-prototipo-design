@@ -1,0 +1,9 @@
+{
+ "id": "open-finance",
+ "titulo": "Open Finance",
+ "menu": [
+  "Financeiro",
+  "Conciliação bancária"
+ ],
+ "nota": "OF-2 da paridade D-115 (17/12/2026): a página Open Finance da produção 3.90.0 (/openFinance, AT-7106), aberta pelo botão «Open Finance» das listas de contas bancárias. Desenhada por json/sob-demanda/open-finance.js (pagina); regra em open-finance.feature."
+}

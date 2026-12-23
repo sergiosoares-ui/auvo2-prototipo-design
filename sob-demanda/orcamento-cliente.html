@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orçamento</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../ds/ds-tokens.css">
+<link rel="stylesheet" href="../ds/ds-fundacoes.css">
+<link rel="stylesheet" href="../ds/ds-correcoes.css">
+<!--
+  A página do orçamento que o cliente abre pelo link de aceite (o «PDF · link de aceite» do envio e o «Copiar link» do «Mais opções»). Onda do Comercial, 18/12/2026,
+  PM do Service, SVC-1216-482. Regras: orcamentos.feature «Aceite do orçamento pelo cliente» (COM-1-9: a página mostra o orçamento, itens, total, condições e validade, com
+  «Aprovar» e «Recusar»; aprovar pede nome, CPF ou CNPJ e a assinatura desenhada; recusar pede um motivo do grupo «Recusa» do cadastro de motivos, e «Outro» pede comentário;
+  o orçamento já respondido mostra a resposta, sem os botões) e «Validade e o orçamento Expirado» (COM-1-3: o Expirado aceita a aprovação, a menos que a conta ligue
+  «Bloquear a aprovação depois de expirar»; com o bloqueio, o link diz que o orçamento expirou e pede que o cliente fale com a empresa, sem os botões). Config-orcamento.feature
+  «Aprovação pelo cliente no link»: desligada, a página mostra o orçamento sem os botões. Auvo 1: Views/Orcamentos/RelatorioOrcamento2.cshtml:969-1047 (aprovar com documento
+  e assinatura, recusar com motivo do cadastro).
+  O link do protótipo: sob-demanda/orcamento-cliente.html?o=<orçamento>&c=<conta>; sem os dois, ou com outra conta, a página de erro (a mesma da fatura).
+  Dado de exemplo (fictício): o orçamento, o status, a validade e as condições vêm do dados.json; os itens e o vencimento das parcelas, da página do orçamento
+  (telas/acoes/detalhe-paginas.json), como a página do orçamento os mostra; a empresa é a do exemplo (a mesma da página da fatura). A resposta vale nesta visita
+  (sessionStorage); o orçamento do protótipo não muda de status por ela.
+  SÓ DO PROTÓTIPO: «&bloqueio=sim» faz o papel da configuração «Bloquear a aprovação depois de expirar» ligada, e «&aceite=nao» o da «Aprovação pelo cliente no link» desligada.
+-->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo-app); color: var(--texto-principal); font: 400 var(--texto-tamanho-14)/20px Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .oc { max-width: 880px; margin: 0 auto; padding: var(--espaco-24) var(--espaco-16) calc(var(--espaco-32) * 3 + var(--espaco-16)); /* a altura do rodapé fixo e um respiro */ display: flex; flex-direction: column; gap: var(--espaco-24); }
+  .oc-emp { display: flex; align-items: center; gap: var(--espaco-12); }
+  .oc-logo { flex: none; width: 40px; height: 40px; border-radius: var(--canto-campo); background: var(--fundo-faixa); color: var(--texto-secundario); display: grid; place-items: center; font-weight: 700; font-size: var(--texto-tamanho-14); }
+  .oc-emp > span:not(.oc-logo) b { display: block; font-size: var(--texto-tamanho-14); font-weight: 600; }
+  .oc-emp > span:not(.oc-logo) span { display: block; color: var(--texto-secundario); font-size: var(--texto-tamanho-13); line-height: 18px; }
+  .oc-bl { background: var(--fundo-superficie); border: 1px solid var(--borda-linha); border-radius: var(--canto-card); padding: var(--espaco-24); }
+  .oc-bl > h2 { margin: 0 0 var(--espaco-16); font-size: var(--texto-tamanho-16); line-height: 24px; font-weight: 600; }
+  .oc-topo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--espaco-16) var(--espaco-24); align-items: start; }
+  .oc-num { margin: 0; color: var(--texto-secundario); font-size: var(--texto-tamanho-13); line-height: 18px; font-weight: 500; }
+  .oc-tit { margin: var(--espaco-4) 0; font-size: var(--texto-tamanho-20); line-height: 28px; font-weight: 600; overflow-wrap: anywhere; }
+  .oc-para { margin: 0; color: var(--texto-secundario); }
+  .oc-para b { color: var(--texto-principal); font-weight: 500; }
+  .oc-tot { text-align: right; }
+  .oc-tot small { display: block; color: var(--texto-secundario); font-size: var(--texto-tamanho-13); line-height: 18px; font-weight: 500; }
+  .oc-tot strong { display: block; font-size: var(--texto-tamanho-20); line-height: 28px; font-weight: 700; white-space: nowrap; }
+  .oc-pares { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--espaco-16) var(--espaco-24); padding-top: var(--espaco-16); border-top: 1px solid var(--borda-linha); }
+  .oc-pares div { display: flex; flex-direction: column; gap: var(--espaco-4); min-width: 0; }
+  .oc-pares dt { color: var(--texto-secundario); font-size: var(--texto-tamanho-13); line-height: 18px; font-weight: 500; }
+  .oc-pares dd { margin: 0; font-size: var(--texto-tamanho-14); }
+  dl { margin: 0; }
+  .oc-chip { display: inline-flex; align-items: center; gap: var(--espaco-4); padding: var(--espaco-2) var(--espaco-8); border-radius: var(--canto-botao); font-size: var(--texto-tamanho-13); font-weight: 600; line-height: 18px; background: var(--fundo-faixa); color: var(--texto-principal); }
+  .oc-chip.ok { background: var(--sucesso-bg); color: var(--sucesso-texto); }
+  .oc-chip.nao { background: var(--risco-fundo); color: var(--risco-texto); }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; padding: var(--espaco-8) var(--espaco-12); background: var(--fundo-sutil); color: var(--texto-secundario); font-size: var(--texto-tamanho-13); font-weight: 500; white-space: nowrap; }
+  th:first-child { border-radius: var(--canto-campo) 0 0 var(--canto-campo); } th:last-child { border-radius: 0 var(--canto-campo) var(--canto-campo) 0; }
+  td { padding: var(--espaco-12); border-bottom: 1px solid var(--borda-linha); vertical-align: top; }
+  .n { text-align: right; white-space: nowrap; }
+  td .it { display: block; font-weight: 500; overflow-wrap: anywhere; } td .tp { display: block; margin-top: var(--espaco-2); color: var(--texto-secundario); font-size: var(--texto-tamanho-13); }
+  tfoot td { border-bottom: 0; padding-bottom: 0; color: var(--texto-secundario); text-align: right; } tfoot td.n { color: var(--texto-principal); }
+  tfoot tr.tot td { font-size: var(--texto-tamanho-16); line-height: 24px; font-weight: 600; color: var(--texto-principal); }
+  .oc-cond { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-16) var(--espaco-24); margin-bottom: var(--espaco-16); }
+  .oc-txt { margin: 0; white-space: pre-line; }
+  .oc-resp { display: flex; gap: var(--espaco-12); align-items: flex-start; }
+  .oc-resp .ic { flex: none; font-family: "Material Symbols Rounded"; font-size: var(--texto-tamanho-20); line-height: 24px; }
+  .oc-resp.ok { border-left: 4px solid var(--sucesso-solido); } .oc-resp.ok .ic { color: var(--sucesso-texto); }
+  .oc-resp.nao { border-left: 4px solid var(--risco-texto); } .oc-resp.nao .ic { color: var(--risco-texto); }
+  .oc-resp.at { border-left: 4px solid var(--atencao-solido); background: var(--atencao-fundo); } .oc-resp.at .ic { color: var(--texto-secundario); }
+  .oc-resp b { display: block; font-size: var(--texto-tamanho-16); line-height: 24px; font-weight: 600; } .oc-resp p { margin: var(--espaco-4) 0 0; color: var(--texto-secundario); }
+  .oc-rod { position: fixed; left: 0; right: 0; bottom: 0; background: var(--fundo-superficie); border-top: 1px solid var(--borda-linha); }
+  .oc-rod > div { max-width: 880px; margin: 0 auto; padding: var(--espaco-12) var(--espaco-16); display: flex; align-items: center; gap: var(--espaco-12); }
+  .oc-rod .fala { flex: 1; min-width: 0; color: var(--texto-secundario); font-size: var(--texto-tamanho-13); line-height: 18px; }
+  .bt { font: 600 var(--texto-tamanho-14)/20px Inter, system-ui, sans-serif; border-radius: var(--canto-botao); padding: var(--espaco-8) var(--espaco-16); cursor: pointer; border: 1px solid transparent; min-height: 36px; white-space: nowrap; }
+  .bt1 { background: var(--acao-primaria); color: var(--texto-sobre-acao); } .bt1:hover { background: var(--acao-primaria-hover); }
+  .bt1[aria-disabled="true"] { background: var(--fundo-faixa); color: var(--texto-desativado); cursor: default; }
+  .bt2 { background: var(--fundo-superficie); color: var(--texto-principal); border-color: var(--borda-campo); } .bt2:hover { background: var(--acao-secundaria-hover); }
+  .bt:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, canvas:focus-visible { outline: 2px solid var(--borda-foco); outline-offset: 2px; }
+  .oc-form { display: flex; flex-direction: column; gap: var(--espaco-16); }
+  .oc-form label, .oc-form fieldset { display: flex; flex-direction: column; gap: var(--espaco-4); margin: 0; padding: 0; border: 0; min-width: 0; }
+  .oc-form .rot, .oc-form legend { color: var(--texto-secundario); font-size: var(--texto-tamanho-13); line-height: 18px; font-weight: 500; padding: 0; }
+  .oc-form i.req { font-style: normal; color: var(--risco-texto); font-weight: 600; }
+  .oc-form input[type=text], .oc-form textarea { font: 400 var(--texto-tamanho-14)/20px Inter, system-ui, sans-serif; color: var(--texto-principal); padding: var(--espaco-8) var(--espaco-12); border: 1px solid var(--borda-campo); border-radius: var(--canto-campo); background: var(--fundo-superficie); min-height: 36px; width: 100%; }
+  .oc-form .duas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-16) var(--espaco-24); }
+  .oc-form .ajuda { color: var(--texto-secundario); font-size: var(--texto-tamanho-12); line-height: 16px; }
+  .oc-form .erro { color: var(--risco-texto); font-size: var(--texto-tamanho-12); line-height: 16px; }
+  .oc-ass { position: relative; border: 1px dashed var(--borda-campo); border-radius: var(--canto-campo); background: var(--fundo-superficie); }
+  .oc-ass canvas { display: block; width: 100%; height: 160px; touch-action: none; cursor: crosshair; border-radius: var(--canto-campo); }
+  .oc-ass .vazio { position: absolute; inset: 0; display: grid; place-items: center; color: var(--texto-secundario); pointer-events: none; }
+  .oc-ass .limpa { position: absolute; top: var(--espaco-8); right: var(--espaco-8); }
+  .oc-mot { display: flex; flex-direction: column; gap: var(--espaco-8); }
+  .oc-mot label { flex-direction: row; align-items: center; gap: var(--espaco-12); padding: var(--espaco-8) var(--espaco-12); border: 1px solid var(--borda-campo); border-radius: var(--canto-campo); cursor: pointer; }
+  .oc-mot label:has(input:checked) { border-color: var(--acao-primaria); background: var(--fundo-selecionado); }
+  .oc-mot input { margin: 0; accent-color: var(--acao-primaria); }
+  .oc-erro { max-width: 520px; margin: 12vh auto; text-align: center; padding: 0 var(--espaco-16); }
+  .oc-erro h1 { font-size: calc(var(--texto-tamanho-20) * 3); line-height: 1; margin: 0; color: var(--texto-secundario); }
+  .oc-erro h2 { margin: var(--espaco-8) 0; font-size: var(--texto-tamanho-20); line-height: 28px; }
+  .oc-erro p { color: var(--texto-secundario); }
+  @media (max-width: 640px) {
+    .oc-topo { grid-template-columns: minmax(0, 1fr); } .oc-tot { text-align: left; }
+    .oc-pares, .oc-cond, .oc-form .duas { grid-template-columns: minmax(0, 1fr); }
+    .oc-bl { padding: var(--espaco-16); }
+    .oc-rod .fala { display: none; } .oc-rod .bt { flex: 1; }
+    .col-un { display: none; }
+  }
+</style>
+</head>
+<body>
+<main id="oc" aria-live="polite"></main>
+<script>
+(function () {
+  'use strict';
+  var EMP = { conta: 'frescor', nome: 'Frescor Clima Ltda', tel: '(48) 3222-4100', email: 'comercial@frescor.exemplo.com' };
+  var q = new URLSearchParams(location.search), O = q.get('o'), C = q.get('c'), M = document.getElementById('oc'), K = 'oc-resposta-' + O;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function T(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function brl(v) { return 'R$ ' + (+v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function num(s) { return parseFloat(String(s || '').replace(/[^\d,]/g, '').replace(',', '.')) || 0; }
+  function ano(dm, base) { var p = /^(\d{2})\/(\d{2})$/.exec(dm || ''); if (!p) return dm || '—'; var y = base.getFullYear(); if (+p[2] < base.getMonth() + 1 - 6) y++; return p[1] + '/' + p[2] + '/' + y; }
+  function erro() { document.title = 'Auvo'; M.innerHTML = '<section class="oc-erro"><h1>404</h1><h2>Não encontramos o seu orçamento.</h2><p>Precisa de ajuda? Fale com a empresa que enviou o link.</p></section>'; }
+  if (!O || !C || C !== EMP.conta) { erro(); return; }
+  Promise.all([fetch('../dados.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }), fetch('../telas/acoes/detalhe-paginas.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })]).then(monta).catch(erro);
+
+  /* os itens: «Tipo · nome · R$», «nome · 1 conjunto · R$» ou «nome · serviço · R$», como a página do orçamento (12u-orcamento-tela, cmPartes) */
+  function partes(x) { var p = T(x).split(' · '), tot = p.pop(), qd = '', tipo = '', i;
+    for (i = p.length - 1; i >= 1; i--) if (/^(\d+(?:[.,]\d+)?)\s+\S+/.test(p[i]) || /^(serviço|un\.|h|conjunto)$/.test(p[i])) { qd = p.splice(i, 1)[0]; break; }
+    if (!qd && p.length > 1 && /^(Serviço|Produto|Equipamento|Item)$/.test(p[0])) tipo = p.shift();
+    var qn = qd ? (/^(\d+(?:[.,]\d+)?)/.exec(qd) || [0, '1'])[1] : '1', un = qd ? T(qd.replace(/^(\d+(?:[.,]\d+)?)\s*/, '')) : ''; return { nome: p.join(' · '), tipo: tipo, q: qn, un: un, t: num(tot), tt: tot }; }
+
+  function monta(R) { var D = R[0], PG = R[1], L = ((D.comercial || {}).orcamentos) || [], d = L.filter(function (x) { return String(x.id) === String(O); })[0]; if (!d) { erro(); return; }
+    var hoje = /^\d{4}-\d{2}-\d{2}$/.test(D.HOJE || '') ? new Date(D.HOJE + 'T12:00:00') : new Date();
+    var st = T(d.st).replace(/^Em Andamento$/, 'Em andamento'), cur = function (r) { return T((((d.ab || {}).curtos || []).filter(function (c) { return c[1] === r; })[0] || [])[0]); };
+    var chave = Object.keys(PG).filter(function (k) { return k.indexOf('Orçamento|') === 0 && k.split('|')[2] === d.titulo; })[0], P = chave ? PG[chave] : { blocos: [] };
+    var bl = function (re) { return (P.blocos || []).filter(function (b) { return re.test(b.t || ''); })[0] || { folhas: [] }; };
+    var pares = function (b) { var o = {}, F = b.folhas || []; for (var i = 0; i < F.length - 1; i++) if (F[i].k === 'r') o[T(F[i].x)] = T(F[i + 1].x); return o; }, sit = pares(bl(/^Situação e números/));
+    var itens = (bl(/^Itens/).folhas || []).filter(function (f) { return f.k === 'v' && /R\$/.test(f.x); }).map(function (f) { return partes(f.x); });
+    var vt = cur('Valor'), total = /\d/.test(vt) ? num(vt) : itens.reduce(function (a, x) { return a + x.t; }, 0), sub = itens.reduce(function (a, x) { return a + x.t; }, 0), dsc = Math.round((sub - total) * 100) / 100;
+    var np = Math.max(1, +((d.pag || {}).parcelas) || 1), cents = Math.round(total * 100), cada = Math.floor(cents / np), ds = (bl(/^Parcelas/).folhas || []).map(function (f) { return (/ · (\d\d\/\d\d) · /.exec(f.x) || [])[1]; }).filter(Boolean);
+    for (var j = ds.length; j < np && ds.length; j++) { var qd = ds[j - 1].split('/'), mm = +qd[1] % 12 + 1; ds.push(qd[0] + '/' + (mm < 10 ? '0' : '') + mm); }
+    var parc = Array.apply(null, { length: np }).map(function (_, i) { return { n: (i + 1) + ' de ' + np, dt: ds[i] ? ano(ds[i], hoje) : '—', v: (i === np - 1 ? cents - cada * (np - 1) : cada) / 100 }; });
+    var cfg = function (t) { return T((((D.ajustes || {}).config || {}).orcamento || []).filter(function (x) { return x.k === 'linha' && x.t === t; }).map(function (x) { return x.v; })[0]); };
+    var aceite = q.get('aceite') !== 'nao' && !/^Desligad/.test(cfg('Aprovação pelo cliente no link')), bloqueio = q.get('bloqueio') === 'sim' || /^Ligad/.test(cfg('Bloquear a aprovação depois de expirar'));
+    var validade = ano(cur('Validade'), hoje), motivos = ((((D.ajustes || {}).cadastros || {}).motivos || []).filter(function (g) { return g.titulo === 'Recusa'; })[0] || { linhas: [] }).linhas.map(function (l) { return T(l.t); });
+    if (motivos.indexOf('Outro') < 0) motivos.push('Outro');
+    var resp = null; try { resp = JSON.parse(sessionStorage.getItem(K) || 'null'); } catch (e) { resp = null; }
+    if (!resp && st === 'Aprovado') resp = { tipo: 'ok', quando: ano(sit['Aprovado em'], hoje), como: sit['Como'] || '' };
+    if (!resp && st === 'Recusado') resp = { tipo: 'nao', quando: ano(sit['Recusado em'], hoje), motivo: sit['Motivo'] || '' };
+    document.title = 'Orçamento ' + d.id + ' · ' + EMP.nome;
+    var X = { d: d, st: st, itens: itens, total: total, sub: sub, dsc: dsc, parc: parc, validade: validade, forma: (d.pag || {}).forma || '', aceite: aceite, bloqueio: bloqueio, motivos: motivos, resp: resp, vt: vt };
+    desenha(X, 'ver'); }
+
+  function cabeca(X) { var d = X.d, exp = X.st === 'Expirado', cli = T(d.cli).replace(/^Lead · /, '');
+    var chip = X.resp ? (X.resp.tipo === 'ok' ? '<span class="oc-chip ok">Aprovado</span>' : '<span class="oc-chip nao">Recusado</span>') : exp ? '<span class="oc-chip">Expirado</span>' : '';
+    return '<header class="oc-emp"><span class="oc-logo" role="img" aria-label="Logo de ' + esc(EMP.nome) + '">FC</span><span><b>' + esc(EMP.nome) + '</b><span>' + esc(EMP.tel) + ' · ' + esc(EMP.email) + '</span></span></header>'
+      + '<section class="oc-bl oc-topo" aria-label="Resumo do orçamento"><div><p class="oc-num">Orçamento ' + esc(d.id) + ' ' + chip + '</p><h1 class="oc-tit">' + esc(d.titulo) + '</h1><p class="oc-para">Para <b>' + esc(cli) + '</b></p></div>'
+      + '<div class="oc-tot"><small>Total</small><strong data-oc-total>' + esc(/\d/.test(X.vt) ? brl(X.total) : X.vt || brl(X.total)) + '</strong></div>'
+      + '<dl class="oc-pares"><div><dt>' + (exp ? 'Validade (vencida)' : 'Válido até') + '</dt><dd>' + esc(X.validade) + '</dd></div><div><dt>Forma de pagamento</dt><dd>' + esc(X.forma || 'A combinar') + '</dd></div><div><dt>Condição</dt><dd>' + (X.parc.length > 1 ? X.parc.length + ' parcelas' : 'À vista') + '</dd></div></dl></section>'; }
+  function corpo(X) {
+    var it = '<section class="oc-bl" aria-label="Itens"><h2>Itens</h2><table data-oc-itens><thead><tr><th scope="col">Item</th><th scope="col" class="n">Qtd.</th><th scope="col" class="n col-un">Valor unitário</th><th scope="col" class="n">Total</th></tr></thead><tbody>'
+      + X.itens.map(function (x) { var qn = parseFloat(String(x.q).replace(',', '.')) || 1; return '<tr><td><span class="it">' + esc(x.nome) + '</span>' + (x.tipo ? '<span class="tp">' + esc(x.tipo) + '</span>' : '') + '</td><td class="n">' + esc(x.q + (x.un ? ' ' + x.un : '')) + '</td><td class="n col-un">' + esc(brl(x.t / qn)) + '</td><td class="n">' + esc(x.tt) + '</td></tr>'; }).join('')
+      + '</tbody><tfoot>' + (X.itens.length > 1 || X.dsc > 0.004 ? '<tr><td colspan="3" class="col-un-f">Subtotal</td><td class="n">' + esc(brl(X.sub)) + '</td></tr>' : '') + (X.dsc > 0.004 ? '<tr><td colspan="3">Desconto</td><td class="n">− ' + esc(brl(X.dsc)) + '</td></tr>' : '')
+      + '<tr class="tot"><td colspan="3">Total</td><td class="n">' + esc(/\d/.test(X.vt) ? brl(X.total) : X.vt || brl(X.total)) + '</td></tr></tfoot></table></section>';
+    var co = '<section class="oc-bl" aria-label="Condições de pagamento"><h2>Condições de pagamento</h2><table data-oc-parcelas><thead><tr><th scope="col">Parcela</th><th scope="col">Vencimento</th><th scope="col" class="n">Valor</th></tr></thead><tbody>'
+      + X.parc.map(function (p) { return '<tr><td>' + esc(p.n) + '</td><td>' + esc(p.dt) + '</td><td class="n">' + esc(brl(p.v)) + '</td></tr>'; }).join('') + '</tbody></table></section>';
+    var ob = X.d.obs ? '<section class="oc-bl" aria-label="Observações"><h2>Observações</h2><p class="oc-txt">' + esc(X.d.obs) + '</p></section>' : '';
+    return it + co + ob; }
+  /* o que fica no lugar dos botões: a resposta já dada, o bloqueio do Expirado, ou o aceite desligado */
+  function aviso(X) { var r = X.resp;
+    if (r && r.tipo === 'ok') return '<section class="oc-bl oc-resp ok" data-oc-resposta role="status"><span class="ic" aria-hidden="true">check_circle</span><div><b>Orçamento aprovado' + (r.quando ? ' em ' + esc(r.quando) : '') + '</b><p>' + (r.nome ? 'Aprovado por ' + esc(r.nome) + '. ' : r.como ? esc(r.como) + '. ' : '') + esc(EMP.nome) + ' recebeu a resposta e vai entrar em contato.</p></div></section>';
+    if (r && r.tipo === 'nao') return '<section class="oc-bl oc-resp nao" data-oc-resposta role="status"><span class="ic" aria-hidden="true">cancel</span><div><b>Orçamento recusado' + (r.quando ? ' em ' + esc(r.quando) : '') + '</b><p>' + (r.motivo && r.motivo !== 'não registrado' ? 'Motivo: ' + esc(r.motivo) + (r.coment ? ' · ' + esc(r.coment.replace(/[.!?]+$/, '')) : '') + '. ' : '') + esc(EMP.nome) + ' recebeu a resposta.</p></div></section>';
+    if (X.st === 'Expirado' && X.bloqueio) return '<section class="oc-bl oc-resp at" data-oc-bloqueio role="status"><span class="ic" aria-hidden="true">schedule</span><div><b>Este orçamento expirou em ' + esc(X.validade) + '</b><p>Ele não pode mais ser aprovado por aqui. Fale com ' + esc(EMP.nome) + ' (' + esc(EMP.tel) + ') para receber um orçamento atualizado.</p></div></section>';
+    if (!X.aceite) return '<section class="oc-bl oc-resp at" data-oc-sem-aceite role="status"><span class="ic" aria-hidden="true">schedule</span><div><b>Para aprovar este orçamento, fale com ' + esc(EMP.nome) + '</b><p>' + esc(EMP.tel) + ' · ' + esc(EMP.email) + '</p></div></section>';
+    return ''; }
+  function rodape(X) { if (aviso(X)) return ''; return '<footer class="oc-rod"><div><span class="fala">' + (X.st === 'Expirado' ? 'A validade passou, mas ainda dá para responder.' : 'Responda por aqui: a empresa recebe na hora.') + '</span><button type="button" class="bt bt2" data-oc-recusar>Recusar</button><button type="button" class="bt bt1" data-oc-aprovar>Aprovar orçamento</button></div></footer>'; }
+
+  function desenha(X, modo) { M._X = X;
+    if (modo === 'ver') { M.innerHTML = '<div class="oc">' + cabeca(X) + aviso(X) + corpo(X) + '</div>' + rodape(X); return; }
+    var titulo = modo === 'aprovar' ? 'Aprovar o orçamento' : 'Recusar o orçamento', form = modo === 'aprovar'
+      ? '<div class="duas"><label><span class="rot">Nome completo <i class="req">*</i></span><input type="text" data-oc-nome autocomplete="name"></label><label><span class="rot">CPF ou CNPJ <i class="req">*</i></span><input type="text" data-oc-doc inputmode="numeric" autocomplete="off"><span class="erro" data-oc-doc-erro hidden>CPF tem 11 números e CNPJ tem 14.</span></label></div>'
+        + '<div><span class="rot" id="oc-ass-rot">Assinatura <i class="req">*</i></span><div class="oc-ass"><canvas data-oc-ass tabindex="0" aria-labelledby="oc-ass-rot" aria-describedby="oc-ass-ajuda"></canvas><span class="vazio" data-oc-ass-vazio>Assine aqui com o dedo ou o mouse</span><button type="button" class="bt bt2 limpa" data-oc-limpa>Limpar</button></div><span class="ajuda" id="oc-ass-ajuda">A assinatura vai junto da aprovação, com o nome e o documento.</span></div>'
+      : '<fieldset><legend>Motivo <i class="req">*</i></legend><div class="oc-mot">' + X.motivos.map(function (m) { return '<label><input type="radio" name="oc-mot" value="' + esc(m) + '" data-oc-mot> ' + esc(m) + '</label>'; }).join('') + '</div></fieldset>'
+        + '<label><span class="rot">Comentário <i class="req" data-oc-com-req hidden>*</i></span><textarea rows="3" data-oc-com></textarea><span class="ajuda">Opcional. Com «Outro», conte o motivo.</span></label>';
+    M.innerHTML = '<div class="oc">' + cabeca(X) + '<section class="oc-bl" aria-label="' + titulo + '"><h2>' + titulo + '</h2><div class="oc-form">' + form + '</div></section></div>'
+      + '<footer class="oc-rod"><div><span class="fala" data-oc-falta role="status"></span><button type="button" class="bt bt2" data-oc-volta>Voltar</button><button type="button" class="bt bt1" data-oc-confirma>' + (modo === 'aprovar' ? 'Aprovar orçamento' : 'Recusar orçamento') + '</button></div></footer>';
+    M._modo = modo; if (modo === 'aprovar') assina(); confere(); var f = M.querySelector('input, canvas'); if (f) f.focus(); }
+
+  /* a assinatura desenhada: traço com o dedo ou o mouse; «Limpar» apaga */
+  function assina() { var cv = M.querySelector('[data-oc-ass]'), r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, cx = cv.getContext('2d'), on = false; cv.width = r.width * dpr; cv.height = r.height * dpr; cx.scale(dpr, dpr);
+    cx.lineWidth = 2; cx.lineCap = 'round'; cx.strokeStyle = getComputedStyle(document.body).color; M._ass = false;
+    var pt = function (e) { var b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+    cv.addEventListener('pointerdown', function (e) { on = true; cv.setPointerCapture(e.pointerId); var p = pt(e); cx.beginPath(); cx.moveTo(p[0], p[1]); });
+    cv.addEventListener('pointermove', function (e) { if (!on) return; var p = pt(e); cx.lineTo(p[0], p[1]); cx.stroke(); if (!M._ass) { M._ass = true; M.querySelector('[data-oc-ass-vazio]').hidden = true; confere(); } });
+    cv.addEventListener('pointerup', function () { on = false; });
+    M.querySelector('[data-oc-limpa]').addEventListener('click', function () { cx.clearRect(0, 0, cv.width, cv.height); M._ass = false; M.querySelector('[data-oc-ass-vazio]').hidden = false; confere(); }); }
+  function falta() { var f = [];
+    if (M._modo === 'aprovar') { if (!T((M.querySelector('[data-oc-nome]') || {}).value)) f.push('Nome completo'); var dg = String((M.querySelector('[data-oc-doc]') || {}).value || '').replace(/\D/g, ''); if (dg.length !== 11 && dg.length !== 14) f.push('CPF ou CNPJ'); if (!M._ass) f.push('Assinatura'); }
+    if (M._modo === 'recusar') { var m = M.querySelector('[data-oc-mot]:checked'); if (!m) f.push('Motivo'); else if (m.value === 'Outro' && !T((M.querySelector('[data-oc-com]') || {}).value)) f.push('Comentário'); }
+    return f; }
+  function confere() { var f = falta(), b = M.querySelector('[data-oc-confirma]'), s = M.querySelector('[data-oc-falta]'); if (!b) return;
+    b.setAttribute('aria-disabled', f.length ? 'true' : 'false'); s.textContent = f.length ? 'Falta preencher: ' + f.join(', ') + '.' : 'Tudo certo para enviar.';
+    var dc = M.querySelector('[data-oc-doc]'), de = M.querySelector('[data-oc-doc-erro]'); if (dc && de) { var n = dc.value.replace(/\D/g, '').length; de.hidden = !n || n === 11 || n === 14 || document.activeElement === dc; }
+    var cr = M.querySelector('[data-oc-com-req]'), m = M.querySelector('[data-oc-mot]:checked'); if (cr) cr.hidden = !(m && m.value === 'Outro'); }
+  function mascara(v) { var d = v.replace(/\D/g, '').slice(0, 14); if (d.length <= 11) return d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    return d.replace(/^(\d{2})(\d)/, '$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d)/, '.$1/$2').replace(/(\d{4})(\d)/, '$1-$2'); }
+  function hojeBr() { var x = new Date(); return ('0' + x.getDate()).slice(-2) + '/' + ('0' + (x.getMonth() + 1)).slice(-2) + '/' + x.getFullYear(); }
+  M.addEventListener('input', function (e) { if (e.target.matches('[data-oc-doc]')) { var p = e.target.selectionStart === e.target.value.length; e.target.value = mascara(e.target.value); if (p) e.target.selectionStart = e.target.selectionEnd = e.target.value.length; } confere(); });
+  M.addEventListener('change', confere); M.addEventListener('focusout', function () { setTimeout(confere, 0); });
+  M.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var X = M._X;
+    if (b.matches('[data-oc-aprovar]')) desenha(X, 'aprovar');
+    else if (b.matches('[data-oc-recusar]')) desenha(X, 'recusar');
+    else if (b.matches('[data-oc-volta]')) desenha(X, 'ver');
+    else if (b.matches('[data-oc-confirma]')) { if (b.getAttribute('aria-disabled') === 'true') { var f0 = M.querySelector(M._modo === 'aprovar' ? '[data-oc-nome]' : '[data-oc-mot]'); if (f0) f0.focus(); return; }
+      var r = M._modo === 'aprovar' ? { tipo: 'ok', quando: hojeBr(), nome: T(M.querySelector('[data-oc-nome]').value) } : (function () { var m = M.querySelector('[data-oc-mot]:checked'); return { tipo: 'nao', quando: hojeBr(), motivo: m.value, coment: T(M.querySelector('[data-oc-com]').value) }; })();
+      try { sessionStorage.setItem(K, JSON.stringify(r)); } catch (x) { /* sem sessionStorage (janela privada): a resposta vale só nesta tela */ }
+      X.resp = r; desenha(X, 'ver'); window.scrollTo(0, 0); } });
+})();
+</script>
+</body>
+</html>

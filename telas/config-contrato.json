@@ -1,0 +1,59 @@
+{
+ "id": "config-contrato",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Modelos"
+ ],
+ "fonte": "v142: Ajustes › Configurações › Comercial › Contrato (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Modelos",
+  "item": "Contrato",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "Custos",
+    "n": "3",
+    "tela": "config-custos"
+   },
+   {
+    "t": "Orçamento",
+    "n": "13",
+    "tela": "config-orcamento"
+   },
+   {
+    "t": "Contrato",
+    "n": "7",
+    "tela": "config-contrato"
+   }
+  ],
+  "topo": [],
+  "tipo": "config",
+  "de": "ajustes.config.contrato",
+  "vai": {
+   "Modelos de contrato ›": "ajustes-cadastro"
+  },
+  "editar": {
+   "Periodicidade da cobrança": {"tipo": "escolha", "opcoes": ["Mensal", "Bimestral", "Trimestral", "Semestral", "Anual"], "padrao": "Mensal"},
+   "Dia da cobrança": {"tipo": "valor", "un": "de cada mês", "padrao": "Vazio"},
+   "Contrato a vencer vira risco": {
+    "tipo": "valor",
+    "un": "dias",
+    "padrao": "15"
+   },
+   "Avisar contrato sem tarefa": {
+    "tipo": "valor",
+    "un": "dias",
+    "padrao": "7"
+   },
+   "Contrato sem tarefa vira crítico": {
+    "tipo": "valor",
+    "un": "dias",
+    "padrao": "15"
+   }
+  }
+ }
+}

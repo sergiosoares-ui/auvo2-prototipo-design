@@ -1,0 +1,39 @@
+{
+ "id": "detalhe-projeto",
+ "objeto": "Projeto",
+ "nome": "Projeto {cod} · {titulo}",
+ "buscaEm": ["projetos", "a-planejar"],
+ "cartao": { "grade": "44px 120px 0px minmax(0,1fr) 432px", "celulas": [
+   { "v": "{Tarefas}", "r": "OS feitas", "w": 96 }, { "v": "{Período}", "r": "Período", "w": 96, "tipo": "data" },
+   { "v": "{resp}", "r": "Responsável", "w": 96, "tipo": "pessoa" }, { "v": "{Valor total}", "r": "Valor", "w": 96 } ] },
+ "abas": ["Resumo", "Ordens de Serviço (OS)", "Equipamentos", "Cobrança e notas", "Valores", "Anexos", "Atividades"],
+ "resumo": {
+  "principal": [
+   { "tipo": "vinculos", "itens": [ { "r": "Cliente", "v": "{cliente}" } ] },
+   { "tipo": "campos", "titulo": "Cadastro do projeto", "colunas": 4, "campos": [
+     { "r": "Cliente", "v": "{cliente}" }, { "r": "Descrição", "v": "{titulo}" },
+     { "r": "Responsável", "v": "{resp}" }, { "r": "Auxiliares", "v": "{Auxiliares}" }, { "r": "Tipo de OS", "v": "{tipo}" }, { "r": "Questionário", "v": "{Questionário}" },
+     { "r": "Prioridade", "v": "{Prioridade}" }, { "r": "Palavras-chave", "v": "{Palavras-chave}" }, { "r": "Código externo", "v": "{Código externo}" },
+     { "r": "Categoria financeira", "v": "{Categoria financeira}" } ], "_design": "16/12 (design do Planejamento, SVC-1216-281; projetos.feature «Campos do projeto» e «Alto, abas e Resumo da página do Projeto»): os campos do projeto da regra, os mesmos do «Novo projeto», em 4 colunas, uma célula por campo e sem buraco antes da última linha, como o «Cadastro» da OS, do contrato e do orçamento; o Status só para leitura (so) até 18/12, quando saiu do bloco: é o do cartão do alto, ao lado (SVC-1216-531, como a OS, SVC-1216-343, e o cliente e o colaborador, SVC-1216-447). Saíram «Nome» (a Descrição é o título) e «Contrato» (liga-se pelo «Vincular» e aparece nos Vínculos)" }
+  ],
+  "apoio": [
+   { "tipo": "pares", "titulo": "Situação e números", "itens": [
+     { "r": "Código", "v": "{cod}" }, { "r": "Tipo de OS", "v": "{tipo}" }, { "r": "Repetição das OS", "v": "{Repetição}" }, { "r": "Criado em", "v": "{criado}" },
+     { "r": "Ordens de Serviço (OS)", "v": "{visitas}" }, { "r": "Período", "v": "{Período}" }, { "r": "Valor total", "v": "{Valor total}" } ] },
+   { "tipo": "contato", "titulo": "Contato", "r": "{cliente|de:detalhe.contatos:0}", "v": "{cliente|de:detalhe.contatos:1}" },
+   { "tipo": "atividades", "titulo": "Últimas atividades", "link": "Ver todas as atividades", "itens": [] }
+  ]
+ },
+ "conteudo": {
+  "Ordens de Serviço (OS)": [ { "tipo": "lista", "titulo": "Ordens de Serviço (OS)", "itens": [] }, { "tipo": "aviso", "linhas": [ "As OS deste projeto ficam nesta lista." ] } ],
+  "Equipamentos": [ { "tipo": "aviso", "titulo": "Equipamentos · 0", "linhas": [ "Os equipamentos atendidos nas OS deste projeto. O cadastro de cada um fica em Ajustes › Cadastro › Equipamentos.", "Nenhuma OS deste projeto tem equipamento. Ele entra aqui quando a OS tiver um." ] } ],
+  "Cobrança e notas": [
+   { "tipo": "lista", "titulo": "Faturas", "botao": "+ Adicionar fatura", "itens": [] },
+   { "tipo": "lista", "titulo": "Contratos", "botao": "Associar contrato existente", "itens": [] },
+   { "tipo": "lista", "titulo": "Notas fiscais", "botao": "+ Nota de serviço", "itens": [] },
+   { "tipo": "aviso", "linhas": [ "Nota de serviço vai à prefeitura; nota de produto, à Sefaz. As duas usam o certificado e a configuração de Ajustes › Configurações › Nota fiscal." ] } ],
+  "Valores": [ { "tipo": "aviso", "titulo": "Valores", "linhas": [ "Sem produtos, serviços ou custos. Eles são lançados nas OS." ] } ],
+  "Anexos": [ { "tipo": "lista", "titulo": "Anexos", "botao": "+ Anexar arquivo", "itens": [] } ],
+  "Atividades": [ { "tipo": "atividades", "titulo": "Atividades", "itens": [] } ]
+ }
+}

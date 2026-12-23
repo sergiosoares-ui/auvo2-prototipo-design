@@ -1,0 +1,73 @@
+{
+ "id": "cadastro-fornecedores",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Clientes e fornecedores"
+ ],
+ "fonte": "v142: Ajustes › Cadastro › Clientes e fornecedores › Fornecedores (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "icLinha": "@ajustes.icLinha",
+  "_icLinha": "o ícone das linhas, uma vez só (estava repetido em cada linha do dados.json, que pesa no primeiro carregamento; D-146 parte 4, D-109); quem põe nas linhas é o sob-demanda/produto-editar.js (prodLista.antes)",
+  "lado": "Cadastro",
+  "grupo": "Clientes e fornecedores",
+  "item": "Fornecedores",
+  "indice": "ajustes-cadastro",
+  "importa": "CL-019",
+  "abas": [
+   {
+    "t": "Clientes",
+    "n": "16",
+    "tela": "cadastro-clientes"
+   },
+   {
+    "t": "Grupos de clientes",
+    "n": "2",
+    "tela": "cadastro-grupos-de-clientes"
+   },
+   {
+    "t": "Fornecedores",
+    "n": "2",
+    "tela": "cadastro-fornecedores"
+   },
+   {
+    "t": "Segmentos",
+    "n": "5",
+    "tela": "cadastro-segmentos"
+   }
+  ],
+  "topo": [
+   {
+    "t": "?",
+    "tipo": "ajuda"
+   },
+   {
+    "t": "+ Novo fornecedor",
+    "tipo": "pri"
+   },
+   {
+    "t": "⋮",
+    "tipo": "mais"
+   }
+  ],
+  "tipo": "lista",
+  "barra": {
+   "busca": "Buscar",
+   "filtros": true,
+   "ordenar": [
+    "Ordenar: padrão",
+    "Nome A–Z",
+    "Nome Z–A"
+   ]
+  },
+  "antes": [],
+  "criado": {"s": "{E-mail}|—", "d": ["{Categoria}"]},
+  "de": "ajustes.cadastros.fornecedores",
+  "depois": [],
+  "filtros": {
+   "Status": "ativos"
+  }
+ }
+}

@@ -1,0 +1,107 @@
+/* 16/11 (FT-1 da Maira, opção A, #1116-discovery-106; estudo estudos/faturar-cobranca-nota-2026-11-16): na tela de ação «Faturar», abaixo
+   dos itens, as seções «Cobrança» e «Nota fiscal», cada uma com uma chave que abre desligada. Carregado só na shadow root da aba Faturar
+   (motor 05-acoes.js, acxFatMonta), de qualquer família de captura; desde 02/12 também na aba Criar cobrança, pelas parcelas (D-20, no fim). Falta no DS: a chave dentro da aba de ação e a seção com chave; a chave
+   copia o trilho 36 × 20 com a bolinha de 16 da chave de Ajustes (.aj-cfgl .aj-liga, K6-3), com tokens; desligada usa a cor da linha (K6-4). */
+.fat-secs{display:flex;flex-direction:column;gap:var(--md-sys-space-12,12px)}
+.fat-sec{border:1px solid var(--borda-linha);border-radius:var(--md-sys-shape-corner-small,8px);padding:var(--md-sys-space-12,12px) var(--md-sys-space-16,16px);display:flex;flex-direction:column;gap:var(--md-sys-space-12,12px);background:var(--fundo-superficie);min-width:0}
+.fat-sec[data-on="1"]{border-color:var(--borda-secundaria)}
+.fat-cab{display:flex;align-items:center;justify-content:space-between;gap:var(--md-sys-space-12,12px);flex-wrap:wrap}
+.fat-cab h3{margin:0;font-size:var(--md-sys-typescale-title-small-size,14px);font-weight:700;color:var(--texto-principal)}
+.fat-sw{display:inline-flex;align-items:center;gap:var(--md-sys-space-8,8px);cursor:pointer;font-size:var(--md-sys-typescale-body-medium-size,14px);color:var(--texto-principal)}
+.fat-sw input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.fat-sw .fat-tr{width:36px;height:20px;border-radius:var(--md-sys-shape-corner-full,999px);background:var(--borda-campo-linha);position:relative;flex:none;transition:background .15s}
+.fat-sw .fat-tr::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--fundo-superficie);box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.fat-sw input:checked + .fat-tr{background:var(--acao-primaria)}
+.fat-sw input:checked + .fat-tr::after{left:18px}
+.fat-sw input:focus-visible + .fat-tr{outline:2px solid var(--acao-primaria);outline-offset:2px}
+.fat-campos[hidden]{display:none}
+.fat-fixo{display:flex;flex-wrap:wrap;gap:var(--md-sys-space-4,4px) var(--md-sys-space-16,16px);margin:0 0 var(--md-sys-space-12,12px);font-size:var(--md-sys-typescale-body-small-size,12px);color:var(--texto-secundario)}
+.fat-fixo b{color:var(--texto-principal);font-weight:600}
+.fat-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--md-sys-space-12,12px)}
+.fat-c{display:flex;flex-direction:column;gap:var(--md-sys-space-4,4px);min-width:0}
+.fat-c b{font-size:var(--md-sys-typescale-label-medium-size,12px);font-weight:600;color:var(--texto-principal)}
+.fat-c input,.fat-c select{height:var(--altura-36,36px);border:1px solid var(--borda-campo);border-radius:var(--md-sys-shape-corner-small,8px);padding:0 var(--md-sys-space-12,12px);font:inherit;box-sizing:border-box;width:100%;min-width:0;background:var(--fundo-superficie);color:var(--texto-principal);transition:border-color .14s,box-shadow .14s}
+.fat-nota{margin:var(--md-sys-space-12,12px) 0 0;font-size:var(--md-sys-typescale-body-small-size,12px);color:var(--texto-secundario)}
+.fat-link{background:none;border:0;padding:0;font:inherit;color:var(--acao-primaria);text-decoration:underline;cursor:pointer}
+.fat-feito{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:var(--md-sys-space-4,4px);font-size:var(--md-sys-typescale-body-medium-size,14px);color:var(--texto-principal)}
+/* 02/12 (D-19, PM do Financeiro, AT-8496 P3): Forma de pagamento obrigatória na seção Cobrança. Esta sombra não carrega o criar.css, então
+   as 5 regras repetem, com os mesmos tokens, as do campo da aba de ação: * do obrigatório (criar.css .cr-c i.req), campo em erro (.cr-c.err),
+   Texto de apoio (.ds-campo-apoio), botão principal desativado (.cr-b1[aria-disabled]) e aviso do rodapé em erro (.cr-rod .msg.err; o «falta» em atenção é o [data-v1ab-falta] que a aba já tem). */
+.fat-c i.req{color:var(--risco-texto);font-style:normal}
+.fat-c select[aria-invalid="true"],.fat-c input[aria-invalid="true"]{border-color:var(--risco-texto);border-width:2px}
+.fat-c .ds-campo-apoio{margin:0;font-size:var(--md-sys-typescale-body-small-size,12px);line-height:1.35;color:var(--texto-secundario)}
+.v1f-rod [data-feito][aria-disabled="true"]{opacity:var(--md-sys-state-disabled-content-opacity)}
+.v1f-rod[data-v1ab-rod] > [data-v1ab-z="av"][data-fat-falta="err"]{color:var(--risco-texto)!important} /* vence o [data-v1ab-falta] da captura, que tem !important */
+/* 02/12 (D-20, PM do Financeiro, AT-8496): «Parcelas», a caixa «Utilizar múltiplas formas» e a lista de parcelas da Cobrança. A aba Criar cobrança
+   (13-aberto.js) também carrega este arquivo (#cob-css), só pela linha da parcela; lá os campos são os .cr-c dela. Cada parcela é uma linha: «n / N»
+   e os campos no molde da aba. Falta no DS: lista de parcelas e caixa de seleção dentro da aba de ação (.fat-chk segue a .cr-chk de criar.css). */
+.fat-c[hidden]{display:none}
+.fat-chk{display:flex;align-items:center;gap:var(--md-sys-space-8,8px);margin-top:var(--md-sys-space-4,4px);font-size:var(--md-sys-typescale-body-medium-size,14px);color:var(--texto-principal);cursor:pointer}
+.fat-c .fat-chk input{width:auto;height:auto;margin:0}
+.cob-parcs{grid-column:1/-1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--md-sys-space-8,8px)}
+.cob-parc{display:grid;grid-template-columns:56px repeat(auto-fit,minmax(140px,1fr));align-items:end;gap:var(--md-sys-space-12,12px);padding-bottom:var(--md-sys-space-8,8px);border-bottom:1px solid var(--borda-linha)}
+.cob-parc-n,.cob-ret{padding-bottom:var(--md-sys-space-12,12px);font-size:var(--md-sys-typescale-body-medium-size,14px);font-variant-numeric:tabular-nums;color:var(--texto-secundario)}
+/* 03/12 (D-26, PM do Financeiro, AT-8496, FIN-2 itens 10 a 22 e 42 a 46): dados da fatura, desconto por item, escolha do item a incluir, apoio e avisos da
+   Cobrança, retenção de ISS. Só tokens. Falta no DS: o aviso dentro da aba de ação em sombra (.fat-aviso copia o .at-aviso atenção de acoes-1.css, que só vale
+   fora da sombra), o campo de texto longo na sombra (.fat-c textarea segue o .cr-c textarea de criar.css) e o desconto em R$ ou % na linha da tabela (.fv-dt). */
+.fat-c textarea{min-height:56px;border:1px solid var(--borda-campo);border-radius:var(--md-sys-shape-corner-small,8px);padding:var(--md-sys-space-8,8px) var(--md-sys-space-12,12px);font:inherit;box-sizing:border-box;width:100%;min-width:0;resize:vertical;background:var(--fundo-superficie);color:var(--texto-principal)}
+.fat-c.fat-c-largo{grid-column:1/-1}
+.fat-grade>.fat-nota,.fat-grade>.fat-aviso{grid-column:1/-1;margin:0}
+.fat-aviso{display:block;font-size:var(--md-sys-typescale-body-small-size,12px);line-height:1.45;border:1px solid var(--atencao-borda,#FDE68A);border-radius:var(--md-sys-shape-corner-small,8px);padding:10px 12px;background:var(--atencao-fundo);color:var(--texto-principal);margin:var(--md-sys-space-12,12px) 0 0}
+.fat-aviso b{color:var(--atencao-texto)}
+.fv-dt{display:inline-flex;align-items:center;gap:var(--md-sys-space-4,4px)}
+.fv-dt input{width:72px}
+.fv-add{background:var(--fundo-sutil)}
+.fat-c select[data-fv-gt],.fat-c input[data-fv-gt]{width:auto}
+.fv-dt select,select[data-fv-gt]{height:var(--md-sys-control-height-small,36px);border:1px solid var(--borda-campo);border-radius:var(--md-sys-shape-corner-small,8px);padding:0 var(--md-sys-space-4,4px);font:inherit;background:var(--fundo-superficie);color:var(--texto-principal)}
+/* CURTOS-DS (08/12): o nome do item ocupa a coluna dele, e o texto começa na esquerda (a regra dos campos de número da tabela, 84 px e à direita, também pegava nele); o «Desconto geral» tem o R$ ou % ao lado do valor */
+.r136f-tab th:first-child{width:40%}.r136f-tab input[type="text"].r136f2-nome{width:100%;text-align:left}
+.r136f-campo:has(>[data-fv-gt]){display:grid;grid-template-columns:160px max-content;justify-content:start;justify-items:start}.r136f-campo:has(>[data-fv-gt])>b{grid-column:1/-1}.r136f-campo>select[data-fv-gt]{height:var(--altura-36,36px)}
+/* 17/12 (PM do Service, SVC-1216-350 a -354; design; faturas.feature «A "Faturar" em blocos, com o total sempre à vista»). O Sérgio, literal: «A tela de faturar
+   ta feia tmb, as informações parecem estar todas juntos, muito confuso». Blocos com título, fundo de superfície, borda sutil e canto do card sobre o fundo do app;
+   24 dentro e entre os blocos, 16 entre os campos; título 16/600; rótulo em cima, 12/600, em todos; grade de 2 colunas e o campo com a largura do dado; desligado,
+   o bloco com chave fica numa linha (a .fat-fixo, que diz o que ele faria); o total no rodapé, ao lado do botão final. Os blocos montados em motor/13-faturar-desenho.js.
+   Tudo sob [data-fat-secs] e [data-fat-bl], que só a aba Faturar tem: a aba Criar cobrança e a Nova fatura também carregam este arquivo e não mudam. */
+.v1f-aba:has([data-fat-secs]) > .v1f-corpo{background:var(--fundo-app);padding:var(--md-sys-space-24) var(--md-sys-space-16)} /* 16 dos lados, como a casca: a tabela dos itens não perde largura para o nome do item */
+.fat-bl .r136f-tab .fv-dt input[data-fv-d]{width:64px} /* o desconto da linha: 4 dígitos e o R$ ou % ao lado; o nome do item fica com a largura que tinha antes dos blocos */
+.r136f[data-r136f-faturar]{gap:var(--md-sys-space-24)}
+.r136f[data-r136f-faturar] > .fat-secs{gap:var(--md-sys-space-24)}
+.fat-bl,.fat-secs > .fat-sec,.fat-secs > .fat-sec[data-on="1"]{background:var(--fundo-superficie);border:1px solid var(--borda-linha);border-radius:var(--canto-card,12px);box-shadow:var(--sombra-1);padding:var(--md-sys-space-24);display:flex;flex-direction:column;gap:var(--md-sys-space-16);min-width:0;transition:border-color .16s,box-shadow .16s}
+.fat-secs > .fat-sec[data-on="1"]{border-color:var(--borda-secundaria);box-shadow:0 2px 10px rgba(91,70,214,.06)}
+.fat-bl .r136f-tab thead th{background:var(--fundo-sutil);color:var(--texto-secundario);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--borda-linha)}
+.fat-bl .r136f-tab tbody tr:hover td{background:var(--fundo-sutil)}
+.fat-bl > .fat-cab,.fat-secs > .fat-sec > .fat-cab{display:flex;align-items:center;justify-content:space-between;gap:var(--md-sys-space-8) var(--md-sys-space-24);flex-wrap:wrap;min-height:24px}
+.fat-bl > .fat-cab h3,.fat-secs > .fat-sec > .fat-cab h3{margin:0;font-size:var(--md-sys-typescale-title-medium-size);line-height:24px;font-weight:600;color:var(--texto-principal)}
+.fat-bl[data-fat-bl="itens"] > .fat-cab{flex-direction:column;align-items:flex-start;gap:var(--md-sys-space-4)}
+.fat-bl[data-fat-bl="itens"] > .fat-cab .r136f-nota{font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-secundario)}
+.fat-bl .r136f2-desc > .r136f-nota{order:3} /* o apoio da Descrição embaixo do campo, como o .ds-campo-apoio dos outros */
+.fat-bl[data-fat-bl="itens"] > .r136f-tabw{margin:0 calc(-1 * var(--md-sys-space-8))} /* a célula já tem 8 de respiro: o texto da tabela fica no alinhamento do bloco e o nome do item ganha 16 */
+.fat-bl .r136f-tot{color:var(--texto-secundario);font-variant-numeric:tabular-nums}
+.fat-bl .r136f-tot > span > span{color:var(--texto-principal)}
+/* desligado: só a linha do que ele faria; ligado: a linha e os campos */
+.fat-secs > .fat-sec > .fat-campos{display:flex;flex-direction:column;gap:var(--md-sys-space-16)}
+.fat-secs > .fat-sec[data-on="0"]{gap:var(--md-sys-space-8)}
+.fat-secs > .fat-sec[data-on="0"] > .fat-campos[hidden]{display:flex}
+.fat-secs > .fat-sec[data-on="0"] > .fat-campos[hidden] > :not(.fat-fixo){display:none}
+.fat-secs .fat-fixo{margin:0}
+/* a grade: 2 colunas, 16 entre linhas e 24 entre colunas; o campo com a largura do dado */
+.fat-secs .fat-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--md-sys-space-16) var(--md-sys-space-24);align-items:start}
+.fat-secs [data-fv-sec="dados"] .fat-c-largo{grid-column:auto}
+.fat-secs [data-fv-sec="dados"] .fat-c:has(> [data-fat-v="es"]){grid-column:1}
+.fat-secs .fat-c > :is([data-fat-v="doc"],[data-fat-v="venc"],[data-fat-v="np"]){max-width:240px}
+.fat-secs .fat-c > :is([data-fat-v="forma"],[data-fat-v="oper"],[data-fat-v="canal"],[data-fne-regra]){max-width:320px} /* [data-fne-regra]: os dois campos da regra própria da fatura (D-115), em «O que vai ao cliente» desde a junção de 18/12 */
+.fat-secs .fat-c > [data-fat-v="cfop"]{max-width:160px}
+/* «O que vai ao cliente»: os destinatários na linha toda; com a Cobrança, «Mandar por» e a cópia embaixo; sem ela, os dois somem (como dentro da Cobrança) */
+.fat-cli-cob{display:contents}
+.fat-secs:has(> [data-fat-sec="cob"][data-on="0"]) .fat-cli-cob{display:none}
+.fat-cli-cob > .fat-c:has([data-fat-v="copia"]){align-self:end;min-height:var(--md-sys-control-height-medium,40px);justify-content:center}
+/* o rodapé: o total da fatura ao lado do botão final, sempre à vista */
+.v1f-aba:has([data-fat-secs]) .v1f-rod{align-items:center}
+.v1f-aba:has([data-fat-secs]) .v1f-rod > [data-v1ab-z="av"]{flex:1 1 auto;min-width:0}
+.fat-rod-tot{margin:0 var(--md-sys-space-16) 0 auto;flex:none}
+.fat-rod-tot > b{display:flex;flex-direction:column;align-items:flex-end;font-size:var(--md-sys-typescale-label-medium-size,12px);line-height:16px;font-weight:600;color:var(--texto-secundario)}
+.fat-rod-tot [data-r136f-tt]{font-size:var(--md-sys-typescale-title-large-size);line-height:24px;font-weight:700;color:var(--texto-principal);font-variant-numeric:tabular-nums}
+.fat-bl .r136f2-x .li-ms{font-family:"Material Symbols Rounded";font-weight:400;font-size:var(--texto-tamanho-16);line-height:1;font-feature-settings:"liga"} /* o «Excluir» do item acrescentado (13-aberto-fatura.js, FV_LIXO): o itens.css não entra na sombra da aba, e o ícone saía como a palavra «delete» (medido na base 1a0f3bdcd, 7 itens a mais) */
+/* 18/12 (acabamento do redesenho, PM do Service, SVC-1216-520; design; regra #1208-apresentacao-41, ao PM do Financeiro): o rótulo de campo da «Faturar» (os .fat-c b e
+   .r136f-campo > b acima, 12/600 na cor principal) passa ao rótulo da linguagem comum (13, peso 500, cor secundária), no par da seção 21 de ds/ds-campos.css, a folha
+   comum que entra nesta sombra (uma regra só para as abas capturadas e a «Faturar»; a legenda do bloco «Relatório da OS» também). */

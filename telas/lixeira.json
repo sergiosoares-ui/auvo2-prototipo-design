@@ -1,0 +1,172 @@
+{
+ "id": "lixeira",
+ "titulo": "Configurações",
+ "item": "Lixeira",
+ "menu": [
+  "Configurações",
+  "Lixeira"
+ ],
+ "fonte": "v142: Ajustes › Lixeira",
+ "ajustes": {
+  "tipo": "lixeira",
+  "busca": "Buscar item, tipo ou quem excluiu",
+  "cols": [
+   "Item",
+   "Tipo",
+   "Como saiu",
+   "Em",
+   "Por"
+  ],
+  "de": "ajustes.lixeira",
+  "topo": [],
+  "filtroDe": {
+   "cadastro-clientes": {"rot": "Tipo: Cliente", "tipos": ["Cliente"]},
+   "cadastro-segmentos": {"rot": "Tipo: Segmento", "tipos": ["Segmento"]},
+   "cadastro-equipamentos": {"rot": "Tipo: Equipamento", "tipos": ["Equipamento"]},
+   "cadastro-produtos": {"rot": "Tipo: Produto", "tipos": ["Produto"]},
+   "cadastro-colaboradores": {"rot": "Tipo: Colaborador", "tipos": ["Colaborador"]},
+   "cadastro-fornecedores": {"rot": "Tipo: Fornecedor", "tipos": ["Fornecedor"]},
+   "notas-fiscais": {
+    "rot": "Área: Financeiro",
+    "tipos": [
+     "Fatura",
+     "Contrato",
+     "Fornecedor"
+    ],
+    "v142": "Área: Financeiro×3 itens excluídos em Financeiro (fatura, conta a receber, conta a pagar)"
+   },
+   "fornecedores": {
+    "rot": "Área: Administrativo",
+    "tipos": [
+     "Colaborador",
+     "Fornecedor",
+     "Equipamento",
+     "Produto"
+    ],
+    "v142": "Área: Administrativo×6 itens excluídos em Administrativo (colaborador, fornecedor, equipamento, produto, compra, despesa da equipe)"
+   },
+   "finalizadas": {
+    "rot": "Área: Agenda",
+    "tipos": [
+     "Tarefa"
+    ],
+    "v142": "Área: Agenda×3 itens excluídos em Agenda (tarefa)"
+   },
+   "equipamentos": {
+    "rot": "Área: Administrativo",
+    "tipos": [
+     "Colaborador",
+     "Fornecedor",
+     "Equipamento",
+     "Produto"
+    ],
+    "v142": "Área: Administrativo×6 itens excluídos em Administrativo (colaborador, fornecedor, equipamento, produto, compra, despesa da equipe)"
+   },
+   "oportunidades": {
+    "rot": "Área: Comercial",
+    "tipos": [
+     "Cliente",
+     "Contrato",
+     "Segmento",
+     "Orçamento",
+     "Oportunidade"
+    ],
+    "v142": "Área: Comercial×5 itens excluídos em Comercial (cliente, contrato, segmento, orçamento, oportunidade)"
+   },
+   "colaboradores": {
+    "rot": "Área: Administrativo",
+    "tipos": [
+     "Colaborador",
+     "Fornecedor",
+     "Equipamento",
+     "Produto"
+    ],
+    "v142": "Área: Administrativo×6 itens excluídos em Administrativo (colaborador, fornecedor, equipamento, produto, compra, despesa da equipe)"
+   },
+   "projetos": {
+    "rot": "Tipo: Projeto",
+    "tipos": [
+     "Projeto"
+    ],
+    "v142": "Tipo: Projeto×1 item excluído"
+   },
+   "contratos": {
+    "rot": "Tipo: Contrato",
+    "tipos": [
+     "Contrato"
+    ],
+    "v142": "Tipo: Contrato×1 item excluído"
+   },
+   "conciliacao": {
+    "rot": "Área: Financeiro",
+    "tipos": [
+     "Fatura",
+     "Contrato",
+     "Fornecedor"
+    ],
+    "v142": "Área: Financeiro×3 itens excluídos em Financeiro (fatura, conta a receber, conta a pagar)"
+   },
+   "produtos": {
+    "rot": "Área: Administrativo",
+    "tipos": [
+     "Colaborador",
+     "Fornecedor",
+     "Equipamento",
+     "Produto"
+    ],
+    "v142": "Área: Administrativo×6 itens excluídos em Administrativo (colaborador, fornecedor, equipamento, produto, compra, despesa da equipe)"
+   },
+   "faturas": {
+    "rot": "Tipo: Fatura",
+    "tipos": [
+     "Fatura"
+    ],
+    "v142": "Tipo: Fatura×1 item excluído"
+   },
+   "hoje": {
+    "rot": "Área: Agenda",
+    "tipos": [
+     "Tarefa"
+    ],
+    "v142": "Área: Agenda×3 itens excluídos em Agenda (tarefa)"
+   },
+   "a-planejar": {
+    "rot": "Área: Agenda",
+    "tipos": [
+     "Tarefa"
+    ],
+    "v142": "Área: Agenda×3 itens excluídos em Agenda (tarefa)"
+   },
+   "clientes": {
+    "rot": "Área: Comercial",
+    "tipos": [
+     "Cliente",
+     "Contrato",
+     "Segmento",
+     "Orçamento",
+     "Oportunidade"
+    ],
+    "v142": "Área: Comercial×5 itens excluídos em Comercial (cliente, contrato, segmento, orçamento, oportunidade)"
+   },
+   "atendimento": {
+    "rot": "Área: Atendimento",
+    "tipos": [
+     "Ticket"
+    ],
+    "v142": "Área: Atendimento×1 item excluído em Atendimento (ticket)"
+   },
+   "orcamentos": {
+    "rot": "Área: Comercial",
+    "tipos": [
+     "Cliente",
+     "Contrato",
+     "Segmento",
+     "Orçamento",
+     "Oportunidade"
+    ],
+    "v142": "Área: Comercial×5 itens excluídos em Comercial (cliente, contrato, segmento, orçamento, oportunidade)"
+   }
+  },
+  "notaFiltro": "17/11 (item 14 de #1116-discovery-43): «Mais opções › Lixeira» de cada tela abre a Lixeira já filtrada, como a v142 (o rótulo e os tipos vêm do aviso que a v142 mostrava, capturas-<tela>.json › barra||Lixeira). O filtro é o mesmo «Filtros» da Lixeira, que abre a lista de tipos. Chip de filtro ativo: falta no DS (ds-referencia/LEIA-ME.md); usa o «Filtros (N)» das listas."
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "fonte": "Primeiros passos: os 13 passos e os 6 obrigatórios (#1031-objeto-4; Maira, #1201-discovery-13, PASSOS-LISTA); a peça é a Lista de passos do DS, opção B (#1207-discovery-51). Regras em regras/onboarding.feature. «salva»: avisos que marcam o passo na tela dele. «ajuda»: o que a Trilha de começo e o Roteiro até a primeira cobrança tinham de diferente (Maira, 08/12, #1208-discovery-41 (2)); o passo em que cada uma entra é proposta da /ds-codigo, à /objeto",
+ "nome": "Primeiros passos",
+ "tag": {"obr": "Obrigatório", "nota": "Obrigatório para quem emite nota", "rec": "Recomendado"},
+ "passos": [
+  {"k": "empresa", "ajuda": {"tx": ["Fica feito ao salvar o CNPJ e o endereço."]}, "o": "obr", "t": "Conferir os dados da empresa", "d": "CNPJ, razão social, município, regime e expediente, que saem na OS, no orçamento e na nota.", "onde": "Dados da empresa", "tela": "cadastro-dados-da-empresa"},
+  {"k": "logo", "ajuda": {"tx": ["Os relatórios da operação ficam em Relatórios: escolha o período e as colunas e baixe."], "video": ["Gerar o relatório", "1 min"]}, "o": "rec", "t": "Pôr a logo e conferir o relatório da OS", "d": "A logo no cabeçalho, o título e o que o cliente vê no relatório.", "onde": "Modelos de relatório", "tela": "cadastro-modelos-de-relatorio"},
+  {"k": "equipe", "ajuda": {"tx": ["Depois do convite, o técnico instala o app no celular e entra com o e-mail dele."], "video": ["Instalar o app no celular do técnico", "2 min"]}, "o": "obr", "t": "Cadastrar a equipe e convidar os técnicos", "d": "E-mail de acesso e tipo; sem um técnico real, a OS vai para um técnico de exemplo.", "onde": "Colaboradores", "tela": "cadastro-colaboradores", "aceite": true},
+  {"k": "custos", "o": "rec", "t": "Conferir o custo da hora e o custo por km", "d": "Vem com R$ 25,00 por hora, R$ 1,20 por km e margem de 30%.", "onde": "Custos", "tela": "config-custos"},
+  {"k": "clientes", "o": "obr", "t": "Trazer os clientes reais", "d": "Importe uma planilha ou cadastre um por um.", "onde": "Clientes", "tela": "cadastro-clientes"},
+  {"k": "tipos", "o": "obr", "t": "Conferir os tipos de OS", "d": "O que a empresa faz e o tempo padrão de cada tipo; toda OS precisa de um.", "onde": "Tipos de OS", "tela": "cadastro-tipos-de-tarefas"},
+  {"k": "quest", "o": "rec", "t": "Conferir o questionário de cada tipo", "d": "O que o técnico preenche na OS; só o PMOC exige checklist.", "onde": "Questionários", "tela": "cadastro-questionarios"},
+  {"k": "servicos", "o": "rec", "t": "Cadastrar os serviços e produtos com preço", "d": "Entram no orçamento e na fatura com itens.", "onde": "Serviços", "tela": "cadastro-servicos"},
+  {"k": "financeiro", "o": "rec", "mod": true, "t": "Conferir o financeiro", "d": "Conta bancária real, formas de pagamento e categorias, para a conciliação bater com o banco.", "onde": "Contas bancárias", "tela": "cadastro-contas-bancarias"},
+  {"k": "nota", "o": "nota", "mod": true, "t": "Configurar a nota fiscal", "d": "Certificado digital, regime, serviços fiscais e numeração; sem eles a nota não sai.", "onde": "Nota fiscal em passos", "tela": "cadastro-nota-fiscal-em-passos"},
+  {"k": "atend", "o": "rec", "mod": true, "t": "Conferir o atendimento", "d": "SLA da empresa e tipos de solicitação; o SLA padrão de 24 horas já funciona.", "onde": "SLA da empresa", "tela": "config-sla-da-empresa"},
+  {"k": "tarefa", "ajuda": {"tx": ["Fica feito quando uma OS é agendada para um técnico.", "Do primeiro cliente à primeira fatura paga, a ordem é: cadastrar o cliente, agendar a OS, o técnico finalizar no app, enviar a OS ou a fatura ao cliente e receber."]}, "o": "obr", "t": "Agendar a primeira OS real", "d": "Cliente real, técnico real e um tipo da empresa, para provar que a configuração funciona.", "onde": "Nova OS", "criar": "tarefa"},
+  {"k": "limpar", "o": "rec", "t": "Limpar os dados de teste", "d": "Saem os registros de exemplo; o que você editou e a configuração padrão ficam.", "onde": "Limpar dados de teste", "limpar": true}
+ ],
+ "salva": "salv|criad|cadastrad|importad|conclu",
+ "textos": { "ajuda": "Ajuda", "video": "Ver o vídeo: {nome} ({tempo})", "videoAviso": "Protótipo: aqui abre o vídeo «{nome}», de {tempo}.",
+  "fazer": "Fazer agora", "ja": "Já fiz", "pular": "Pular por agora", "abrir": "Abrir", "ver": "Ver de novo", "semNota": "Não emito nota", "aceite": "Simular o aceite do técnico (protótipo)", "limpar": "Limpar dados de teste",
+  "falta": "Falta", "pulado": "Pulado", "feito": "Feito em {dia} por você", "faltaAceite": "Falta · fica feito quando um técnico aceitar o convite", "soTeste": "Falta · só na conta de teste",
+  "marcou": "Passo marcado como feito.", "aceitou": "O técnico aceitou o convite e entrou.", "saiuNota": "A nota fiscal saiu dos Primeiros passos. Volta pelo link no fim da lista.",
+  "voltaNota": "A nota fiscal saiu da lista porque você disse que não emite nota.", "mostraNota": "Mostrar o passo de novo",
+  "fim": "Você fez os {n} passos. A lista sai do Painel e volta pelo menu do perfil › Primeiros passos e por Configurações › Treinamentos.",
+  "rodape": "A configuração padrão já vem pronta: o passo que só pede conferência fica feito ao salvar, mesmo sem mudar nada.", "rodapeMod": "Os passos do Financeiro e do Atendimento aparecem quando a conta tem o módulo.", "rodapeVolta": "Volta a qualquer hora pelo menu do perfil › Primeiros passos e por Configurações › Treinamentos.",
+  "proximo": "Próximo: ", "todos": "Ver todos os passos"
+ }
+}

@@ -1,0 +1,256 @@
+{
+ "id": "vantagens",
+ "titulo": "Módulos",
+ "menu": [],
+ "_nota": "CVT-1 (Desenho W, 26/11). Tela de vantagens de módulo não contratado: Maira, #1031-discovery-2 (Atendimento e Financeiro no menu sem compra; sem o módulo, abre a tela de vantagens com «Veja como funciona», que leva à versão com dados simulados) e #1126-discovery-39 e -40 (PMOC ganha a mesma tela; o convite do Painel abre esta tela). Vale a tela de hoje, não a página do item na loja do remendo r117 da v142 (v1-menuportal-r117.js, F:25 e F:32). Textos do PMOC: proposta da /discovery, para veto da Maira. A conta sem os módulos é só do protótipo (menu do usuário › «Ver conta sem Atendimento, Financeiro e PMOC»). Componente: Estado vazio com ação (ds-vazio, criar.css); falta no DS um componente de convite de módulo.",
+ "modulos": {
+  "Atendimento": {
+   "telas": [
+    "atendimento",
+    "relatorio-tickets"
+   ],
+   "frase": "O Atendimento não está contratado nesta conta.",
+   "vantagens": [
+    "Centralizar e organizar os pedidos dos clientes."
+   ],
+   "inicio": "atendimento"
+  },
+  "Financeiro": {
+   "telas": [
+    "fluxo-de-caixa",
+    "faturas",
+    "notas-fiscais",
+    "conciliacao",
+    "fornecedores",
+    "compras",
+    "relatorio-fluxo",
+    "dashboard-financeira",
+    "config-conta-digital-auvobank"
+   ],
+   "frase": "O Financeiro não está contratado nesta conta.",
+   "vantagens": [
+    "Com um clique, faturar, enviar a cobrança e emitir a nota.",
+    "Projeção do fluxo de caixa do mês.",
+    "Conciliação bancária facilitada."
+   ],
+   "inicio": "fluxo-de-caixa"
+  },
+  "PMOC": {
+   "telas": [
+    "pmoc",
+    "relatorio-pmoc"
+   ],
+   "frase": "O PMOC não está contratado nesta conta.",
+   "vantagens": [
+    "Caderno de PMOC pronto para a fiscalização, com o local, as máquinas, o responsável técnico e o cronograma (Lei 13.589/2018).",
+    "Planejamento das manutenções agrupando as máquinas por ambiente ou por categoria.",
+    "Perguntas com frequência própria dentro da visita (ex.: troca de filtro a cada dois ou três meses).",
+    "O técnico preenche a OS de sempre, e o caderno se monta com ela."
+   ],
+   "inicio": "pmoc"
+  }
+ },
+ "botao": "Veja como funciona",
+ "demo": {
+  "titulo": "Demonstração.",
+  "texto": "Você está vendo o {mod} com dados de exemplo.",
+  "botao": "Quero contratar",
+  "sai": "Sair da demonstração",
+  "aria": "Demonstração do {mod}",
+  "aviso": "Pedido enviado: um especialista da Auvo vai falar com você sobre o {mod}.",
+  "_nota": "CVT-3: faixa de demonstração no topo da tela do módulo depois do «Veja como funciona» (#1031-discovery-2). «Quero contratar» termina no especialista, como a v142 (RB-188). Textos: proposta da Desenho W, para veto da Maira."
+ },
+ "convite": {
+  "botao": "Ver as vantagens",
+  "_nota": "CVT-2: o convite no card do Painel (título do módulo, a frase do módulo acima e este botão), que leva à tela de vantagens. Texto do botão: proposta da Desenho W, para veto da Maira."
+ },
+ "troca": {
+  "sem": "Ver conta sem Atendimento, Financeiro e PMOC",
+  "com": "Ver conta com os módulos"
+ },
+ "aviso": {
+  "sem": "Conta sem Atendimento, Financeiro e PMOC, só no protótipo.",
+  "com": "Conta com todos os módulos."
+ },
+ "comercial": {
+  "_nota": "CVT-COM (Mac, 10/12; estudo estudos/cvt-com-2026-11-27, opção B escolhida pela Maira em 01/12: cvtcom-1 «A opção B, Página de funil: vídeo e chamada no alto, números da conta, depoimento, dúvidas e a chamada de novo no fim.»; cvtcom-2 «\"Testar grátis\": o módulo abre por um período de teste, sem cobrança automática no fim, com \"Falar com um consultor\" ao lado.»; cvtcom-3 «Mostra \"a partir de R$ …/mês\", com o valor que o comercial definir, e o resto com o consultor.»). Substitui o Estado vazio do CVT-1 na tela de vantagens. Vídeo e depoimento são EXEMPLO; os números saem de dados.json (simulado; a regra de cada um em «conta», motor/15f-cvt-com.js), e o número que não existir sai do bloco. O preço fica literal «R$ …» até o comercial definir. Títulos, valores, depoimentos e dúvidas: os do estudo. Os 14 dias do teste são proposta (HubSpot usa 14; o prazo é do comercial), para veto.",
+  "botoes": {
+   "testar": "Testar grátis",
+   "comprar": "Comprar agora",
+   "consultor": "Falar com um consultor",
+   "veja": "Veja como funciona",
+   "agora": "Agora não",
+   "video": "Ver o vídeo · 60 s"
+  },
+  "preco": "a partir de R$ …/mês",
+  "precoNota": "valor definido pelo comercial; o resto com o consultor",
+  "selos": {
+   "exemplo": "exemplo",
+   "simulado": "simulado"
+  },
+  "rotulos": {
+   "conta": "Na sua conta",
+   "duvidas": "Antes de decidir",
+   "naoContratado": "não contratado nesta conta",
+   "fim": "Pronto para testar o {mod}?",
+   "video": "vídeo de exemplo · 60 s · com legenda, sem som automático",
+   "videoSem": "Vídeo de exemplo: o vídeo do {mod} ainda não foi gravado."
+  },
+  "teste": {
+   "dias": 14,
+   "faixa": "Teste grátis · {dias} dias · sem cobrança automática",
+   "texto": "Você está testando o {mod}. No fim do teste nada é cobrado sozinho.",
+   "aria": "Teste grátis do {mod}"
+  },
+  "consultor": {
+   "titulo": "Pedido enviado.",
+   "texto": "Um consultor da Auvo vai falar com você sobre o {mod}, com o valor para a sua equipe.",
+   "fechar": "Fechar",
+   "aria": "Pedido ao consultor"
+  },
+  "modulos": {
+   "Financeiro": {
+    "titulo": "Fature, cobre e emita a nota no mesmo clique da tarefa finalizada",
+    "valor": "O Financeiro junta faturas, cobrança, nota fiscal e fluxo de caixa no mesmo lugar das suas tarefas.",
+    "legenda": "Da tarefa finalizada à nota emitida, em 60 segundos.",
+    "numeros": [
+     {
+      "conta": "tarefasSemFatura",
+      "texto": "tarefas finalizadas que ainda não viraram fatura"
+     },
+     {
+      "conta": "contratosMensaisValor",
+      "texto": "em contratos mensais para cobrar todo mês"
+     },
+     {
+      "conta": "clientes",
+      "texto": "clientes que podem receber a cobrança e a nota"
+     }
+    ],
+    "depoimento": [
+     "Antes a gente faturava no fim do mês, numa planilha. Agora a nota sai quando o técnico fecha a tarefa.",
+     "Gestora de uma empresa de climatização, 12 técnicos"
+    ],
+    "duvidas": [
+     [
+      "Quanto custa?",
+      "A partir de R$ …/mês, com o valor que o comercial definir; o resto você acerta com o consultor."
+     ],
+     [
+      "E o fim do teste?",
+      "Nada é cobrado sozinho no fim do teste; você escolhe se continua."
+     ],
+     [
+      "E o que eu lançar no teste?",
+      "Fica na sua conta, mesmo se você não contratar."
+     ]
+    ]
+   },
+   "Atendimento": {
+    "titulo": "Responda cada pedido do cliente sem perder nenhum no WhatsApp",
+    "valor": "O Atendimento organiza os pedidos dos clientes em tickets, com prazo, responsável e histórico.",
+    "legenda": "Do pedido no WhatsApp à tarefa agendada, em 60 segundos.",
+    "numeros": [
+     {
+      "conta": "pedidosWhats",
+      "texto": "tarefas que nasceram de mensagem no WhatsApp"
+     },
+     {
+      "conta": "tarefasSemAgenda",
+      "texto": "pedidos que esperam agenda"
+     },
+     {
+      "conta": "clientes",
+      "texto": "clientes que podem abrir pedido por um canal só"
+     }
+    ],
+    "depoimento": [
+     "Ninguém mais pergunta «quem respondeu esse cliente?». Está tudo no ticket.",
+     "Coordenador de atendimento de uma empresa de manutenção predial, 30 técnicos"
+    ],
+    "duvidas": [
+     [
+      "Quanto custa?",
+      "A partir de R$ …/mês, com o valor que o comercial definir; o resto você acerta com o consultor."
+     ],
+     [
+      "E o fim do teste?",
+      "Nada é cobrado sozinho no fim do teste; você escolhe se continua."
+     ],
+     [
+      "Muda o meu WhatsApp?",
+      "Não; o mesmo número passa a abrir tickets."
+     ]
+    ]
+   },
+   "PMOC": {
+    "titulo": "Mantenha o PMOC dos seus clientes em dia, com o relatório pronto",
+    "valor": "O PMOC monta o plano, agenda as tarefas recorrentes e gera o relatório que a lei pede.",
+    "legenda": "Do equipamento cadastrado ao relatório do PMOC, em 60 segundos.",
+    "numeros": [
+     {
+      "conta": "equipClientes",
+      "texto": "equipamentos de clientes cadastrados"
+     },
+     {
+      "conta": "clientesComEquip",
+      "texto": "clientes com equipamento para o caderno de PMOC"
+     },
+     {
+      "conta": "recorrentes",
+      "texto": "manutenções recorrentes que já estão na agenda"
+     }
+    ],
+    "depoimento": [
+     "O relatório do PMOC que levava um dia agora sai junto com as tarefas do mês.",
+     "Responsável técnico de uma empresa de refrigeração, 8 técnicos"
+    ],
+    "duvidas": [
+     [
+      "Quanto custa?",
+      "A partir de R$ …/mês, com o valor que o comercial definir; o resto você acerta com o consultor."
+     ],
+     [
+      "E o fim do teste?",
+      "Nada é cobrado sozinho no fim do teste; você escolhe se continua."
+     ],
+     [
+      "Serve para todo cliente?",
+      "Para os que têm equipamento com manutenção obrigatória."
+     ]
+    ]
+   }
+  },
+  "compra": {
+   "titulo": "Pedido de compra registrado.",
+   "texto": "Pedido de compra do {mod} registrado. O comercial confirma o valor e libera o módulo.",
+   "fechar": "Fechar",
+   "aria": "Pedido de compra",
+   "_nota": "Maira, 10/12, literal: «coloque um CTA de compre agora nessa tela». «Comprar agora» é secundário, logo depois do «Testar grátis» (o único primário, cvtcom-2), no alto e no fim. No protótipo só confirma na página: não liga o módulo (a contratação é com o comercial) e o preço segue «a partir de R$ …/mês»."
+  },
+  "planos": {
+   "_nota": "PMOC dentro de Planos, opção A+B (estudo estudos/pmoc-dentro-de-planos-2026-12-10, escolhida pela Maira em 10/12). Exceção aprovada por ela: «o espaço de um módulo não contratado na linha de indicadores é convite, não indicador». O menu principal não ganha ícone do PMOC.",
+   "celula": {
+    "rotulo": "PMOC",
+    "selo": "módulo",
+    "cta": "Conheça o PMOC ›",
+    "ext": "não contratado · não filtra",
+    "dica": "PMOC não contratado. Abre a página do PMOC aqui em Planos; não filtra os cards."
+   },
+   "volta": "‹ Planos",
+   "aba": {
+    "titulo": "Novo PMOC",
+    "selo": "módulo",
+    "frase": "O PMOC não está contratado nesta conta.",
+    "itens": [
+     "Caderno de PMOC pronto para a fiscalização (Lei 13.589/2018).",
+     "Manutenções agrupadas por ambiente ou por categoria.",
+     "O técnico preenche a OS de sempre, e o caderno se monta com ela."
+    ],
+    "testar": "Testar grátis",
+    "conhecer": "Conhecer o PMOC",
+    "fechar": "Fechar"
+   }
+  }
+ }
+}

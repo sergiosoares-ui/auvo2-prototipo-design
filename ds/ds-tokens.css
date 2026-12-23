@@ -1,0 +1,94 @@
+/* GERADO por produto/v1/ds-referencia/gera-tokens.mjs a partir de produto/v1/ds-referencia/tokens-auvo.dtcg.json (linha
+ * /ds-codigo, dona do DS desde 16/11, #1116-discovery-21). Não editar à mão: mude o json e rode o gerador; --confere diz se o
+ * arquivo é o gerado. Casa única dos tokens da casa; a paleta enxuta de 12/11 (pacotes 09 a 09e) está aplicada. */
+:root {
+  /* Cor */
+  --fundo-app: #F5F7FA;
+  --fundo-superficie: #FFFFFF;
+  --fundo-sutil: #F8FAFC; /* superficie sutil fria para cabecalhos de grade e areas de apoio */
+  --fundo-selecionado: #F3F0FF;
+  --fundo-faixa: #EEF2F6;
+  --atencao-fundo: #FFFBEB;
+  --borda-secundaria: #C4B5FD; /* borda violeta suave para selecao e chips ativos */
+  --borda-secundaria-hover: #A78BFA; /* hover de borda secundaria */
+  --borda-linha: #E6EAF0;
+  --borda-sutil: #E2E8F0; /* borda estrutural nitida de 1px para containers e barras */
+  --borda-campo: #CBD5E1; /* contorno uniforme de 1px para campos e controles */
+  --borda-campo-linha: #CBD5E1; /* linha inferior alinhada ao contorno do campo */
+  --borda-foco: #6D5CE7;
+  --acao-primaria: #5B46D6;
+  --acao-primaria-hover: #4C38C2; /* hover da acao primaria */
+  --acao-secundaria: #F1F4F8;
+  --acao-secundaria-hover: #E5EAF1; /* hover da acao secundaria */
+  --texto-principal: #141126;
+  --texto-secundario: #525866;
+  --texto-terciario: #767E8F; /* 3o nivel tipografico para metadados, dicas e placeholders */
+  --texto-link: #523EC4; /* cor de link e acao terciaria */
+  --texto-sobre-acao: #FFFFFF;
+  --menu-fundo: #151126;
+  --menu-item-ativo: rgba(139, 118, 240, 0.18);
+  --menu-texto-secundario: #A5A1BE;
+  --realce-lilas: #8B76F0;
+  --risco-texto: #C81E1E;
+  --risco-fundo: #FEF2F2;
+  --atencao-texto: #B45309; /* ambar acessivel WCAG AA (5,0:1 sobre branco) */
+  --atencao-solido: #D97706; /* ambar solido para indicadores e bordas de atencao */
+  --sucesso-texto: #15803D; /* verde esmeralda acessivel (5,1:1 sobre branco) */
+  --sucesso-solido: #16A34A; /* verde solido para indicadores */
+  --sucesso-bg: #ECFDF3; /* fundo suave de sucesso */
+  --texto-desativado: #9CA3AF; /* nivel tipografico de estado desativado */
+  --risco-sobre-escuro: #F87171; /* alerta sobre superficie escura */
+  --risco-borda: #FECACA; /* borda suave de risco para banners e badges */
+  /* Paleta semantica calibrada: status, card aberto e camadas */
+  --status-azul: #2563EB;
+  --status-azul-claro: #0284C7; /* azul ceruleo calibrado para estados em pausa e envio */
+  --status-amarelo: #D97706; /* ambar calibrado para icones e barras de atencao */
+  --status-amarelo-texto: #B45309; /* texto de status de atencao com contraste WCAG AA (5,0:1) */
+  --status-verde: #16A34A;
+  --grafico-barra-neutra: #CBD5E1; /* barra neutra dos graficos */
+  --status-vermelho: #DC2626;
+  --menu-icone: #A78BFA; /* icones do menu lateral */
+  --card-cor-unica: #1E1938; /* cabecalho escuro harmonizado do card aberto */
+  --card-hover: rgba(15, 23, 42, .03); /* hover discreto e limpo das linhas de lista */
+  --camada-estado-hover: .06; /* camada sutil de hover */
+  --camada-estado-pressionado: .10; /* camada de estado pressionado */
+  --veu: rgba(15, 23, 42, .36); /* veu dos dialogos e abas laterais */
+  --divisoria-sobre-escuro: rgba(255, 255, 255, .09);
+  /* Texto (tamanho) */
+  --texto-tamanho-11: 11px;
+  --texto-tamanho-12: 12px;
+  --texto-tamanho-13: 13px;
+  --texto-tamanho-14: 14px;
+  --texto-tamanho-16: 16px; /* status do card fechado novo (#1028-discovery-72) */
+  --texto-tamanho-18: 18px;
+  --texto-tamanho-20: 20px;
+  /* Espaço */
+  --espaco-2: 2px;
+  --espaco-4: 4px;
+  --espaco-8: 8px;
+  --espaco-12: 12px;
+  --espaco-16: 16px;
+  --espaco-24: 24px;
+  --espaco-32: 32px;
+  /* Canto */
+  --canto-botao: 6px; /* botão (Maira 28/10) */
+  --canto-campo: 8px; /* campo (correção da /discovery, 28/10) */
+  --canto-card: 12px; /* card (Maira, #1109-discovery-14 (4)); era 8 (lote L0b da v137) */
+  --canto-caixa: 4px; /* caixa de seleção; o da caixa de 16 que já existia no código (chute até o Figma) */
+  /* Altura de controle */
+  --altura-32: 32px;
+  --altura-36: 36px;
+  --altura-40: 40px;
+  --altura-caixa-selecao: 16px; /* caixa de seleção em todos os estados (Maira 28/10, #1028-discovery-84); área de clique de 24 em volta */
+  /* Sombra (elevação) */
+  --sombra-1: 0 1px 2px rgba(15,23,42,.04), 0 1px 3px rgba(15,23,42,.03); /* elevacao 1, cartao (dupla sombra sutil estilo Stripe/Linear) */
+  --sombra-2: 0 12px 32px -4px rgba(15,23,42,.12), 0 4px 10px -2px rgba(15,23,42,.06); /* elevacao 2, menu, popover e aba flutuante */
+  --sombra-3: var(--sombra-2); /* elevação 3, aba lateral: aponta para a 2, uma sombra só para o que flutua (Maira, #1117-discovery-28/-29; DS FEITO NO MAC #1117-discovery-46; era -12px 0 32px .18) */
+  /* Medida de layout (não é token de DS) */
+  --v1-nav: 216px; /* medida de layout, não token de DS: largura do menu lateral aberto, 216 (Maira, 19/11, ML-2, #1120-discovery-2: «um trilho de 72, que abre em 216»; era 232). Na tela, quem manda é o menu.css (--mn-largo) */
+  --v1-nav-trilho: 72px; /* medida de layout, não token de DS: menu em trilho, 72 (Maira, 19/11, ML-2, #1120-discovery-2; era 64). Na tela, quem manda é o menu.css (--mn-trilho) */
+  /* Grade do card fechado (componentes de informação, E-5) */
+  --card-col: 96px; /* coluna da grade do card fechado (E-5, opção A, handoff 03/11); o organismo v1-card-organismo.js ainda declara o mesmo valor */
+  --card-vao: var(--espaco-16); /* vão entre colunas da grade do card fechado (E-5); alias do espaço 16, mesmo valor e papel (17/11, #1117-discovery-46) */
+  --card-titulo-min: 240px; /* largura mínima do título antes de a grade ganhar coluna (E-5) */
+}

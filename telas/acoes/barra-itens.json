@@ -1,0 +1,199 @@
+{
+ "hoje": [
+  "Importar",
+  "Exportar",
+  "Visualização",
+  "Ação em lote",
+  "Cadastros e configurações",
+  "Relatório",
+  "Lixeira"
+ ],
+ "a-planejar": [
+  "Importar",
+  "Exportar",
+  "Visualização",
+  "Ação em lote",
+  "Cadastros e configurações",
+  "Relatório",
+  "Lixeira"
+ ],
+ "finalizadas": [
+  "Importar",
+  "Exportar",
+  "Visualização",
+  "Ação em lote",
+  "Cadastros e configurações",
+  "Relatório",
+  "Lixeira"
+ ],
+ "projetos": [
+  "Importar",
+  "Exportar",
+  "Visualização",
+  "Ação em lote",
+  "Cadastros e configurações",
+  "Relatório",
+  "Lixeira"
+ ],
+ "planejamento": [
+  "Importar",
+  "Exportar",
+  "Visualização",
+  "Ação em lote",
+  "Cadastros e configurações",
+  "Relatório",
+  "Lixeira"
+ ],
+ "pmoc": [
+  "Exportar",
+  "Relatório"
+ ],
+ "manutencao": [
+  "Exportar",
+  "Relatório"
+ ],
+ "clientes": [
+  "Importar",
+  "Exportar",
+  "Visualização",
+  "Ação em lote",
+  "Cadastros e configurações",
+  "Relatório",
+  "Lixeira"
+ ],
+ "orcamentos": [
+  "Importar",
+  "Exportar",
+  "Visualização",
+  "Ação em lote",
+  "Cadastros e configurações",
+  "Relatório",
+  "Lixeira"
+ ],
+ "contratos": [
+  "Importar",
+  "Exportar",
+  "Visualização",
+  "Ação em lote",
+  "Cadastros e configurações",
+  "Relatório",
+  "Lixeira"
+ ],
+ "oportunidades": [
+  "Importar",
+  "Exportar",
+  "Visualização",
+  "Ação em lote",
+  "Cadastros e configurações",
+  "Relatório",
+  "Lixeira"
+ ],
+ "atendimento": [
+  "Importar",
+  "Exportar",
+  "Visualização",
+  "Ação em lote",
+  "Cadastros e configurações",
+  "Relatório",
+  "Lixeira"
+ ],
+ "produtos": [
+  "Importar",
+  "Exportar",
+  "Visualização",
+  "Ação em lote",
+  "Cadastros e configurações",
+  "Relatório",
+  "Lixeira"
+ ],
+ "equipamentos": [
+  "Importar",
+  "Exportar",
+  "Visualização",
+  "Ação em lote",
+  "Cadastros e configurações",
+  "Relatório",
+  "Lixeira"
+ ],
+ "colaboradores": [
+  "Importar",
+  "Exportar",
+  "Visualização",
+  "Ação em lote",
+  "Cadastros e configurações",
+  "Relatório",
+  "Lixeira"
+ ],
+ "fornecedores": [
+  "Importar",
+  "Exportar",
+  "Visualização",
+  "Ação em lote",
+  "Cadastros e configurações",
+  "Relatório",
+  "Lixeira",
+  "Remover todos"
+ ],
+ "compras": [
+  "Importar",
+  "Exportar",
+  "Visualização",
+  "Ação em lote",
+  "Cadastros e configurações"
+ ],
+ "fluxo-de-caixa": [
+  "Importar",
+  "Exportar",
+  "Visualização",
+  "Ação em lote",
+  "Cadastros e configurações",
+  "Relatório"
+ ],
+ "a-receber": [
+  "Importar",
+  "Exportar",
+  "Visualização",
+  "Ação em lote",
+  "Cadastros e configurações",
+  "Relatório"
+ ],
+ "despesas": [
+  "Importar",
+  "Exportar",
+  "Visualização",
+  "Ação em lote",
+  "Cadastros e configurações",
+  "Relatório"
+ ],
+ "faturas": [
+  "Importar",
+  "Exportar",
+  "Visualização",
+  "Ação em lote",
+  "Cadastros e configurações",
+  "Relatório",
+  "Lixeira"
+ ],
+ "notas-fiscais": [
+  "Importar",
+  "Exportar",
+  "Exportar XML",
+  "Exportar para a contabilidade",
+  "Inutilizar numeração",
+  "Visualização",
+  "Ação em lote",
+  "Cadastros e configurações",
+  "Ver todas as notas",
+  "Relatório",
+  "Lixeira"
+ ],
+ "conciliacao": [
+  "Importar",
+  "Exportar",
+  "Visualização",
+  "Ação em lote",
+  "Cadastros e configurações",
+  "Relatório",
+  "Lixeira"
+ ]
+}

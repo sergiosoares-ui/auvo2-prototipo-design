@@ -1,0 +1,113 @@
+{
+ "id": "detalhe-cobranca-recorrente",
+ "objeto": "Cobrança recorrente",
+ "nome": "Cobrança recorrente {id} · {titulo}",
+ "buscaEm": [
+  "cobrancas-recorrentes"
+ ],
+ "cartao": {
+  "grade": "44px 136px 0px minmax(0,1fr) 464px"
+ },
+ "abas": [
+  "Resumo",
+  "Notas fiscais",
+  "Valores",
+  "Anexos",
+  "Atividades"
+ ],
+ "resumo": {
+  "principal": [
+   {
+    "tipo": "vinculos",
+    "itens": [
+     {
+      "r": "Cliente",
+      "v": "{cli}"
+     },
+     {
+      "r": "Projeto",
+      "v": "{cad.projT}",
+      "rota": "#detalhe/projeto/{cad.proj}",
+      "_fonte": "D-121 (19/12/2026), R-92: o projeto de onde a cobrança recorrente saiu ou a que foi associada; removido, o 11qb troca o link por «{código} (removido)», sem link"
+     }
+    ]
+   },
+   {
+    "tipo": "campos",
+    "titulo": "Cadastro da cobrança recorrente",
+    "colunas": 3,
+    "campos": [
+     {
+      "r": "Código",
+      "v": "{id}"
+     },
+     {
+      "r": "CPF/CNPJ",
+      "v": "{doc}"
+     },
+     {
+      "r": "Data de cadastro",
+      "v": "{cad.criado}"
+     },
+     {
+      "r": "Data de assinatura",
+      "v": "{cad.ass}"
+     },
+     {
+      "r": "Data de início",
+      "v": "{cad.ini}"
+     },
+     {
+      "r": "Data de encerramento",
+      "v": "{cad.fim}"
+     },
+     {
+      "r": "Responsável",
+      "v": "{resp}"
+     },
+     {
+      "r": "SLA",
+      "v": "{cad.sla}"
+     },
+     {
+      "r": "Endereço de cobrança",
+      "v": "{cad.endCob}",
+      "larg": 3
+     },
+     {
+      "r": "Endereço de serviço",
+      "v": "{cad.endServ}",
+      "larg": 3
+     }
+    ]
+   }
+  ],
+  "apoio": [
+   {
+    "tipo": "atividades",
+    "titulo": "Últimas atividades",
+    "link": "Ver todas as atividades",
+    "itens": []
+   }
+  ]
+ },
+ "conteudo": {
+  "Notas fiscais": [],
+  "Valores": [],
+  "Anexos": [
+   {
+    "tipo": "lista",
+    "titulo": "Anexos",
+    "botao": "+ Anexar arquivo",
+    "itens": []
+   }
+  ],
+  "Atividades": [
+   {
+    "tipo": "atividades",
+    "titulo": "Atividades",
+    "itens": []
+   }
+  ]
+ }
+}

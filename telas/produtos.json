@@ -1,0 +1,185 @@
+{
+ "id": "produtos",
+ "titulo": "Administração",
+ "item": "Produtos",
+ "menu": [
+  "Administração",
+  "Produtos"
+ ],
+ "novo": [
+  [
+   "Nova compra",
+   "Compra de um fornecedor; entra no estoque e gera a conta a pagar"
+  ],
+  [
+   "Novo produto",
+   "Item de estoque ou serviço vendido"
+  ],
+  [
+   "Novo equipamento",
+   "Aparelho do cliente, com histórico de manutenção"
+  ],
+  [
+   "Novo fornecedor",
+   "Empresa de quem você compra"
+  ]
+ ],
+ "nota": "Igual à v142 (Admin › Produtos). Dados em dados.json › admin.produtos, na ordem da lista da v142.",
+ "barra": {
+  "busca": "Buscar produto, código ou categoria",
+  "periodo": "01/10 – 31/10",
+  "periodoTexto": "Outubro, 01/10 – 31/10",
+  "textos": [
+   "Filtros",
+   "Agrupar por",
+   "Ordenar por"
+  ]
+ },
+ "fontes": [
+  {
+   "tipo": "produto",
+   "de": "admin.produtos"
+  }
+ ],
+ "tipos": {
+  "produto": {
+   "porItem": true,
+   "adm": true,
+   "objeto": "Produto",
+   "status": "{st}",
+   "cor": "{cor}",
+   "icone": "{icone}",
+   "grade": "44px 40px 152px minmax(0px,1fr) 208px 112px 36px 16px",
+   "titulo": "{titulo}",
+   "dica": "{titulo}",
+   "sub": [
+    {
+     "texto": "{sub}"
+    }
+   ],
+   "celulas": [
+    {
+     "se": {
+      "cel.0": {
+       "vazio": false
+      },
+      "cel.0.1": "Em estoque"
+     },
+     "v": "{cel.0.0}",
+     "r": "Em estoque",
+     "w": 96,
+     "tipo": "{cel.0.2}"
+    },
+    {
+     "se": {
+      "cel.1": {
+       "vazio": false
+      },
+      "cel.1.1": "Código"
+     },
+     "v": "{cel.1.0}",
+     "r": "Código",
+     "w": 96,
+     "tipo": "{cel.1.2}"
+    }
+   ],
+   "principal": "Abrir",
+   "mais": [
+    {
+     "se": {
+      "menu": "m0"
+     },
+     "v": [
+      "Comprar peças ↗",
+      "Movimentar",
+      "Editar",
+      "Adicionar lembrete",
+      "Excluir"
+     ]
+    },
+    {
+     "se": {
+      "menu": "m1"
+     },
+     "v": [
+      "Movimentar",
+      "Editar",
+      "Comprar peças ↗",
+      "Adicionar lembrete",
+      "Excluir"
+     ]
+    }
+   ],
+   "aberto": {
+    "de": "ab"
+   }
+  }
+ },
+ "indicadores": {
+  "estilo": "admin",
+  "uni": [
+   "produto",
+   "produtos"
+  ],
+  "todas": {
+   "rotulo": "Todos",
+   "per": "agora",
+   "dica": "Produtos: {quebra}. Mostra a lista toda.",
+   "partes": [
+    {
+     "rotulo": "em dia",
+     "onde": {
+      "grupo": "em dia"
+     },
+     "cor": "#5B45B0"
+    },
+    {
+     "rotulo": "abaixo do mínimo",
+     "onde": {
+      "grupo": "abaixo do mínimo"
+     },
+     "cor": "#8E7BC9"
+    }
+   ]
+  },
+  "itens": [
+   {
+    "rotulo": "Abaixo do mínimo",
+    "onde": {
+     "abaixoMin": true
+    },
+    "dica": "Abaixo do mínimo: clique para filtrar a lista; de novo, para desfazer.",
+    "per": "agora",
+    "crit": true,
+    "rodCrit": "repor"
+   },
+   {
+    "rotulo": "Em reposição",
+    "onde": {
+     "emReposicao": true
+    },
+    "dica": "Em reposição: clique para filtrar a lista; de novo, para desfazer.",
+    "rod": "de {n} · {pct}%"
+   },
+   {
+    "rotulo": "Parados há 60 dias",
+    "onde": {
+     "parado60": true
+    },
+    "dica": "Parados há 60 dias: clique para filtrar a lista; de novo, para desfazer.",
+    "per": "agora",
+    "rod": "sem saída há 60 dias ou mais"
+   },
+   {
+    "rotulo": "Sem mínimo definido",
+    "onde": {
+     "semMinimo": true
+    },
+    "dica": "Sem mínimo definido: clique para filtrar a lista; de novo, para desfazer.",
+    "rod": "de {n} · {pct}%"
+   }
+  ]
+ },
+ "aviso": "Valor só dos 5 produtos com custo. 6 estão sem custo.",
+ "filtrosDado": {"Status":{"ops":{"Abaixo do mínimo":"abaixoMin","Em reposição":"emReposicao","Parado":"parado60","Sem mínimo definido":"semMinimo","Em dia":"!abaixoMin&!emReposicao&!parado60&!semMinimo"}},"Cadastro":{"ops":{"Ativos":"!st=Desativado","Desativados":"st=Desativado"}}}
+}

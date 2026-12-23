@@ -1,0 +1,42 @@
+{
+ "id": "acoes-agenda",
+ "nota": "Abas de ação da Agenda no formato do registro genérico da v142 (v1-area-agenda-tarefa.js: reg/sec/grade/campo/tabela/aviso/hoje/pri/ok, casca v1f-aba de v1-funcoes.js). Desenhadas por window.MOTOR_ACAO(id, { ids }) no bloco «agendar» do motor.js. Peças do corpo: { sec, grade: [campo], tabela: { cab, linhas, chk }, avisos: [[tom, texto, link?]] }, { botoes: [rótulo] }, { hoje }, { melh }. Campo: { r, tipo: text|select|date|busca, v, ph, ph2, op, obrig }. Texto igual à v142 (11/11, agente «agendar»).",
+ "AG-013": {
+  "sup": "Agenda · no modelo: Agenda › A planejar · lista",
+  "titulo": "Ver e tratar OS sem agendamento (desvinculadas): filtrar, editar em massa, exportar",
+  "corpo": [
+   { "sec": "Filtrar", "grade": [
+    { "r": "Cliente", "ph": "Todos" },
+    { "r": "Tipo de OS", "tipo": "busca", "v": "Todos", "op": ["Todos", "Corretiva", "Preventiva", "Higienização", "Instalação", "Visita técnica", "Garantia/retorno"] },
+    { "r": "Técnico", "tipo": "busca", "v": "Todos", "op": ["Todos", "Sem técnico", "Paulo Antunes", "Carlos Mendes", "Lucas Machado", "Bruno Rocha", "Rafael Souza", "Ana Silveira"] },
+    { "r": "Criada em", "tipo": "date" },
+    { "r": "Palavra-chave", "tipo": "select", "op": ["Todas", "Hospitalar", "Plantão"] },
+    { "r": "Equipamento", "ph": "Todos" },
+    { "r": "Orientação contém", "ph": "Ex.: dreno" },
+    { "r": "CPF ou CNPJ do cliente", "ph": "Opcional" }
+   ] },
+   { "sec": "OS", "tabela": { "chk": true, "cab": ["OS", "Cliente", "Tipo", "Falta", "Criada em"], "linhas": [
+    ["9937", "Hotel Vista da Lagoa", "Visita técnica", "Data e hora", "03/10"],
+    ["9939", "Colégio Santa Inês", "Preventiva", "Técnico", "04/10"],
+    ["9948", "Padaria Bom Grão", "Higienização", "Data, hora e técnico", "08/10"]
+   ] } },
+   { "sec": "Agendar as marcadas", "grade": [
+    { "r": "Data", "tipo": "date", "obrig": true },
+    { "r": "Técnico ou equipe", "tipo": "busca", "obrig": true, "ph": "Buscar técnico ou equipe (nome ou código)", "ph2": "Buscar pessoa da equipe", "op": ["Paulo Antunes", "Carlos Mendes", "Lucas Machado", "Bruno Rocha", "Rafael Souza", "Ana Silveira"] }
+   ] },
+   { "botoes": ["Exportar planilha"] },
+   { "hoje": "entra na lista toda tarefa não excluída que está sem data, sem hora ou sem técnico. A lista sai na ordem de criação." },
+   { "sec": "Chegou ao técnico?", "tabela": { "cab": ["Técnico", "Versão do app", "Última sincronização", "Status"], "linhas": [
+    ["Paulo Antunes", "5.12 (atual)", "hoje 08:41", "Tudo enviado"],
+    ["Lucas Machado", "4.8 (descontinuada)", "ontem 18:02", { "chip": "risco", "t": "2 OS pendentes" }],
+    ["Carlos Mendes", "5.12 (atual)", "hoje 07:58", { "chip": "atencao", "t": "1 foto bloqueada: sem espaço no celular" }]
+   ] }, "avisos": [
+    ["", "A OS 9934 saiu da Agenda de hoje: foi excluída por Valmir Dias às 17:02. Está na Lixeira.", "Abrir a Lixeira"],
+    ["", "A OS 9952 não aparece na visão \"Minha equipe\": o técnico dela é da Equipe Norte e o filtro está em Equipe Sul."]
+   ] }
+  ],
+  "sec": "Cancelar",
+  "pri": "Agendar as marcadas",
+  "ok": "3 OS agendadas."
+ }
+}

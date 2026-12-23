@@ -1,0 +1,138 @@
+{
+ "id": "detalhe-contrato",
+ "objeto": "Contrato",
+ "nome": "Contrato {id} · {titulo}",
+ "buscaEm": [
+  "contratos"
+ ],
+ "cartao": {
+  "grade": "44px 120px 0px minmax(0,1fr) 208px"
+ },
+ "abas": [
+  "Resumo",
+  "Ordens de Serviço (OS)",
+  "Faturas",
+  "Anexos",
+  "Atividades"
+ ],
+ "resumo": {
+  "principal": [
+   {
+    "tipo": "vinculos",
+    "itens": [
+     {
+      "r": "Cliente",
+      "v": "{cli}"
+     }
+    ]
+   },
+   {
+    "tipo": "campos",
+    "titulo": "Cadastro do contrato",
+    "colunas": 3,
+    "campos": [
+     {
+      "r": "Cliente",
+      "v": "{cli}"
+     },
+     {
+      "r": "Título",
+      "v": "{titulo}",
+      "larg": 2
+     },
+     {
+      "r": "Responsável",
+      "v": "{resp}"
+     },
+     {
+      "r": "{valorR}",
+      "v": "{valor}"
+     },
+     {
+      "r": "Status",
+      "v": "{_status}"
+     },
+     {
+      "r": "Descrição",
+      "v": "{ab.secoes.1.2}",
+      "larg": 3
+     },
+     {
+      "r": "Serviços cobertos",
+      "v": "{ab.secoes.2.2}",
+      "larg": 3
+     }
+    ]
+   }
+  ],
+  "apoio": [
+   {
+    "tipo": "pares",
+    "titulo": "Situação e números",
+    "itens": [
+     {
+      "r": "Código",
+      "v": "{id}"
+     }
+    ],
+    "de": "ab.curtos",
+    "inv": true
+   },
+   {
+    "tipo": "contato",
+    "titulo": "Contato",
+    "r": "{cli|de:detalhe.contatos:0}",
+    "v": "{cli|de:detalhe.contatos:1}"
+   },
+   {
+    "tipo": "atividades",
+    "titulo": "Últimas atividades",
+    "link": "Ver todas as atividades",
+    "itens": [
+     {
+      "t": "{ultima|tira: · .*$}",
+      "quem": "{ultima|tira:^[^·]*· }",
+      "se": {
+       "ultima": {
+        "vazio": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "conteudo": {
+  "Ordens de Serviço (OS)": [
+   {
+    "tipo": "lista",
+    "titulo": "Ordens de Serviço (OS)",
+    "botao": "+ Nova OS",
+    "itens": []
+   }
+  ],
+  "Faturas": [
+   {
+    "tipo": "lista",
+    "titulo": "Faturas",
+    "botao": "+ Adicionar fatura",
+    "itens": []
+   }
+  ],
+  "Anexos": [
+   {
+    "tipo": "lista",
+    "titulo": "Anexos",
+    "botao": "+ Anexar arquivo",
+    "itens": []
+   }
+  ],
+  "Atividades": [
+   {
+    "tipo": "atividades",
+    "titulo": "Atividades",
+    "itens": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,78 @@
+/* GERADO por produto/v1/ds-referencia/gera-tokens.mjs a partir de produto/v1/ds-referencia/tokens-auvo.dtcg.json (linha
+ * /ds-codigo, desde 10/11). Não editar à mão: mude o json e rode o gerador. Nasceu na v137 (lote L0, escrito à mão pela /desenho):
+ * as Fundações do DS como tokens, com o valor de hoje.
+ * Fundações do DS (coleção «Fundações» do Figma 3PsKjGVb42rkXs5DlNkDRK, VariableCollectionId:204:5782):
+ * nome do Material 3, valor nosso (#1109-discovery-14). Carregar DEPOIS de ds/ds-tokens.css. */
+:root {
+  /* Tipografia: tamanho (12) */
+  --md-sys-typescale-title-large-size: var(--texto-tamanho-20);
+  --md-sys-typescale-title-medium-size: var(--texto-tamanho-16);
+  --md-sys-typescale-title-small-size: var(--texto-tamanho-14);
+  --md-sys-typescale-body-large-size: var(--texto-tamanho-14);
+  --md-sys-typescale-body-large-line-height: 20px; /* sem token antigo */
+  --md-sys-typescale-body-medium-size: var(--texto-tamanho-13);
+  --md-sys-typescale-body-medium-line-height: 18px; /* sem token antigo */
+  --md-sys-typescale-body-small-size: var(--texto-tamanho-12);
+  --md-sys-typescale-body-small-line-height: 16px; /* sem token antigo */
+  --md-sys-typescale-label-large-size: var(--texto-tamanho-13);
+  --md-sys-typescale-label-medium-size: var(--texto-tamanho-12);
+  --md-sys-typescale-label-small-size: var(--texto-tamanho-11);
+  /* o número da Linha de indicadores usa --md-sys-typescale-title-large-size (20, negrito), não um tamanho próprio: #1109-discovery-27 */
+
+  /* Espaço, grade de 4 com o 2 como exceção (7) */
+  --md-sys-space-2: var(--espaco-2);
+  --md-sys-space-4: var(--espaco-4);
+  --md-sys-space-8: var(--espaco-8);
+  --md-sys-space-12: var(--espaco-12);
+  --md-sys-space-16: var(--espaco-16);
+  --md-sys-space-24: var(--espaco-24);
+  --md-sys-space-32: var(--espaco-32);
+
+  /* Padding (3) */
+  --md-sys-padding-control-horizontal: var(--espaco-16);
+  --md-sys-padding-card: var(--espaco-16);
+  --md-sys-padding-dialog: var(--espaco-24);
+
+  /* Margens de tela (3) */
+  --md-sys-layout-margin-1440: var(--espaco-24);
+  --md-sys-layout-margin-1280: var(--espaco-24);
+  --md-sys-layout-spacer: var(--espaco-16);
+
+  /* Altura de controle, densidade do M3 (3) */
+  --md-sys-control-height-small: var(--altura-32); /* densidade −2 */
+  --md-sys-control-height-medium: var(--altura-36); /* densidade −1, padrão do Auvo */
+  --md-sys-control-height-large: var(--altura-40); /* densidade 0 */
+
+  /* Forma (6) */
+  --md-sys-shape-corner-extra-small: var(--canto-caixa); /* 4 */
+  --md-sys-shape-corner-extra-small-increased: var(--canto-botao); /* 6, degrau nosso */
+  --md-sys-shape-corner-small: var(--canto-campo); /* 8 */
+  --md-sys-shape-corner-medium: var(--canto-card); /* 12: --canto-card passa de 8 a 12 (lote 0b) */
+  --md-sys-shape-corner-large: 14px; /* card aberto; sem token antigo */
+  --md-sys-shape-corner-full: 999px; /* pílula; sem token antigo */
+
+  /* Elevação: 4 partes por nível (12) */
+  --md-sys-elevation-level1-offset-x: 0;
+  --md-sys-elevation-level1-offset-y: 1px;
+  --md-sys-elevation-level1-blur: 2px;
+  --md-sys-elevation-level1-color: rgba(15,23,42,.05); /* sombra sutil neutra de elevacao 1 */
+  --md-sys-elevation-level2-offset-x: 0;
+  --md-sys-elevation-level2-offset-y: 12px;
+  --md-sys-elevation-level2-blur: 32px;
+  --md-sys-elevation-level2-color: rgba(15,23,42,.12);
+  --md-sys-elevation-level3-offset-x: var(--md-sys-elevation-level2-offset-x);
+  --md-sys-elevation-level3-offset-y: var(--md-sys-elevation-level2-offset-y);
+  --md-sys-elevation-level3-blur: var(--md-sys-elevation-level2-blur);
+  --md-sys-elevation-level3-color: var(--md-sys-elevation-level2-color);
+
+  /* só código: a sombra inteira, igual às de ds-tokens.css */
+  --md-sys-elevation-level1: var(--sombra-1);
+  --md-sys-elevation-level2: var(--sombra-2);
+  --md-sys-elevation-level3: var(--sombra-3);
+
+  /* Camadas de estado (4); ainda sem uso: etapa 4 */
+  --md-sys-state-hover-state-layer-opacity: 0.08;
+  --md-sys-state-pressed-state-layer-opacity: 0.10;
+  --md-sys-state-dragged-state-layer-opacity: 0.16;
+  --md-sys-state-disabled-content-opacity: 0.38;
+}

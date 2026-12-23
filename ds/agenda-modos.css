@@ -1,0 +1,501 @@
+/* Agenda › Ver como › Mapa e Calendário (12/11, fila pós-migração): (inteiro em dd01c11fe) */
+.agm,.agc{display:flex;flex-direction:column;gap:var(--md-sys-space-12);min-width:0;min-height:420px;font:14px/1.35 Inter,system-ui,sans-serif;color:var(--texto-principal)}
+.agm button,.agc button{font:inherit;color:inherit;cursor:pointer}
+.agm *,.agc *{box-sizing:border-box}
+/* Mapa */
+:is(.agm,.agc,.agl-per) .t-bt{height:32px;flex:none;border:1px solid var(--borda-sutil);background:var(--fundo-superficie);border-radius:var(--canto-botao);display:flex;align-items:center;justify-content:center;gap:var(--md-sys-space-8);font-weight:600;font-size:var(--md-sys-typescale-body-medium-size);white-space:nowrap}
+:is(.agm,.agc) .t-bt{padding:0 var(--md-sys-space-12)}
+:is(.agm,.agc) .t-bt.on{background:var(--fundo-selecionado);border-color:var(--borda-secundaria)}
+.agm .palco{flex:1;min-height:0;min-width:0;display:flex;gap:var(--md-sys-space-12);background:var(--fundo-app)}
+/* 04/12 (PM do Service): em tela cheia o mapa vai de borda a borda (antes sobrava uma moldura de 12 px com canto arredondado) */
+.agm .palco:fullscreen,.agm .palco.cheia{padding:0}
+.agm .palco:fullscreen .mapa,.agm .palco.cheia .mapa{border:0;border-radius:0}
+.agm .palco.cheia{position:fixed;inset:0;z-index:50}
+.agm .t-bt .cont,.ap-n,.ltec-n2{font-size:var(--md-sys-typescale-body-small-size);background:var(--fundo-sutil);border-radius:10px;padding:1px 7px;font-weight:600} /* .ap-n e .ltec-n2 (contador das colunas A planejar e Lista de técnicos) vieram do lista-em-coluna.css: mesma regra (L6, 24/11) */
+.agm .gmap{position:absolute;inset:0;overflow:hidden;pointer-events:none;filter:saturate(.85)}
+.agm .gmap img{position:absolute;width:256px;height:256px;max-width:none;user-select:none}
+.agm .dir{position:absolute;right:12px;top:12px;display:flex;gap:var(--md-sys-space-8);z-index:3;--stec-altura:32px}
+.agm .dir .t-bt{box-shadow:var(--sombra-1)}
+.agm .col-mapa{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:var(--md-sys-space-8)}
+.agm .lt{flex:none;background:var(--fundo-superficie);border:1px solid var(--borda-sutil);border-radius:var(--canto-card);overflow:auto;max-height:40%}
+.agm .lt-cab,.agm .lt-ln{display:grid;grid-template-columns:150px 1fr}
+.agm .lt-cab .h,.agm .lt-ln .tr{position:relative;min-width:0}
+.agm .lt-cab .h span{position:absolute;top:5px;transform:translateX(-50%)}
+.agm .lt-ln{height:34px;border-bottom:1px solid var(--borda-linha)}
+.agm .lt-ln:last-child{border-bottom:0}
+.agm .lt-bl.sel{outline:2px solid var(--borda-foco)}
+.agm .lt-ag{position:absolute;top:0;bottom:0;width:2px;background:var(--acao-primaria)}
+.agm .mapa{position:relative;flex:1;min-width:0;min-height:0;border-radius:var(--canto-card);overflow:hidden;border:1px solid var(--borda-sutil);background:var(--fundo-faixa)}
+.agm .mapa svg.m{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.agm .pin{cursor:pointer}
+.agm .ferr{position:absolute;left:12px;top:12px;display:flex;gap:var(--md-sys-space-8);z-index:3}
+/* 07/12 (refino5, M3): a faixa das ferramentas (período, O que ver, zoom) cobre a largura do mapa e, a 1366, quebra em duas linhas; (inteiro em dd01c11fe) */
+.agm .ferr{pointer-events:none}.agm .ferr > *{pointer-events:auto}
+.agm .ferr .t-bt,.agm .ferr .t-bi{box-shadow:var(--sombra-1)}
+.agm .leg[hidden]{display:none}
+.agm .ferr{--oqv-altura:32px}
+/* #1116-desenho-b-24: ver a regra e o mural */
+.agm .mapa{container-type:inline-size;container-name:agm-mapa}
+@container agm-mapa (max-width:659px){.agm .dir{top:52px}}
+.agm .pop{position:absolute;left:16px;bottom:16px;width:360px;max-width:calc(100% - 32px);z-index:3}
+.agm .cf{display:flex;gap:var(--md-sys-space-12);background:var(--fundo-superficie);border:1px solid var(--borda-sutil);border-radius:var(--canto-card);padding:var(--md-sys-space-12);box-shadow:var(--sombra-2)}
+.agm .cf-p{width:32px;height:32px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--texto-sobre-acao)}
+.agm .cf-m{flex:1;min-width:0}
+.agm .cf-s b{display:block;font-size:var(--texto-tamanho-16);font-weight:500;line-height:1.2}
+.agm .cf-s small{display:block;font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-secundario);margin-top:var(--md-sys-space-2)}
+.agm .cf-t{margin-top:var(--md-sys-space-12);font-size:var(--texto-tamanho-16);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agm .cf-u{font-size:var(--texto-tamanho-13);color:var(--texto-secundario);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agm .cf-r{display:flex;align-items:center;gap:var(--md-sys-space-8);margin-top:var(--md-sys-space-12)}
+.agm .cf-h{flex:1}
+.agm .cf-h b{display:block;font-size:var(--texto-tamanho-16);font-weight:500}
+.agm .cf-h small{font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-secundario)}
+.agm .cf-a{height:34px;padding:0 var(--md-sys-space-16);border-radius:var(--canto-botao);background:var(--acao-secundaria);display:flex;align-items:center;font-size:var(--texto-tamanho-16)}
+.agm .cf-k{width:32px;height:34px;border-radius:var(--canto-botao);background:var(--acao-secundaria);display:flex;align-items:center;justify-content:center}
+/* Calendário */
+.agc .ctl,.agm > .ctl{display:flex;gap:var(--md-sys-space-8);align-items:center;flex:none;flex-wrap:wrap} /* .agm > .ctl: MAPA-170010, a mesma faixa do Calendário */
+.agm > .ctl[hidden],.agm .ferr[hidden]{display:none}
+.agc .bt{height:32px;flex:none;border:1px solid var(--borda-sutil);background:var(--fundo-superficie);border-radius:var(--canto-botao);display:inline-flex;align-items:center;justify-content:center;gap:var(--md-sys-space-8);font-weight:600;font-size:var(--md-sys-typescale-body-medium-size);white-space:nowrap;padding:0 var(--md-sys-space-12)}
+.agc .bt.ic{width:32px;padding:0}
+.agc .bt.on{background:var(--fundo-selecionado);border-color:var(--borda-secundaria)}
+.agc .seg{display:inline-flex;border:1px solid var(--borda-sutil);border-radius:var(--canto-botao);overflow:hidden;background:var(--fundo-superficie)}
+.agc .seg button{border:0;background:none;height:30px;padding:0 var(--md-sys-space-16);font-weight:600;font-size:var(--md-sys-typescale-body-medium-size)}
+.agc .seg button.on{background:var(--fundo-selecionado)}
+.agc .per{font-size:var(--md-sys-typescale-title-medium-size);font-weight:700;margin:0 var(--md-sys-space-8);white-space:nowrap}
+.agc .ctl .esp,.agm > .ctl .esp{flex:1}
+.agc .cont{font-size:var(--md-sys-typescale-body-small-size);background:var(--fundo-sutil);border-radius:10px;padding:1px 7px}
+.agc .palco{flex:1;min-height:0;min-width:0;display:flex;gap:var(--md-sys-space-12)}
+.agc .cal{flex:1;min-width:0;min-height:0;background:var(--fundo-superficie);border:1px solid var(--borda-sutil);border-radius:var(--canto-card);display:flex;flex-direction:column;overflow:hidden}
+.agc .cal-rol{flex:1;min-height:0;overflow:auto}
+.agc .ln{display:grid;grid-template-columns:var(--agc-col-tec) 1fr;border-bottom:1px solid var(--borda-linha);min-width:0}
+.agc .cab{position:sticky;top:0;z-index:3;background:var(--fundo-superficie);height:32px;font-size:var(--texto-tamanho-12);color:var(--texto-secundario)}
+.agc .eqp{background:var(--fundo-faixa);font-size:var(--texto-tamanho-12);font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--texto-secundario);padding:var(--md-sys-space-8) var(--md-sys-space-12);border-bottom:1px solid var(--borda-linha)}
+.agc .quem{display:flex;gap:var(--md-sys-space-8);align-items:center;padding:var(--md-sys-space-8) var(--md-sys-space-12);border-right:1px solid var(--borda-linha);min-width:0}
+.agc .quem .foto{flex:none;width:30px;height:30px;border-radius:var(--canto-campo);background:var(--fundo-sutil);box-shadow:inset 0 0 0 1px var(--borda-sutil);color:var(--texto-secundario);display:flex;align-items:center;justify-content:center}
+.agc .quem .n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agc .quem .q{font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-secundario)}
+.agc .quem .q.livre{color:var(--texto-link);font-weight:600}
+.agc .trilho{position:relative;min-width:0}
+/* horário vago sob o ponteiro durante o arrasto do A planejar (pedido 172734 item 4): só ele fica destacado, com os tokens de seleção e de foco */
+.agc .vg-alvo{position:absolute;top:4px;bottom:4px;border-radius:6px;background:var(--fundo-selecionado);box-shadow:inset 0 0 0 2px var(--borda-foco);pointer-events:none}
+.agc .hora{position:absolute;top:0;bottom:0;border-left:1px solid var(--borda-linha)}
+.agc .cab .hora span{position:absolute;top:8px;left:4px}
+/* #1116-discovery-72: ver a regra e o mural */
+.agc .ln.cab{height:54px}
+.agc .ln.cab .hora span{top:32px}
+.agc .tr-turno{position:absolute;top:4px;height:22px;display:flex;align-items:center;gap:var(--md-sys-space-8);padding:0 var(--md-sys-space-8);font-size:var(--texto-tamanho-13);font-weight:700;color:var(--texto-principal);background:var(--fundo-sutil);border-left:2px solid var(--borda-foco);border-radius:0 4px 4px 0;white-space:nowrap;overflow:hidden;box-sizing:border-box}
+.agc .tr-turno small{font-weight:500;color:var(--texto-secundario)}
+.agc .tr-ini{position:absolute;top:0;bottom:0;border-left:2px solid var(--borda-sutil)}
+.agc .tr-fora{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,transparent 0 5px,var(--borda-linha) 5px 6px);border-left:1px solid var(--borda-linha)}
+.agc .cab .tr-fora{display:flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-size:var(--md-sys-typescale-label-small-size);color:var(--texto-secundario);border:0;border-left:1px solid var(--borda-linha);padding:0}
+.agc .cab .tr-fora:hover{color:var(--texto-principal);background-color:var(--fundo-selecionado)}
+.agc .tr-rec{position:absolute;right:0;top:4px;height:22px;padding:0 var(--md-sys-space-8);font:inherit;font-size:var(--md-sys-typescale-label-small-size);color:var(--texto-secundario);background:var(--fundo-superficie);border:0;border-left:1px solid var(--borda-linha);cursor:pointer}
+.agc .tr-rec:hover{color:var(--texto-principal);background:var(--fundo-selecionado)}
+.agc .agora{position:absolute;top:0;bottom:0;border-left:2px solid var(--risco-texto);z-index:2}
+.agc .bl{position:absolute;height:30px;border-radius:6px;background:var(--fundo-sutil);box-shadow:inset 0 0 0 1px var(--borda-sutil);display:flex;align-items:center;gap:var(--md-sys-space-4);padding:0 var(--md-sys-space-8) 0 9px;font-size:var(--md-sys-typescale-body-small-size);white-space:nowrap;overflow:hidden;cursor:pointer}
+.agc .bl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.agc .bl b{font-weight:700}
+.agc .bl span{overflow:hidden;text-overflow:ellipsis}
+.agc .bl.novo{box-shadow:inset 0 0 0 2px var(--borda-foco)}
+.agc .leg[hidden]{display:none}
+.agc #b-oqv{--oqv-altura:32px}
+.agc .leg{display:flex;gap:var(--md-sys-space-16);align-items:center;padding:var(--md-sys-space-8) var(--md-sys-space-12);border-top:1px solid var(--borda-linha);font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-secundario);flex:none;flex-wrap:wrap}
+.agc .leg i{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:middle;margin-right:var(--md-sys-space-4)}
+.agc .cal.realce [data-row-tec]:not(.hl){opacity:.35}
+.agc [data-row-tec].sel>.quem,.agc .sg2-n.sel{background:var(--fundo-selecionado)}
+.agc .sg2{display:grid;grid-template-columns:var(--agc-col-tec) repeat(6,minmax(0,1fr));min-width:760px}
+.agc .sg2 .eqp,.agc .sg2 .dica{grid-column:1/-1}
+.agc .sg2-h{position:sticky;top:0;z-index:2;background:var(--fundo-app);padding:var(--md-sys-space-8) var(--md-sys-space-8);text-align:center;font-size:var(--md-sys-typescale-body-small-size);font-weight:500;color:var(--texto-secundario);border-bottom:1px solid var(--borda-linha);white-space:nowrap;cursor:pointer}
+.agc .sg2-h:first-child{text-align:left;padding-left:var(--md-sys-space-12);cursor:default}
+.agc .sg2-h.hj{background:#F9F7FD;color:var(--texto-principal)}
+.agc .sg2-h b{font-size:var(--md-sys-typescale-body-medium-size);color:var(--texto-principal)}
+.agc .sg2-n{grid-row:span 2;padding:0;display:flex;flex-direction:column;gap:var(--md-sys-space-2);justify-content:center;border-right:1px solid var(--borda-linha);border-bottom:1px solid var(--borda-linha);min-width:0}
+.agc .sg2-n b{font-weight:700;font-size:var(--md-sys-typescale-body-medium-size);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agc .sg2-n span{font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-secundario)}
+.agc .sg2-c{padding:var(--md-sys-space-4);display:flex;flex-direction:column;gap:3px;min-width:0;border-right:1px solid var(--fundo-sutil);background:var(--fundo-superficie);min-height:34px}
+.agc .sg2-c.tarde{border-bottom:1px solid var(--borda-linha)}
+.agc .sg2-c.hj{background:#FDFDFB}
+.agc .sg2-c.alvo{background:var(--fundo-selecionado);box-shadow:inset 0 0 0 2px var(--borda-foco)}
+.agc .tk{position:relative;display:flex;gap:var(--md-sys-space-4);align-items:baseline;font-size:var(--md-sys-typescale-body-small-size);padding:3px var(--md-sys-space-8) 3px 9px;border-radius:5px;background:var(--fundo-sutil);white-space:nowrap;overflow:hidden;cursor:pointer}
+.agc .tk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.agc .tk b{font-weight:700;flex:none}
+.agc .tk span{overflow:hidden;text-overflow:ellipsis}
+.agc .vg{cursor:pointer;background:transparent;border:1px dashed var(--borda-campo-linha);border-radius:6px;padding:3px 8px;min-height:24px;font:inherit;font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-terciario);width:100%;text-align:left}
+.agc .vg:hover{border-color:var(--acao-primaria);color:var(--acao-primaria)}
+.agc .vgh{position:absolute;height:26px;width:calc(100% / 12 - 4px)}
+.agc .at-agc{display:flex;flex-direction:column;gap:var(--md-sys-space-8);border:1px solid var(--borda-sutil);border-radius:10px;padding:var(--md-sys-space-12);background:var(--fundo-app)}
+.agc .at-agc-l{display:flex;flex-direction:column;gap:var(--md-sys-space-2)}
+.agc .at-agc-l span{font-size:var(--md-sys-typescale-label-small-size);font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--texto-terciario)}
+.agc .at-agc-l b{font-size:var(--md-sys-typescale-body-medium-size);font-weight:600}
+.agc .at-agc-g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--md-sys-space-8)}
+.agc .at-btn2{align-self:flex-start;height:32px;border:1px solid var(--borda-sutil);background:var(--fundo-superficie);border-radius:var(--canto-botao);padding:0 var(--md-sys-space-16);font-weight:600;font-size:var(--md-sys-typescale-body-medium-size)}
+.agc .gav.fechada{display:none}
+.agc .dica{font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-secundario);padding:var(--md-sys-space-12) var(--md-sys-space-16)}
+.agc #b-quem{--stec-altura:32px}
+.agc .ln-t{position:relative;display:flex;gap:5px;align-items:center;font-size:var(--md-sys-typescale-body-small-size);padding:2px var(--md-sys-space-8) 2px 9px;margin:var(--md-sys-space-2) var(--md-sys-space-4);border-radius:5px;background:var(--fundo-sutil);white-space:nowrap;overflow:hidden;cursor:pointer} /* a OS abre o detalhe ao clicar (pedido 172734 item 5) */
+.agc .ln-t::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.agc .ln-t span{overflow:hidden;text-overflow:ellipsis;flex:1}
+.agc .ln-t i{font-style:normal;color:var(--texto-secundario);flex:none}
+.agc .mais{border:0;background:none;color:var(--texto-link);font-weight:600;font-size:var(--md-sys-typescale-body-small-size);padding:var(--md-sys-space-2) var(--md-sys-space-8);cursor:pointer}
+.agc .mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:32px;grid-auto-rows:minmax(118px,auto)}
+.agc .mg-h{position:sticky;top:0;background:var(--fundo-superficie);z-index:2;padding:var(--md-sys-space-8) var(--md-sys-space-8);font-size:var(--md-sys-typescale-body-small-size);font-weight:600;color:var(--texto-secundario);border-bottom:1px solid var(--borda-linha)}
+.agc .mg-c{border-right:1px solid var(--borda-linha);border-bottom:1px solid var(--borda-linha);min-width:0;padding-bottom:var(--md-sys-space-4)}
+.agc .mg-c.fora{background:#FAFAF8}
+.agc .mg-c.fora .mg-n{color:var(--texto-terciario,#9a96a3);cursor:default}
+.agc .mg-c.hoje{box-shadow:inset 0 2px 0 var(--acao-primaria)}
+.agc .mg-n,.agc .sg-d{display:flex;align-items:center;gap:var(--md-sys-space-8);padding:5px 8px;cursor:pointer;font-size:var(--md-sys-typescale-body-medium-size)}
+.agc .mg-c.hoje .mg-n b,.agc .sg-c.hoje .sg-d{color:var(--acao-primaria)}
+.agc .sg{display:grid;min-height:100%}
+.agc .sg-c{border-right:1px solid var(--borda-linha);min-width:0}
+.agc .sg-c.hoje{box-shadow:inset 0 2px 0 var(--acao-primaria)}
+.agc .sg-d{position:sticky;top:0;background:var(--fundo-superficie);font-weight:600;border-bottom:1px solid var(--borda-linha);z-index:2}
+.agc .vz{font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-secundario);padding:var(--md-sys-space-8) var(--md-sys-space-8)}
+.agc .dcol{position:relative;margin:var(--md-sys-space-8) 0}
+.agc .dh span{position:absolute;left:8px;top:2px}
+.agc .dagora{position:absolute;left:56px;right:0;border-top:2px solid var(--risco-texto);z-index:2}
+.agc .dbl{position:absolute;border-radius:6px;background:var(--fundo-sutil);box-shadow:inset 0 0 0 1px var(--borda-sutil);padding:3px var(--md-sys-space-8) 3px var(--md-sys-space-12);font-size:var(--md-sys-typescale-body-small-size);overflow:hidden;display:flex;flex-direction:column;gap:1px}
+.agc .dbl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.agc .dbl b,.agc .dbl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agc .dbl span{color:var(--texto-secundario);display:flex;gap:3px;align-items:center}
+
+/* horário vago do Calendário: o bloco Agendamento da aba «Nova tarefa» já preenchido (visual do estudo, .at-agc) */
+.cr-ag-pre{display:flex;flex-direction:column;gap:var(--md-sys-space-8);border:1px solid var(--borda-sutil);border-radius:10px;padding:var(--md-sys-space-12);background:var(--fundo-app)}
+.cr-ag-pre .l{display:flex;flex-direction:column;gap:var(--md-sys-space-2)}.cr-ag-pre .l>span{font-size:var(--md-sys-typescale-label-small-size);font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--texto-terciario)}
+.cr-ag-pre .l b{font-size:var(--md-sys-typescale-body-medium-size);font-weight:600}.cr-ag-pre .g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--md-sys-space-8)}
+.cr-ag-pre>button{align-self:flex-start;height:var(--md-sys-control-height-small);border:1px solid var(--borda-sutil);background:var(--fundo-superficie);border-radius:var(--canto-botao);padding:0 var(--md-sys-space-16);font-weight:600;font-size:var(--md-sys-typescale-body-medium-size)}
+
+/* 12/11: a aba Agendar aberta pelo bloco Agendamento da Nova tarefa fica por cima dela */
+#cr-aba ~ #ag2-camada .ag2-fundo{z-index:9100}
+/* #1112-discovery-66: ver a regra e o mural */
+.agm .pop{bottom:64px}
+.agm .agm-tipo{position:absolute;left:12px;bottom:12px;z-index:4}
+.agm .agm-tipo-bt{height:40px;display:flex;align-items:center;gap:var(--md-sys-space-8);padding:0 var(--md-sys-space-12);border:1px solid var(--borda-sutil);border-radius:var(--canto-botao);background:var(--fundo-superficie);box-shadow:var(--sombra-1);font-weight:500;font-size:var(--md-sys-typescale-body-medium-size)}
+.agm .agm-tipo-ops{position:absolute;left:0;bottom:48px;min-width:180px;background:var(--fundo-superficie);border:1px solid var(--borda-sutil);border-radius:var(--canto-card);box-shadow:var(--sombra-2,var(--sombra-1));padding:var(--md-sys-space-4);display:flex;flex-direction:column}
+.agm .agm-tipo-ops button,.agm .tc-menu button{border:0;background:transparent;text-align:left;padding:var(--md-sys-space-8) var(--md-sys-space-12);border-radius:var(--canto-botao);font-size:var(--md-sys-typescale-body-medium-size)}
+.agm .agm-tipo-ops button:hover,.agm .tc-menu button:hover{background:var(--fundo-faixa)}
+.agm .agm-tipo-ops button[aria-checked="true"]{font-weight:600;background:var(--fundo-selecionado)}
+.agm .agm-tcard{position:absolute;top:56px;width:300px;max-width:calc(100% - 24px);max-height:calc(100% - 132px);overflow:auto;z-index:4;background:var(--fundo-superficie);border:1px solid var(--borda-sutil);border-radius:var(--canto-card);box-shadow:var(--sombra-1);font-size:var(--md-sys-typescale-body-medium-size)}
+.agm .agm-tcard.esq{left:12px}.agm .agm-tcard.dirt{right:12px}
+.agm .tc-cab{display:flex;align-items:center;gap:var(--md-sys-space-8);padding:var(--md-sys-space-12) var(--md-sys-space-8) var(--md-sys-space-8) var(--md-sys-space-12);position:relative}
+.agm .tc-av{width:32px;height:32px;border-radius:50%;background:var(--fundo-faixa);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.agm .tc-n{flex:1;min-width:0;display:flex;flex-direction:column}
+.agm .tc-n b{font-weight:500;font-size:var(--md-sys-typescale-body-large-size);line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agm .tc-n small{font-size:var(--md-sys-typescale-body-small-size);line-height:16px;color:var(--texto-secundario);display:flex;align-items:center;gap:var(--md-sys-space-8)}
+.agm .tc-n small i{width:8px;height:8px;border-radius:50%;flex:none}
+.agm .tc-bt{width:32px;height:32px;border:0;background:transparent;border-radius:var(--canto-botao);display:inline-flex;align-items:center;justify-content:center;color:var(--texto-secundario);flex:none}
+.agm .tc-bt:hover{background:var(--fundo-faixa)}
+.agm .tc-menu{position:absolute;right:48px;top:52px;z-index:5;min-width:200px;background:var(--fundo-superficie);border:1px solid var(--borda-sutil);border-radius:var(--canto-card);box-shadow:var(--sombra-1);padding:var(--md-sys-space-4);display:flex;flex-direction:column}
+.agm .tc-tot{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--md-sys-space-4);margin:0 var(--md-sys-space-12) var(--md-sys-space-8);padding:var(--md-sys-space-8);background:var(--fundo-app);border-radius:var(--canto-botao)}
+.agm .tc-tot div{display:flex;flex-direction:column;align-items:center;text-align:center}
+.agm .tc-tot b{font-size:var(--md-sys-typescale-body-large-size);font-weight:600;line-height:20px}
+.agm .tc-tot span{font-size:var(--md-sys-typescale-label-small-size);line-height:16px;color:var(--texto-secundario)}
+.agm .tc-dl{margin:0;padding:0 var(--md-sys-space-12) var(--md-sys-space-8);display:flex;flex-direction:column;gap:var(--md-sys-space-4)}
+.agm .tc-dl div{display:grid;grid-template-columns:84px 1fr;gap:var(--md-sys-space-8)}
+.agm .tc-dl dt{color:var(--texto-secundario);font-size:var(--md-sys-typescale-body-small-size)}.agm .tc-dl dd{margin:0;font-size:var(--md-sys-typescale-body-small-size)}
+.agm .tc-h{border-top:1px solid var(--borda-linha);padding:var(--md-sys-space-8) var(--md-sys-space-12) var(--md-sys-space-12)}
+.agm .tc-h > b{font-size:var(--md-sys-typescale-body-small-size);font-weight:500;color:var(--texto-secundario)}
+.agm .tc-link{margin-top:var(--md-sys-space-8);border:0;background:transparent;padding:0;color:var(--acao-primaria);font-weight:500;font-size:var(--md-sys-typescale-body-small-size)}
+/* o Período (rótulo, ‹ ›, Hoje, Dia · Semana · Mês) saiu para ds/periodo.css (DS-TRES, 27/11), ligado logo depois deste arquivo */
+/* 13/11 (Maira, itens 1 a 3): cabeçalho do card do técnico: nome à esquerda; «Ver rota» e ✕ à direita, mesmo eixo e mesma altura (32) */
+.agm .tc-cab{align-items:center}
+.agm .tc-acoes{display:flex;align-items:center;gap:var(--md-sys-space-4);flex:none}
+.agm .tc-rota{height:32px;display:inline-flex;align-items:center;gap:var(--md-sys-space-8);padding:0 var(--md-sys-space-12);border:1px solid var(--borda-campo);background:var(--fundo-superficie);border-radius:var(--canto-botao);font-weight:600;font-size:var(--md-sys-typescale-body-small-size);white-space:nowrap;color:var(--texto-principal)}
+.agm .tc-rota:hover{background:var(--fundo-faixa)}
+.agm .tc-rota[aria-pressed="true"]{background:var(--fundo-selecionado)}
+.agm .tc-rota:disabled{opacity:.75;cursor:progress}
+.agm .tc-rota.gerando svg{animation:agm-gira 1s linear infinite}
+@keyframes agm-gira{to{transform:rotate(360deg)}}
+.agm .tc-nota{margin:0 var(--md-sys-space-12) var(--md-sys-space-8);font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-secundario)}
+.agm .tc-h .tc-link{min-height:24px}
+/* Ver rota: pontos do histórico clicáveis (componentes/rota-tecnico.js) */
+.agm .rt polyline{pointer-events:none}
+.agm .rt-pt{cursor:pointer}
+.agm .rt-pt:focus{outline:none}.agm .rt-pt:focus-visible circle:first-child{stroke:var(--borda-foco);stroke-width:2}
+.agm .agm-tcard{width:336px}
+.agm .tc-sit{margin:-4px var(--md-sys-space-12) var(--md-sys-space-8) 52px;font-size:var(--md-sys-typescale-body-small-size);line-height:16px;color:var(--texto-secundario)}
+.agm .tc-sit i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:var(--md-sys-space-8);vertical-align:0}
+.agm .rt-sobre{pointer-events:none}
+/* 13/11 (MP-9): zoom do Mapa, embaixo à direita (como no Google Maps e no estudo A) */
+.agm .agm-zoom{position:absolute;right:12px;bottom:12px;z-index:4;display:flex;flex-direction:column;background:var(--fundo-superficie);border:1px solid var(--borda-linha);border-radius:10px;box-shadow:var(--sombra-2);overflow:hidden}
+.agm .agm-zoom button{width:40px;height:40px;border:0;background:transparent;font-size:var(--md-sys-typescale-title-large-size);line-height:1;color:var(--texto-principal);cursor:pointer}
+.agm .agm-zoom button+button{border-top:1px solid var(--borda-linha)}
+.agm .agm-zoom button:hover:not(:disabled){background:var(--fundo-sutil);color:var(--acao-primaria)}
+.agm .agm-zoom button:disabled{color:var(--borda-sutil);cursor:default}
+.agm .agm-tcard[data-tc-canto="baixo-dir"]:not([hidden])~.agm-zoom{right:360px}
+.agc .sg2-n>.quem{flex:1}
+/* #1118-desenho-a-2: ver a regra e o mural */
+.agc .sg2 .sg2-n{border-right:0}
+.agc .sg2-h{height:53px;display:flex;align-items:center;justify-content:center;gap:var(--md-sys-space-4)}
+.agc .sg2-h:first-child{justify-content:flex-start}
+#conteudo:has(> :is(.agc,.agm)){padding-bottom:var(--md-sys-space-24)} /* #1113-discovery-39: ver a regra e o mural */
+/* #1112-discovery-66: ver a regra e o mural */
+.agm .tc-cab{padding:var(--md-sys-space-12) var(--md-sys-space-16) var(--md-sys-space-8) var(--md-sys-space-16);gap:var(--md-sys-space-8)} /* #1116-desenho-b-17: ver a regra e o mural */
+.agm .tc-av{width:32px;height:32px;background:none;border-radius:0}
+.agm .tc-av svg{display:block}
+.agm .tc-sit{margin:-4px var(--md-sys-space-12) var(--md-sys-space-8) 56px}
+.agm .tc-nota{margin:0 var(--md-sys-space-16) var(--md-sys-space-8)}
+.agm .tc-tot{margin:0 var(--md-sys-space-16) var(--md-sys-space-8)}
+.agm .tc-dl{padding:0 var(--md-sys-space-16) var(--md-sys-space-8)}
+.agm .tc-h{padding:var(--md-sys-space-8) var(--md-sys-space-16) var(--md-sys-space-12)}
+.agm .tc-h .ldt{margin-top:var(--md-sys-space-8)}
+.agm .tc-h .ldt li{padding-bottom:var(--md-sys-space-8)}.agm .tc-h .ldt li:last-child{padding-bottom:0}
+/* 13/11 (decisão da /discovery, volta da revisão): estado vazio do Calendário acima da grade, sem o recuo grande da lista */
+.agc .agc-vazio{padding:var(--md-sys-space-12) var(--md-sys-space-16);margin:0}
+/* #1113-discovery-60: ver a regra e o mural */
+.mt-barra .agl-fr{flex-wrap:nowrap;gap:var(--md-sys-space-8);flex:none}
+.mt-barra .agl-fr button.lj-chip{width:auto;height:32px;padding:0 var(--md-sys-space-12);border-radius:16px;border:1px solid var(--borda-campo);background:var(--fundo-superficie);color:var(--texto-principal);font-size:var(--md-sys-typescale-body-medium-size);font-weight:500}
+.mt-barra .agl-fr button.lj-chip[aria-pressed="true"]{border-color:var(--acao-primaria);background:var(--fundo-selecionado);color:var(--acao-primaria);font-weight:700}
+.mt-agrg-bloco{display:flex;flex-direction:column;gap:var(--md-sys-space-8)} /* #1111-discovery-37: ver a regra e o mural */
+
+/* #1116-desenho-b-68: ver a regra e o mural */
+.agm .tc-tl{margin:var(--md-sys-space-8) 0 var(--md-sys-space-8);display:grid;gap:var(--md-sys-space-2)}
+.agm .tc-tl label{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-secundario)}
+.agm .tc-tl output{font-weight:500;color:var(--texto-principal,inherit);font-variant-numeric:tabular-nums}
+.agm .tc-tl input[type=range]{width:100%;margin:0;accent-color:var(--acao-primaria);cursor:pointer}
+.agm .tc-tl input[type=range]:focus-visible{outline:2px solid var(--borda-foco);outline-offset:2px}
+.agm .tc-tl-esc{display:flex;justify-content:space-between;font-size:var(--md-sys-typescale-label-small-size);color:var(--texto-secundario);font-variant-numeric:tabular-nums}
+
+/* #1116-discovery-91: ver a regra e o mural */
+.agc{--agc-col-tec:216px}
+.agc .agc-ht{font-weight:600}
+.agc-zona{display:flex;align-items:center;gap:var(--md-sys-space-8)}
+.agc-zona > #agc-b-mes[hidden]{display:none}
+.agc .sg2-ht.agc-ht-b,.agc .ln.cab .agc-ht-b{display:flex;align-items:center;justify-content:flex-start;padding:var(--md-sys-space-4) var(--md-sys-space-12);text-align:left;cursor:default;font-weight:400}
+.btec{display:flex;align-items:center;gap:var(--md-sys-space-8);min-width:0;width:100%;white-space:nowrap;font-weight:400}
+.btec .btec-sel{flex:none;display:inline-flex}
+.btec .stec-rot{display:none}
+.btec .stec-bt{height:32px;padding:0 var(--md-sys-space-8);gap:var(--md-sys-space-8)}
+.btec .ap-fb{flex:none;width:32px;height:32px;border-radius:var(--canto-botao);border-color:var(--borda-campo)}
+.btec .ap-fb i{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;border-radius:8px;background:var(--acao-primaria);color:var(--texto-sobre-acao);font:600 var(--texto-tamanho-11)/16px Inter,sans-serif;font-style:normal;text-align:center}
+.btec .btec-busca{display:none;flex:1 1 auto;min-width:0;height:32px}
+.btec .btec-busca input{min-width:0;width:100%}
+.btec.btec-bus-on .btec-busca{display:flex}
+.btec.btec-bus-on .btec-sel,.btec.btec-bus-on [data-btec-lupa]{display:none}
+#agc-b-mes .btec{width:auto}
+.btec-menu .btec-mt,.btec-fpop .btec-mt{display:block;padding:var(--md-sys-space-4) var(--md-sys-space-8);font-size:var(--md-sys-typescale-body-small-size);font-weight:600;color:var(--texto-secundario)}
+.btec-fpop{display:grid;gap:var(--md-sys-space-8);padding:var(--md-sys-space-12);width:240px}
+.btec-fpop label{display:grid;gap:var(--md-sys-space-4);font-size:var(--md-sys-typescale-body-medium-size);font-weight:600}
+.btec-fpop select{height:32px;border:1px solid var(--borda-campo);border-radius:var(--canto-campo);padding:0 var(--md-sys-space-8);font:inherit;font-weight:400}
+/* #1116-discovery-91: ver a regra e o mural */
+.agc.agc-tenc{--agc-col-tec:64px}
+.agc.agc-tenc .quem{justify-content:center;padding:var(--md-sys-space-8) 0;cursor:pointer}
+.agc.agc-tenc .quem>div:not(.agc-texp){display:none}
+.agc.agc-tenc .quem .foto{width:var(--md-sys-icon-size-large,24px);height:var(--md-sys-icon-size-large,24px);border-radius:50%;box-shadow:none}
+.agc.agc-tenc .sg2-ht.agc-ht-b,.agc.agc-tenc .ln.cab .agc-ht-b{justify-content:center;padding:0}
+.agc .agc-texp{height:auto;border-bottom:0}
+/* #1116-discovery-91, #1116-discovery-106, #1116-desenho-revisao-76: ver a regra e o mural */
+#conteudo[data-ag-margem]{padding-top:calc(65px + var(--md-sys-layout-margin-1440))}
+@media (max-width:1300px){#conteudo[data-ag-margem]{padding-top:calc(65px + var(--md-sys-layout-margin-1280))}}
+/* #1117-desenho-revisao-9, #1116-discovery-91: ver a regra e o mural */
+#conteudo[data-ag-margem]{margin-right:0;padding-right:var(--md-sys-layout-margin-1440)}
+@media (max-width:1300px){#conteudo[data-ag-margem]{padding-right:var(--md-sys-layout-margin-1280)}}
+#conteudo[data-ag-margem="lista"] > .agl-per{margin-bottom:var(--md-sys-layout-spacer)}
+#conteudo[data-ag-margem="lista"] > [data-r122-linha="hoje"]{margin-top:0;margin-bottom:var(--md-sys-layout-spacer)}
+#conteudo[data-ag-margem="lista"] > .mt-barra{margin-top:0;margin-bottom:var(--md-sys-layout-spacer)}
+#conteudo[data-ag-margem="lista"] > .mt-lista{gap:var(--md-sys-space-8)}
+#conteudo[data-ag-margem="calendario"] .agc{gap:var(--md-sys-layout-spacer)}
+#conteudo[data-ag-margem="calendario"] .agc .palco{gap:var(--md-sys-layout-spacer)}
+/* #1116-discovery-100: ver a regra e o mural */
+/* o mesmo x,y do Período da Agenda (184 · 89 = 65 do #topo + 24): (inteiro em dd01c11fe) */
+#conteudo#conteudo[data-faixa-per]{margin-top:0;height:100vh;padding-top:calc(65px + var(--md-sys-layout-margin-1440))}
+@media (max-width:1300px){#conteudo#conteudo[data-faixa-per]{padding-top:calc(65px + var(--md-sys-layout-margin-1280))}}
+#conteudo[data-faixa-per] > .agl-per{margin:0 0 var(--md-sys-layout-spacer)}
+#conteudo[data-faixa-per] > .agl-per + *{margin-top:0}
+/* #1116-discovery-91, #1117-desenho-revisao-16: ver a regra e o mural */
+#conteudo[data-ag-margem="mapa"] .agm{gap:var(--md-sys-layout-spacer)}
+#conteudo[data-ag-margem="mapa"] .agm .palco{gap:var(--md-sys-layout-spacer)}
+/* #1117-desenho-revisao-19: ver a regra e o mural */
+#conteudo[data-ag-margem="mapa"] .agm{--agm-vao:calc(var(--md-sys-layout-spacer) - 1px)}
+#conteudo[data-ag-margem="mapa"] .agm .dir{right:var(--agm-vao);top:var(--agm-vao)}
+/* #1116-desenho-b-24: ver a regra e o mural */
+@container agm-mapa (max-width:659px){#conteudo[data-ag-margem="mapa"] .agm .dir{top:calc(var(--agm-vao) + 40px)}}
+#conteudo[data-ag-margem="mapa"] .agm .ferr{left:var(--agm-vao);top:var(--agm-vao)}
+#conteudo[data-ag-margem="mapa"] .agm .leg{right:var(--agm-vao);bottom:var(--agm-vao)}
+#conteudo[data-ag-margem="mapa"] .agm .agm-tipo{left:var(--agm-vao);bottom:var(--agm-vao)}
+#conteudo[data-ag-margem="mapa"] .agm .agm-zoom{right:var(--agm-vao);bottom:var(--agm-vao)}
+#conteudo[data-ag-margem="mapa"] .agm .agm-tcard.esq{left:var(--agm-vao)}
+#conteudo[data-ag-margem="mapa"] .agm .agm-tcard.dirt{right:var(--agm-vao)}
+/* #1117-desenho-revisao-28: ver a regra e o mural */
+@container agm-mapa (max-width:659px){#conteudo[data-ag-margem="mapa"] .agm .ferr{right:var(--agm-vao);flex-wrap:wrap}}
+/* abaixo de 400 px o Período inteiro (367) passaria da borda do mapa: Hoje e Dia/Semana/Mês ficam com 8 de respiro (antes 10) */
+@container agm-mapa (max-width:399px){#conteudo[data-ag-margem="mapa"] .agm .agm-per .t-bt,#conteudo[data-ag-margem="mapa"] .agm .agm-per .seg button{padding:0 var(--md-sys-space-8)}}
+/* #1123-discovery-41: ver a regra e o mural */
+@container agm-mapa (max-width:379px){
+  #conteudo[data-ag-margem="mapa"] .agm .agm-per{flex-wrap:wrap;height:auto;row-gap:var(--md-sys-space-4);padding-bottom:var(--md-sys-space-4)}
+  #conteudo[data-ag-margem="mapa"] .agm .agm-per .seg{margin-left:var(--md-sys-space-4)}
+  #conteudo[data-ag-margem="mapa"] .agm .dir{top:calc(var(--agm-vao) + 74px)}
+}
+/* 25/11 MIG-CRIAR (volta da Revisão W): (inteiro em dd01c11fe) */
+#cr-aba ~ #acx-camada{position:relative;z-index:9050}
+/* 27/11 END-INC-CAL: OS com endereço inconsistente, crítica. (inteiro em dd01c11fe) */
+.agc [data-tk][data-end-inc]{box-shadow:inset 0 0 0 2px var(--risco-texto)}
+/* #1128-revisao-w2-2: ver a regra e o mural */
+.lec-it.crit .ap-p:not([data-ds-zona]){color:var(--risco-texto)}
+.lec-it .mt-et{display:inline-block;align-self:flex-start;height:16px;line-height:16px;padding:0 var(--md-sys-space-8);border-radius:var(--md-sys-shape-corner-extra-small);background:var(--risco-texto);color:var(--texto-sobre-acao);font-size:var(--texto-tamanho-11)}
+/* #1128-discovery-17: ver a regra e o mural */
+/* #1127-discovery-36: ver a regra e o mural */
+/* #1113-discovery-17: ver a regra e o mural */
+:is(.agm,.agc,.agl-per) .agm-per{display:inline-flex;align-items:center;gap:4px;height:36px;padding:3px;background:var(--fundo-superficie);border:1px solid var(--borda-linha);border-radius:10px;box-shadow:var(--sombra-1)}
+:is(.agm,.agc,.agl-per) .agm-per .t-bt{font-family:inherit;border:0;box-shadow:none;height:28px;padding:0 11px;border-radius:7px;font-size:13px;font-weight:500;color:var(--texto-secundario);background:transparent;cursor:pointer;transition:background-color .14s,color .14s}
+:is(.agm,.agc,.agl-per) .agm-per .t-bi{width:28px;height:28px;border:0;background:transparent;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;color:var(--texto-secundario);box-shadow:none;flex:none;cursor:pointer;transition:background-color .14s,color .14s}
+:is(.agm,.agc,.agl-per) .agm-per .t-bi:hover,:is(.agm,.agc,.agl-per) .agm-per .t-bt:hover{background:var(--fundo-sutil);color:var(--texto-principal)}
+:is(.agm,.agc,.agl-per) .agm-per-rot{font-size:13px;font-weight:600;white-space:nowrap;min-width:84px;text-align:center;font-variant-numeric:tabular-nums}
+:is(.agm,.agc,.agl-per) .agm-per .seg{display:inline-flex;align-items:center;gap:2px;padding:2px;border:0;border-radius:7px;overflow:hidden;background:var(--fundo-faixa);margin-left:4px}
+:is(.agm,.agc,.agl-per) .agm-per .seg button{font-family:inherit;border:0;background:transparent;height:24px;padding:0 10px;border-radius:5px;font-weight:500;font-size:12.5px;color:var(--texto-secundario);cursor:pointer;transition:background-color .14s,color .14s,box-shadow .14s}
+:is(.agm,.agc,.agl-per) .agm-per .seg button:hover{color:var(--texto-principal)}
+:is(.agm,.agc,.agl-per) .agm-per .seg button.on{background:var(--fundo-superficie);color:var(--acao-primaria);font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+/* «Hoje» marcado quando o período inclui hoje */
+:is(.agm,.agc,.agl-per) .agm-per .t-bt.on{background:var(--fundo-selecionado);color:var(--acao-primaria);font-weight:600}
+:is(.agm,.agc,.agl-per) .agm-per button.agm-per-rot{font-family:inherit;color:var(--texto-principal);border:0;background:transparent;height:28px;padding:0 10px;border-radius:7px;cursor:pointer;transition:background-color .14s}
+:is(.agm,.agc,.agl-per) .agm-per button.agm-per-rot:hover{background:var(--fundo-sutil)}
+/* 20/11 (Desenho A, devolução C3 da revisão, foto da Hoje a 1280): (inteiro em dd01c11fe) */
+:is(.agm,.agc,.agl-per) .agm-per .agm-per-rot{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(.agm,.agc,.agl-per) .agm-per .agm-per-rot>svg{display:inline-block!important;vertical-align:middle;margin:0 var(--md-sys-space-4) 0 0}
+/* #1113-discovery-31: ver a regra e o mural */
+.agm-per-w{display:contents}
+.agc .ctl .agm-per,.agm > .ctl .agm-per{box-shadow:none}
+/* a faixa da página com o Período (FaixaPagina, componentes/o-que-ver.js): o lugar no alto das telas de área e da Lista da Agenda */
+.agl-per{display:flex;align-items:center;margin:0 0 var(--md-sys-space-8)}
+.agl-per .agm-per{box-shadow:none}
+
+/* ===== 03/12 · Varredura da Agenda (PM do Service), parte Mapa. Só tokens do DS; nenhuma cor, medida ou fonte nova ===== */
+/* MAP-06: «Tela cheia» é botão só de ícone, em cima do zoom (era um botão com texto no canto de cima, 20 px por baixo do «O que ver» (inteiro em dd01c11fe) */
+.agm .dir,#conteudo[data-ag-margem="mapa"] .agm .dir{top:auto;right:var(--agm-vao,12px);bottom:calc(var(--agm-vao,12px) + 90px);z-index:4}
+.agm .dir .t-bi{width:40px;height:40px;border:1px solid var(--borda-linha);border-radius:10px;background:var(--fundo-superficie);box-shadow:var(--sombra-2);display:inline-flex;align-items:center;justify-content:center;color:var(--texto-principal);cursor:pointer}
+.agm .dir .t-bi:hover{background:var(--fundo-faixa)}
+.agm .agm-tcard[data-tc-canto="baixo-dir"]:not([hidden])~.dir{right:360px}
+/* MAP-02: o selo do dia (histórico ou planejado), ao lado do período, na mesma altura dos botões da barra */
+.agm .agm-selo{height:32px;display:inline-flex;align-items:center;padding:0 var(--md-sys-space-12);border:1px solid var(--borda-sutil);border-radius:var(--canto-botao);background:var(--fundo-selecionado);box-shadow:var(--sombra-1);font-size:var(--md-sys-typescale-body-small-size);font-weight:600;white-space:nowrap}
+.agm .agm-selo[hidden]{display:none}
+/* MAP-08: o mapa arrasta */
+.agm .mapa{cursor:grab;touch-action:none}
+.agm .mapa.arrastando,.agm .mapa.arrastando .pin{cursor:grabbing}
+/* MAP-04: «Abrir» e ⋮ do card da OS são botões; o menu de reserva do ⋮ abre para cima, dentro do card */
+.agm .cf-r{position:relative}
+.agm .cf button.cf-k{border:0;cursor:pointer;color:inherit;flex:none}
+.agm .cf button.cf-k:hover{background:var(--fundo-faixa)}
+.agm .cf .cf-menu{left:auto;right:0;bottom:40px}
+/* MAP-01 e MAP-05: a linha do tempo da rota no card compacto: hora e situação, reproduzir, velocidade, o controle de minuto em minuto e os marcos */
+.agm .tc-tl{margin:0 var(--md-sys-space-16) var(--md-sys-space-8);display:grid;gap:var(--md-sys-space-4)}
+.agm .tc-tl-cab{display:flex;align-items:center;gap:var(--md-sys-space-8)}
+.agm .tc-tl-cab label{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.agm .tc-tl output{font-size:var(--md-sys-typescale-body-large-size);line-height:20px;font-weight:600}
+.agm .tc-tl .tc-rota{flex:none}
+.agm .tc-tl .tc-vel{min-width:40px;justify-content:center;padding:0 var(--md-sys-space-8)}
+.agm .tc-tl-sit{margin:0;font-size:var(--md-sys-typescale-body-small-size);line-height:16px;color:var(--texto-secundario);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agm .tc-tl-mcs{position:relative;height:16px;margin:0 var(--md-sys-space-8)}
+.agm .tc-mc{position:absolute;top:0;height:16px;min-width:8px;padding:0;border:0;background:transparent;cursor:pointer}
+.agm .tc-mc i{display:block;height:6px;margin-top:5px;border-radius:var(--md-sys-shape-corner-extra-small,4px);background:var(--acao-primaria);opacity:.45}
+.agm .tc-mc-pausa i{background:var(--texto-secundario)}
+.agm .tc-mc-semgps i{background:transparent;border:1px dashed var(--texto-secundario);height:4px;opacity:1}
+.agm .tc-mc.on i,.agm .tc-mc:hover i{opacity:1}
+.agm .tc-mc:focus-visible{outline:2px solid var(--acao-primaria);outline-offset:1px}
+.agm .tc-h.tc-h-so{border-top:0;padding-top:0}
+.agm .tc-h.tc-h-so .tc-link{margin-top:0}
+.agm .rt-min{cursor:pointer}
+/* MAP-01 (1366): o card do técnico não rola por inteiro; com «Ver mais», quem rola é só a lista do Detalhe do dia, que ocupa a altura que sobra */
+.agm .agm-tcard:not([hidden]){display:flex;flex-direction:column;overflow:hidden}
+.agm .agm-tcard>*{flex:none}
+.agm .agm-tcard>.tc-h:not(.tc-h-so){flex:0 1 auto;min-height:96px;display:flex;flex-direction:column}
+.agm .agm-tcard>.tc-h>*{flex:none}
+.agm .agm-tcard>.tc-h>.ldt-rola{flex:0 1 auto;min-height:40px}
+/* MAP-17 (parte do card): o nome do técnico quebra em duas linhas em vez de cortar («Carlos Mend…» com «Ocultar rota») */
+.agm .tc-n b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+/* MAP-23: o card da OS (e o do A planejar) sobre o mapa deixa livre a coluna do zoom e da tela cheia; (inteiro em dd01c11fe) */
+.agm .pop{max-width:calc(100% - 32px - 62px)}
+/* o marco curto da linha do tempo (pausa de 7 min = 12 px) tem área de clique de pelo menos 24x24 */
+.agm .tc-mc::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,24px);height:24px;transform:translate(-50%,-50%)}
+
+/* 04/12 (varredura da Agenda, HOJ-08; (inteiro em dd01c11fe) */
+.per-dlg[data-per-uni="dia"] .per-mes button:hover:not([aria-pressed="true"]),.per-dlg[data-per-uni="semana"] .per-sem:hover>button:not([aria-pressed="true"]),.per-dlg[data-per-uni="mes"] .per-mes:hover button:not([aria-pressed="true"]){background:var(--fundo-faixa)!important}
+
+/* #1116-discovery-91: ver a regra e o mural */
+.agc .sg2{min-width:700px}
+.agc .agora{border-left-color:var(--borda-foco)}
+.agc [data-tk]:focus-visible{outline:2px solid var(--borda-foco);outline-offset:-2px}
+.agc .mg-c.alvo{background:var(--fundo-selecionado);box-shadow:inset 0 0 0 2px var(--borda-foco)}
+.agc .vgh{padding:3px var(--md-sys-space-2);text-align:center;white-space:nowrap;overflow:hidden}
+.agc .trilho{overflow-x:clip}
+.agc .tk{flex-direction:column;align-items:stretch;gap:0}
+.agc .tk .sep{display:none}
+.agc .tr-fora{box-sizing:border-box}
+.agc .quem .foto.ini{font-size:var(--md-sys-typescale-label-small-size);font-weight:700}
+@media (max-width:1500px){
+  /* 04/12 (retomada): o cliente em até duas linhas custa altura: (inteiro em dd01c11fe) */
+  .agc .tk span{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
+  .agc .bl{flex-direction:column;align-items:stretch;justify-content:center;gap:0;line-height:13px;padding:0 var(--md-sys-space-4) 0 var(--md-sys-space-8)}
+  .agc .ln-t i{display:none}
+  /* 04/12 (retomada, CAL-09): (inteiro em dd01c11fe) */
+  .agc .sg2-c .vg{padding-left:var(--md-sys-space-4);padding-right:var(--md-sys-space-4);white-space:nowrap}
+  .agc .tk{padding-right:var(--md-sys-space-4)}
+  .agc .tk b{white-space:normal}
+}
+/* 06/12 (telas da Agenda × regras, medida visual a 1366 × 768): (inteiro em dd01c11fe) */
+.agc .vgh{padding-left:0;padding-right:0}
+/* 06/12 (idem, divergência 6): (inteiro em dd01c11fe) */
+#conteudo[data-ag-margem="mapa"] .agm .ferr{flex-wrap:wrap;max-width:calc(100% - 2 * var(--agm-vao))}
+/* SVC-1216-205: ver a regra */
+.agc .bl,.agc .vgh{z-index:3}
+/* SVC-1216-208, SVC-1216-228, SVC-1216-367: ver a regra */
+.cr-ag-pre .l>span{font-size:var(--md-sys-typescale-body-small-size);font-weight:400;letter-spacing:0;text-transform:none;color:var(--texto-secundario)}
+/* ===== 18/12 (onda de redesenho da Agenda, PM do Service; (inteiro em dd01c11fe) */
+/* 1. SVC-1216-400: ver a regra */
+#conteudo[data-ag-margem="lista"] > .r122l[data-r122-linha="hoje"]{gap:0;background:var(--fundo-superficie);border:1px solid var(--borda-linha);border-radius:var(--canto-card);overflow:hidden}
+#conteudo[data-ag-margem="lista"] > .r122l[data-r122-linha="hoje"] > .r122k{padding:var(--espaco-16) var(--espaco-16) var(--espaco-12);background:transparent;box-shadow:none}
+#conteudo[data-ag-margem="lista"] > .r122l[data-r122-linha="hoje"] > .r122k + .r122k{box-shadow:inset 1px 0 0 var(--borda-linha)}
+#conteudo[data-ag-margem="lista"] > .r122l[data-r122-linha="hoje"] > .r122k:hover{background:var(--card-hover)}
+#conteudo[data-ag-margem="lista"] > .r122l[data-r122-linha="hoje"] > .r122k[aria-pressed="true"]{background:var(--fundo-selecionado)}
+#conteudo[data-ag-margem="lista"] > .r122l[data-r122-linha="hoje"] .r122-rot,.agc .eqp{font-size:var(--texto-tamanho-13);line-height:20px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--texto-principal)}
+#conteudo[data-ag-margem="lista"] > .r122l[data-r122-linha="hoje"] .r122k.crit .r122-rot{color:var(--r-risco)}
+/* 2. SVC-1216-401: ver a regra */
+#conteudo[data-ag-margem="lista"] > .mt-barra{margin-bottom:0;padding:var(--espaco-12) var(--espaco-16);background:var(--fundo-superficie);border:1px solid var(--borda-linha);border-bottom:0;border-radius:var(--canto-card) var(--canto-card) 0 0}
+#conteudo[data-ag-margem="lista"] > .mt-lista{gap:0;background:var(--fundo-superficie);border:1px solid var(--borda-linha);border-top:0;border-radius:0 0 var(--canto-card) var(--canto-card);padding:0 0 var(--espaco-8)}
+#conteudo[data-ag-margem="lista"] > .mt-lista > .mt-linha > article[data-ds-estado="fechado"]{border:0;border-top:1px solid var(--borda-linha);border-radius:0;box-shadow:none;background:transparent}
+#conteudo[data-ag-margem="lista"] > .mt-lista > .mt-linha > article[data-ds-estado="fechado"]:hover{background:var(--card-hover)}
+#conteudo[data-ag-margem="lista"] > .mt-lista > .mt-linha > article[data-ds-estado="aberto"]{margin:var(--espaco-8) 0}
+#conteudo[data-ag-margem="lista"] > #acx-lote{margin:0;border-radius:0;border-left:1px solid var(--texto-principal);border-right:1px solid var(--texto-principal)}
+#conteudo[data-ag-margem="lista"] > #acx-pop{width:100% !important;max-width:none !important;margin:0 !important;background:var(--fundo-superficie);border:1px solid var(--borda-linha);border-top:0;border-bottom:0;box-sizing:border-box}
+/* 3. SVC-1216-402: ver a regra */
+#conteudo[data-ag-margem="lista"] > .mt-lista > .mt-agrg{margin:0;border-top:1px solid var(--borda-linha);background:var(--fundo-sutil)}
+#conteudo[data-ag-margem="lista"] > .mt-lista > .mt-agrg > .pl-grupo{height:auto;min-height:var(--altura-40);padding:var(--espaco-8) var(--espaco-16);border:0}
+#conteudo[data-ag-margem="lista"] > .mt-lista > .mt-agrg .pl-gn{font-size:var(--texto-tamanho-14);line-height:20px;font-weight:600;color:var(--texto-principal)}
+#conteudo[data-ag-margem="lista"] > .mt-lista > .mt-agrg:first-child,#conteudo[data-ag-margem="lista"] > .mt-lista > .mt-agrg + .mt-linha > article[data-ds-estado="fechado"]{border-top:0}
+/* 4. SVC-1216-403: ver a regra */
+/* 5. SVC-1216-405: ver a regra */
+#conteudo[data-ag-margem="lista"] .ds-lote-menu[data-lote-painel-de]{padding:var(--espaco-12) var(--espaco-12) var(--espaco-12);gap:var(--espaco-8)}
+#conteudo[data-ag-margem="lista"] .ds-lote-menu[data-lote-painel-de] > button[data-lote-painelok]{justify-content:center;margin-top:var(--espaco-4);border-radius:var(--canto-botao);background:var(--acao-primaria);color:var(--texto-sobre-acao);font-weight:600}
+#conteudo[data-ag-margem="lista"] .ds-lote-menu[data-lote-painel-de] > button[data-lote-painelok]:hover,#conteudo[data-ag-margem="lista"] .ds-lote-menu[data-lote-painel-de] > button[data-lote-painelok]:focus-visible{background:var(--acao-primaria-hover)}
+/* SVC-1216-642: ver a regra */
+.agc .sg2-c.fj,.agc .mg-c.fj{background-image:repeating-linear-gradient(135deg,transparent 0 5px,var(--borda-linha) 5px 6px)}
+.agc .tr-sj{position:absolute;inset:0;display:flex;align-items:center;padding-left:var(--md-sys-space-12);background:repeating-linear-gradient(135deg,transparent 0 5px,var(--borda-linha) 5px 6px);pointer-events:none}
+.agc .tr-sj span{font-size:var(--md-sys-typescale-body-small-size);font-weight:600;color:var(--texto-secundario);background:var(--fundo-superficie);padding:0 var(--md-sys-space-4);border-radius:4px}
+/* SVC-1216-643: ver a regra */
+.agc [data-tk][data-arr-os]{cursor:grab}
+.agc [data-tk].arr{opacity:.45}
+/* ===== Padrão v2 do Service, frente D (18/12): Calendário e Mapa. Só tokens do DS; nenhuma ação, campo ou informação sai ===== */
+/* SVC-1216-760: ver a regra e o mural */
+.agc .vg{opacity:0;transition:opacity .12s}
+.agc .sg2-c:hover .vg,.agc .sg2-c:focus-within .vg,.agc .ln:hover .vg,.agc .ln:focus-within .vg,.agc .vg:focus-visible{opacity:1}
+@media (hover:none){.agc .vg{opacity:1}}
+/* SVC-1216-761: ver a regra e o mural */
+.agc .sg2-n{justify-content:flex-start}
+.agc .sg2-n>.quem,.agc .ln:not(.cab)>.quem{align-items:flex-start;padding-top:var(--md-sys-space-12)}
+.agc.agc-tenc .sg2-n>.quem,.agc.agc-tenc .ln:not(.cab)>.quem{padding-top:var(--md-sys-space-12)}
+/* 18/12 (padrão v2, item 23): os espaços do Calendário e do Mapa na escala do DS (2/4/8/12/16/24/32; eram 3, 5, 6, 7 e 9 px). Conserto pelo guardião, sem regra nova */
+.agc .sg2-c{gap:var(--md-sys-space-4)}
+.agc .tk{padding-top:var(--md-sys-space-4);padding-bottom:var(--md-sys-space-4);padding-left:var(--md-sys-space-8)}
+.agc .vg{padding-top:var(--md-sys-space-4);padding-bottom:var(--md-sys-space-4)}
+.agc .bl,.agc .ln-t{padding-left:var(--md-sys-space-8)}
+.agc .ln-t{gap:var(--md-sys-space-4)}
+.agc .mg-n{padding-top:var(--md-sys-space-4);padding-bottom:var(--md-sys-space-4)}
+.agc .cont,.agm .t-bt .cont,.ap-n,.ltec-n2,:is(.agm,.agc) .stec-n{padding-left:var(--md-sys-space-8);padding-right:var(--md-sys-space-8)}
+:is(.agm,.agc,.agl-per) .agm-per .t-bi,.agm .dir .t-bi,.agm .agm-zoom button{padding:0}
+/* SVC-1216-763: ver a regra e o mural */
+.agm[data-agv-faixa]{gap:var(--md-sys-space-16)}
+.agm > .agv-faixa{min-height:32px}
+.agm > .agv-faixa > .ferr,#conteudo .agm > .agv-faixa > .ferr{position:static;flex:1;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:var(--md-sys-space-8);max-width:none;pointer-events:auto}
+.agm > .agv-faixa #agm-bt-oqv{margin-left:auto}
+.agm > .agv-faixa .ferr .t-bt,.agm > .agv-faixa .ferr .t-bi,.agm > .agv-faixa .agm-per{box-shadow:none}
+/* 18/12 (padrão v2, validação visual: (inteiro em dd01c11fe) */
+.agc .tk span{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
+/* 18/12 (padrão v2, validação visual: (inteiro em dd01c11fe) */
+.agl-per .agm-per :is(.t-bt:not(.on),.t-bi,.seg button:not(.on)){color:var(--texto-secundario)}

@@ -1,0 +1,132 @@
+{
+ "id": "config-orcamento",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Sua operação"
+ ],
+ "fonte": "v142: Ajustes › Configurações › Comercial › Orçamento (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Sua operação",
+  "item": "Orçamento",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "Custos",
+    "n": "3",
+    "tela": "config-custos"
+   },
+   {
+    "t": "Orçamento",
+    "n": "13",
+    "tela": "config-orcamento"
+   },
+   {
+    "t": "Contrato",
+    "n": "8",
+    "tela": "config-contrato"
+   }
+  ],
+  "topo": [],
+  "tipo": "config",
+  "de": "ajustes.config.orcamento",
+  "vai": {
+   "Etapas do orçamento ›": "ajustes-cadastro"
+  },
+  "avisoChave": [
+   "Visita técnica antes de orçar"
+  ],
+  "editar": {
+   "Validade do orçamento": {
+    "tipo": "valor",
+    "un": "dias",
+    "padrao": "30"
+   },
+   "Avisar orçamento a expirar": {
+    "tipo": "valor",
+    "un": "dias antes · sugestão",
+    "padrao": "3"
+   },
+   "Recusado sai da lista": {
+    "tipo": "valor",
+    "un": "dias · ou escreva Nunca",
+    "padrao": "30"
+   },
+   "Abrir orçamentos em": {
+    "tipo": "escolha",
+    "opcoes": [
+     "Lista",
+     "Kanban"
+    ],
+    "padrao": "Lista"
+   },
+   "Código do orçamento": {
+    "tipo": "codigoOrc"
+   },
+   "Etapa do orçamento aprovado": {
+    "tipo": "escolha",
+    "opcoes": [
+     "Não muda",
+     "Abertos",
+     "Aprovados",
+     "Vendidos",
+     "Entregues",
+     "Cancelados"
+    ],
+    "padrao": "Não muda"
+   },
+   "Etapa do orçamento recusado": {
+    "tipo": "escolha",
+    "opcoes": [
+     "Não muda",
+     "Abertos",
+     "Aprovados",
+     "Vendidos",
+     "Entregues",
+     "Cancelados"
+    ],
+    "padrao": "Não muda"
+   }
+  },
+  "visao": {
+   "tela": "orcamentos",
+   "t": "Abrir orçamentos em",
+   "txt": "Sua visão: vale só para você. O resto desta configuração vale para a conta toda.",
+   "usado": "usado em Comercial › Orçamentos",
+   "o": "só para você",
+   "depoisDe": "Recusado sai da lista",
+   "nota": "MIG-LISTA-6 (06/12): a linha da v142 (OR-015, «Sua visão · Abrir orçamentos em»), posta pelo motor (07-operacao, opvVisao) sem dado; grava no LembraTela «ver:orcamentos»."
+  },
+  "secoes": [
+   {
+    "t": "Prazos do orçamento",
+    "linhas": [
+     "Validade do orçamento",
+     "Bloquear a aprovação depois de expirar",
+     "Aprovação pelo cliente no link",
+     "Etapa do orçamento aprovado",
+     "Etapa do orçamento recusado",
+     "Avisar orçamento a expirar",
+     "Recusado sai da lista"
+    ]
+   },
+   {
+    "t": "Regras do orçamento",
+    "linhas": [
+     "Visita técnica antes de orçar",
+     "Configurações do orçamento",
+     "Status, recusa e aprovação do orçamento",
+     "Etapas e quadro (kanban) do orçamento, da OS e do ticket",
+     "Catálogo auxiliar",
+     "Código no seu sistema",
+     "Código do orçamento",
+     "Casas no valor unitário",
+     "Abrir orçamentos em"
+    ]
+   }
+  ]
+ }
+}

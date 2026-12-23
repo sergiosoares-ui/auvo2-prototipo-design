@@ -1,0 +1,163 @@
+{
+ "id": "orcamentos",
+ "titulo": "Comercial",
+ "item": "Orçamentos",
+ "menu": [
+  "Comercial",
+  "Orçamentos"
+ ],
+ "modo": "Lista",
+ "verModo": {
+  "opcoes": [
+   "Lista",
+   "Kanban"
+  ],
+  "colunas": [
+   "Em Andamento",
+   "Enviado",
+   "Aprovado",
+   "Expirado",
+   "Recusado"
+  ],
+  "icones": {"Recusado": "com-recusado"},
+  "arrastar": false,
+  "vazio": "Nenhum orçamento",
+  "nota": "MIG-LISTA-6 (06/12; Maestro W, #1206-maestro-w-24): Ver como Lista ou Kanban, o mesmo modo e o mesmo nome do Atendimento (quadro-01), no Quadro por status do DS (KANBAN-DS, quadro-02 a -10). Uma coluna por status, na ordem dos status da tela e Recusado no fim (quadro-07). Sem arrastar (a v142 não arrastava: o card só abre); o clique no card volta à Lista com ele aberto (MIG-LISTA-030). O modo inicial é a preferência «Abrir orçamentos em» (Configurações › Orçamento), de cada pessoa, no LembraTela «ver:orcamentos»."
+ },
+ "nota": "Igual à v142 (Comercial › Orçamentos). Dados em dados.json › comercial.orcamentos, na ordem da lista da v142.",
+ "barra": {
+  "busca": "Buscar orçamento, contrato ou cliente",
+  "periodo": "Todo o período",
+  "periodoTexto": "Período"
+ },
+ "fontes": [
+  {
+   "tipo": "orcamento",
+   "de": "comercial.orcamentos"
+  }
+ ],
+ "tipos": {
+  "orcamento": {
+   "porItem": true,
+   "objeto": "Orçamento",
+   "status": "{st}",
+   "cor": "{cor}",
+   "icone": "{icone}",
+   "grade": "44px 96px minmax(0px,1fr) 224px 112px 36px 16px",
+   "titulo": "{titulo}",
+   "dica": "Orçamento {id} · {titulo}",
+   "sub": [
+    {
+     "texto": "{pre}"
+    },
+    {
+     "texto": "{cli}",
+     "link": true
+    }
+   ],
+   "celulas": [
+    {
+     "v": "{resp}",
+     "r": "Responsável",
+     "w": 96,
+     "tipo": "pessoa"
+    },
+    {
+     "v": "{solic}",
+     "r": "Solicitado em",
+     "w": 112,
+     "tipo": "data",
+     "se": {
+      "solic": {
+       "vazio": false
+      }
+     }
+    }
+   ],
+   "principal": "Abrir",
+   "mais": [
+    {
+     "t": "Reenviar",
+     "se": {
+      "st": "Expirado"
+     }
+    },
+    {
+     "t": "Enviar",
+     "se": {
+      "enviar": true
+     }
+    },
+    "Duplicar",
+    "Criar tarefa",
+    "Editar",
+    {
+     "t": "Comprar peças ↗",
+     "se": {
+      "pecas": true
+     }
+    },
+    "Adicionar lembrete",
+    "-",
+    "Excluir"
+   ],
+   "aberto": {
+    "de": "ab"
+   }
+  }
+ },
+ "indicadores": {
+  "estilo": "status",
+  "valor": "ab.curtos.0.0",
+  "uni": [
+   "orçamento",
+   "orçamentos"
+  ],
+  "todas": {
+   "rotulo": "Todos"
+  },
+  "itens": [
+   {
+    "rotulo": "Em andamento",
+    "onde": {
+     "st": "Em Andamento"
+    },
+    "cor": "#1D4ED8",
+    "icone": "com-ind-em-andamento"
+   },
+   {
+    "rotulo": "Enviado",
+    "onde": {
+     "st": "Enviado"
+    },
+    "cor": "#027AB8",
+    "icone": "com-ind-enviado"
+   },
+   {
+    "rotulo": "Aprovado",
+    "onde": {
+     "st": "Aprovado"
+    },
+    "cor": "#15803D",
+    "icone": "com-ind-aprovado"
+   },
+   {
+    "rotulo": "Expirado",
+    "onde": {
+     "st": "Expirado"
+    },
+    "cor": "#B91C1C",
+    "crit": true,
+    "icone": "com-ind-expirado"
+   },
+   {
+    "rotulo": "Recusado",
+    "onde": {
+     "st": "Recusado"
+    },
+    "cor": "#60606C",
+    "icone": "com-recusado"
+   }
+  ]
+ }
+}

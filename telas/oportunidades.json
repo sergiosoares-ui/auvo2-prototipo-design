@@ -1,0 +1,79 @@
+{
+ "id": "oportunidades",
+ "titulo": "Comercial",
+ "uni": ["oportunidade", "oportunidades"],
+ "item": "Oportunidades",
+ "menu": [
+  "Comercial",
+  "Oportunidades"
+ ],
+ "nota": "Igual à v142 (Comercial › Oportunidades): sem linha de indicadores. Dados em dados.json › comercial.oportunidades.",
+ "barra": {
+  "busca": "Buscar serviço ou cliente",
+  "periodo": "Todo o período",
+  "periodoTexto": "Período"
+ },
+ "fontes": [
+  {
+   "tipo": "oportunidade",
+   "de": "comercial.oportunidades"
+  }
+ ],
+ "tipos": {
+  "oportunidade": {
+   "porItem": true,
+   "objeto": "Oportunidade",
+   "status": "{st}",
+   "cor": "{cor}",
+   "icone": "{icone}",
+   "grade": "44px 152px minmax(0px,1fr) 224px 112px 36px 16px",
+   "titulo": "{titulo}",
+   "dica": "{titulo}",
+   "sub": [
+    {
+     "texto": "{cli}",
+     "link": true
+    }
+   ],
+   "celulas": [
+    {
+     "v": "{prazo.0}",
+     "r": [
+      {
+       "se": {
+        "prazo.1": "Passou do ciclo há"
+       },
+       "v": "Passou do ciclo há"
+      },
+      {
+       "se": {
+        "prazo.1": "Vence em"
+       },
+       "v": "Vence em"
+      }
+     ],
+     "w": 112,
+     "tipo": "data"
+    },
+    {
+     "v": "{ultimo}",
+     "r": "Último serviço",
+     "w": 96,
+     "tipo": "data"
+    }
+   ],
+   "principal": "Abrir",
+   "mais": [
+    "Dispensar",
+    "Editar",
+    "Adicionar lembrete",
+    "-",
+    "Excluir"
+   ],
+   "aberto": {
+    "de": "ab"
+   }
+  }
+ },
+ "filtrosDado": {"Status":{"de":"st","dinamico":true}}
+}

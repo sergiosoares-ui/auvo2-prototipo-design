@@ -1,0 +1,157 @@
+{
+ "id": "detalhe-orcamento",
+ "objeto": "Orçamento",
+ "infoFalta": [
+  {
+   "_fonte": "02/12 INFO-FALTA (pedido 183020; #1201-discovery-18: infofalta-2 sem resposta, vale a proposta A, «O número aparece com o «?» ao lado, e a caixa diz «Calculado com o custo padrão da Auvo; configure o seu em Configurações › Custos»»). Lido pelo motor (11-detalhe, detFaltaAplica); a caixa é o Tooltip rico do DS (329:6496). A margem da OS finalizada fica fora até a fórmula (#1127-maestro-w-12)",
+   "bloco": "^Custeio e margem",
+   "alvos": {
+    "Horas": [
+     "Custo da hora do técnico"
+    ],
+    "Km": [
+     "Custo por km de deslocamento"
+    ],
+    "Margem": [
+     "Custo da hora do técnico",
+     "Custo por km de deslocamento"
+    ]
+   },
+   "config": "custos",
+   "origem": "Padrão Auvo",
+   "titulo": "Calculado com o custo padrão da Auvo",
+   "tipo": "Configuração",
+   "ir": "Configurar em Configurações › Custos",
+   "h": "#config-custos?linha="
+  }
+ ],
+ "nome": "Orçamento {id} · {titulo}",
+ "buscaEm": [
+  "orcamentos"
+ ],
+ "cartao": {
+  "grade": "44px 120px 0px minmax(0,1fr) 224px"
+ },
+ "abas": [
+  "Resumo",
+  "Itens",
+  "Ordens de Serviço (OS)",
+  "Anexos",
+  "Atividades"
+ ],
+ "resumo": {
+  "principal": [
+   {
+    "tipo": "vinculos",
+    "itens": [
+     {
+      "r": "Cliente",
+      "v": "{cli}"
+     }
+    ]
+   },
+   {
+    "tipo": "campos",
+    "titulo": "Cadastro do orçamento",
+    "colunas": 3,
+    "campos": [
+     {
+      "r": "Cliente",
+      "v": "{cli}"
+     },
+     {
+      "r": "Título",
+      "v": "{titulo}",
+      "larg": 2
+     },
+     {
+      "r": "Responsável",
+      "v": "{resp}"
+     },
+     {
+      "r": "Data da solicitação",
+      "v": "{solic}"
+     },
+     {
+      "r": "Status",
+      "v": "{_status}"
+     },
+     {
+      "r": "Descrição",
+      "v": "{ab.secoes.1.2}",
+      "larg": 3
+     }
+    ]
+   }
+  ],
+  "apoio": [
+   {
+    "tipo": "pares",
+    "titulo": "Situação e números",
+    "itens": [
+     {
+      "r": "Código",
+      "v": "{id}"
+     }
+    ],
+    "de": "ab.curtos",
+    "inv": true
+   },
+   {
+    "tipo": "contato",
+    "titulo": "Contato",
+    "r": "{cli|de:detalhe.contatos:0}",
+    "v": "{cli|de:detalhe.contatos:1}"
+   },
+   {
+    "tipo": "atividades",
+    "titulo": "Últimas atividades",
+    "link": "Ver todas as atividades",
+    "itens": [
+     {
+      "t": "{ultima|tira: · .*$}",
+      "quem": "{ultima|tira:^[^·]*· }",
+      "se": {
+       "ultima": {
+        "vazio": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "conteudo": {
+  "Itens": [
+   {
+    "tipo": "lista",
+    "titulo": "Itens",
+    "botao": "+ Adicionar item",
+    "itens": []
+   }
+  ],
+  "Ordens de Serviço (OS)": [
+   {
+    "tipo": "lista",
+    "titulo": "Ordens de Serviço (OS)",
+    "botao": "+ Nova OS",
+    "itens": []
+   }
+  ],
+  "Anexos": [
+   {
+    "tipo": "lista",
+    "titulo": "Anexos",
+    "botao": "+ Anexar arquivo",
+    "itens": []
+   }
+  ],
+  "Atividades": [
+   {
+    "tipo": "atividades",
+    "titulo": "Atividades",
+    "itens": []
+   }
+  ]
+ }
+}

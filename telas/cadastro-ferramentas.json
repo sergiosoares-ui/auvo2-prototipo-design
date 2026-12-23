@@ -1,0 +1,64 @@
+{
+ "id": "cadastro-ferramentas",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Sua empresa"
+ ],
+ "fonte": "v142: Ajustes › Cadastro › Sua empresa › Ferramentas (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Sua empresa",
+  "item": "Ferramentas",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "Dados da empresa",
+    "n": "1",
+    "tela": "cadastro-dados-da-empresa"
+   },
+   {
+    "t": "Assinatura da Auvo",
+    "n": "3",
+    "tela": "cadastro-assinatura-da-auvo"
+   },
+   {
+    "t": "Ferramentas",
+    "n": "4",
+    "tela": "cadastro-ferramentas"
+   }
+  ],
+  "topo": [
+   {
+    "t": "?",
+    "tipo": "ajuda"
+   },
+   {
+    "t": "+ Nova ferramenta",
+    "tipo": "pri"
+   },
+   {
+    "t": "⋮",
+    "tipo": "mais"
+   }
+  ],
+  "tipo": "lista",
+  "barra": {
+   "busca": "Buscar",
+   "filtros": true,
+   "ordenar": [
+    "Ordenar: padrão",
+    "Nome A–Z",
+    "Nome Z–A"
+   ]
+  },
+  "antes": [],
+  "criado": {"s": "{Patrimônio}", "d": ["{Com quem está}"]},
+  "de": "ajustes.cadastros.ferramentas",
+  "meio": [
+   "<div style=\"display: flex; align-items: center; gap: var(--md-sys-space-12); flex-wrap: wrap; background: var(--fundo-selecionado); border-radius: var(--md-sys-shape-corner-small); padding: var(--md-sys-space-8) var(--md-sys-space-12); font-size: var(--md-sys-typescale-body-medium-size); color: var(--texto-principal);\">\n              <span style=\"font-size: var(--md-sys-typescale-label-small-size); font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; color: var(--acao-primaria);\">Sugestão</span><span style=\"flex: 1 1 0%; min-width: 0px;\">3 categorias \"ferramenta\" no seu cadastro de produtos</span>\n              <button style=\"cursor: pointer; font-family: inherit; font-size: var(--md-sys-typescale-label-large-size); font-weight: 700; color: var(--acao-primaria); background: none; border: 0px; padding: 0px;\">Importar</button>\n            </div>"
+  ]
+ }
+}

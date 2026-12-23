@@ -1,0 +1,73 @@
+{
+ "id": "cadastro-questionarios",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Tarefas"
+ ],
+ "fonte": "v142: Ajustes › Cadastro › Tarefas › Questionários (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Tarefas",
+  "item": "Questionários",
+  "indice": "ajustes-cadastro",
+  "importa": "QU-003",
+  "abas": [
+   {
+    "t": "Tipos de tarefas",
+    "n": "8",
+    "tela": "cadastro-tipos-de-tarefas"
+   },
+   {
+    "t": "Questionários",
+    "n": "3",
+    "tela": "cadastro-questionarios"
+   },
+   {
+    "t": "Palavras-chave",
+    "n": "3",
+    "tela": "cadastro-palavras-chave"
+   },
+   {
+    "t": "Pesquisa de satisfação",
+    "n": "3",
+    "tela": "cadastro-pesquisa-de-satisfacao"
+   },
+   {
+    "t": "Motivos de pausa",
+    "n": "26",
+    "tela": "cadastro-motivos"
+   }
+  ],
+  "topo": [
+   {
+    "t": "?",
+    "tipo": "ajuda"
+   },
+   {
+    "t": "+ Novo ▾",
+    "tipo": "pri"
+   },
+   {
+    "t": "⋮",
+    "tipo": "mais"
+   }
+  ],
+  "tipo": "lista",
+  "barra": {
+   "busca": "Buscar",
+   "filtros": true,
+   "ordenar": [
+    "Ordenar: padrão",
+    "Nome A–Z",
+    "Nome Z–A"
+   ]
+  },
+  "antes": [],
+  "criado": {"Criar questionário técnico": {"em": "cadastro-questionarios", "s": "", "d": ["0 perguntas"]}, "Criar pesquisa de satisfação": {"em": "cadastro-pesquisa-de-satisfacao", "s": "", "d": ["0 respostas"]}},
+  "de": "ajustes.cadastros.questionarios",
+  "depois": []
+ }
+}

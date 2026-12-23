@@ -1,0 +1,214 @@
+{
+ "id": "cobrancas-recorrentes",
+ "titulo": "Financeiro",
+ "item": "Cobranças recorrentes",
+ "menu": [
+  "Financeiro",
+  "Cobranças recorrentes"
+ ],
+ "nota": "D-96 (09/12/2026, PM do Financeiro): o contrato da produção (cobrança recorrente de serviços com nota fiscal; Financeiro › Contratos, contratoLista.js e Index.cshtml) vira tela nova do Financeiro, com nome provisório «Cobranças recorrentes». O «Contratos» do Comercial fica como o discovery desenhou. Regras: contratos.feature e detalhe-contrato.feature, cenários @COM-2. Dados em dados.json › financeiro.cobrancasRecorrentes.",
+ "fontes": [
+  {
+   "tipo": "recorrente",
+   "de": "financeiro.cobrancasRecorrentes"
+  }
+ ],
+ "tipos": {
+  "recorrente": {
+   "porItem": true,
+   "objeto": "{obj}",
+   "status": "{st}",
+   "cor": "{cor}",
+   "icone": "{icone}",
+   "crit": "{crit}",
+   "grade": "44px 152px minmax(0px,1fr) 464px 112px 36px 16px",
+   "titulo": "{titulo}",
+   "dica": "Cobrança recorrente {id} · {titulo}",
+   "sub": [
+    {
+     "texto": "{pre}"
+    },
+    {
+     "texto": "{cli}",
+     "link": true
+    }
+   ],
+   "celulas": [],
+   "principal": "Abrir",
+   "mais": [],
+   "de": {
+    "mais": "mais",
+    "celulas": "cels",
+    "aberto": "ab"
+   },
+   "aberto": {},
+   "etiquetas": "alertas",
+   "etiquetasNoId": true,
+   "etiquetaNeutra": true
+  }
+ },
+ "fin": {
+  "linha": {
+   "id": "cobrancas-recorrentes",
+   "blocos": [
+    {
+     "estilo": "anel",
+     "rotulo": "Todas",
+     "todas": true,
+     "n": 9,
+     "uni": "cobranças",
+     "per": "agora",
+     "rod": "6 ativas · 1 suspensa · 2 encerradas",
+     "dica": "Cobranças recorrentes por status: Ativo 6, Suspenso 1, Encerrado 2. Clique para ver todas.",
+     "anel": [
+      [
+       6,
+       "var(--status-verde)"
+      ],
+      [
+       1,
+       "var(--status-amarelo)"
+      ],
+      [
+       2,
+       "var(--texto-secundario)"
+      ]
+     ]
+    },
+    {
+     "estilo": "valor",
+     "rotulo": "Valor mensal",
+     "moeda": true,
+     "n": "19.050,00",
+     "rod": "Soma das cobranças não encerradas",
+     "dica": "Quanto as cobranças recorrentes ativas e suspensas cobram por mês. Uma cobrança trimestral de R$ 3.000,00 conta como R$ 1.000,00.",
+     "onde": {
+      "st": {
+       "em": [
+        "Ativo",
+        "Suspenso"
+       ]
+      }
+     }
+    },
+    {
+     "estilo": "barra",
+     "rotulo": "Inadimplentes",
+     "n": 2,
+     "uni": "cobranças",
+     "per": "agora",
+     "rodCrit": "R$ 10.400,00 por mês",
+     "crit": true,
+     "dica": "Cobranças com alguma parcela vencida e não recebida. Clique para ver só elas; de novo, para desfazer.",
+     "barra": [
+      [
+       2,
+       "var(--risco-texto)"
+      ],
+      [
+       7,
+       "var(--fundo-faixa)"
+      ]
+     ],
+     "onde": {
+      "sitFin": {
+       "em": [
+        "Inadimplente"
+       ]
+      }
+     }
+    },
+    {
+     "estilo": "barra",
+     "rotulo": "Com pendências",
+     "n": 2,
+     "uni": "cobranças",
+     "per": "agora",
+     "rodCrit": "3 pendências",
+     "crit": true,
+     "dica": "Cobranças com boleto, Pix ou nota fiscal que impedem a cobrança. Clique para ver só elas; de novo, para desfazer.",
+     "barra": [
+      [
+       2,
+       "var(--risco-texto)"
+      ],
+      [
+       7,
+       "var(--fundo-faixa)"
+      ]
+     ],
+     "onde": {
+      "pendN": {
+       "nao": 0
+      }
+     }
+    },
+    {
+     "estilo": "barra",
+     "rotulo": "Vigência terminando",
+     "n": 1,
+     "uni": "cobrança",
+     "per": "nos próximos 30 dias",
+     "rod": "sem decisão de renovar",
+     "dica": "Cobranças cuja vigência termina nos próximos 30 dias. Clique para ver só elas; de novo, para desfazer.",
+     "barra": [
+      [
+       1,
+       "var(--status-amarelo)"
+      ],
+      [
+       8,
+       "var(--fundo-faixa)"
+      ]
+     ],
+     "onde": {
+      "vigTerm": true
+     }
+    }
+   ]
+  },
+  "titulo": {
+   "texto": "Cobranças recorrentes"
+  },
+  "barra": {
+   "busca": "Buscar código, cliente ou CPF/CNPJ",
+   "agrupar": [
+    "Sem agrupar",
+    "Cliente",
+    "Status",
+    "Situação financeira"
+   ],
+   "ordenar": [
+    "Início da vigência (mais recente)",
+    "Início da vigência (mais antigo)",
+    "Código (menor primeiro)",
+    "Código (maior primeiro)",
+    "Cliente (A–Z)",
+    "Cliente (Z–A)",
+    "Valor (menor primeiro)",
+    "Valor (maior primeiro)",
+    "Situação financeira (A–Z)",
+    "Situação financeira (Z–A)",
+    "SLA (menor primeiro)",
+    "SLA (maior primeiro)",
+    "Fim da vigência (mais antigo)",
+    "Fim da vigência (mais recente)"
+   ],
+   "rotulos": true
+  },
+  "lote": {
+   "uni": [
+    "cobrança selecionada",
+    "cobranças selecionadas"
+   ],
+   "botoes": [
+    "Enviar cobrança por e-mail",
+    "Gerar nota fiscal",
+    "Gerar documentos de cobrança",
+    "Cancelar cobranças",
+    "Excluir",
+    "Limpar"
+   ]
+  }
+ }
+}

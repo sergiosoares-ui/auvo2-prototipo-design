@@ -1,0 +1,57 @@
+{
+ "id": "config-custos",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Sua operação"
+ ],
+ "fonte": "v142: Ajustes › Configurações › Comercial › Custos (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Sua operação",
+  "item": "Custos",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "Custos",
+    "n": "3",
+    "tela": "config-custos"
+   },
+   {
+    "t": "Orçamento",
+    "n": "13",
+    "tela": "config-orcamento"
+   },
+   {
+    "t": "Contrato",
+    "n": "8",
+    "tela": "config-contrato"
+   }
+  ],
+  "topo": [],
+  "tipo": "config",
+  "de": "ajustes.config.custos",
+  "editar": {
+   "Custo da hora do técnico": {
+    "tipo": "valor",
+    "un": "R$ / hora",
+    "padrao": "25,00"
+   },
+   "Custo por km de deslocamento": {
+    "tipo": "valor",
+    "un": "R$ / km",
+    "padrao": "1,20"
+   },
+   "Margem de lucro padrão": {
+    "tipo": "valor",
+    "un": "% sobre o custo",
+    "padrao": "30"
+   }
+  },
+  "vai": {
+   "Custos adicionais ›": "ajustes-cadastro"
+  }
+ }
+}

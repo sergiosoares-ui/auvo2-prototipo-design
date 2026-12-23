@@ -1,0 +1,354 @@
+{
+ "nota": "Calendário da Agenda: dados do estudo estudos/calendario-agenda-2026-11-10/calendario.html (#1111-discovery-1 a -7, -33 a -44), sem mudança. O dia de hoje e o mês saem de dados.json › HOJE (o estudo usava 11/11); os outros dias são gerados como no estudo. · 13/11 (#1113-discovery-60): a coluna A planejar lê a lista única de telas/agenda-mapa.json › dados.aPlanejar (o motor injeta), a mesma da Agenda › Hoje e do Mapa. · CA-2 (14/11, #1114-discovery-18): status das tarefas = o da Lista (Em pausa entra, com a cor e o ícone do Mapa); n = número da base e o = origem, iguais aos da Lista. · CA-3 (14/11, #1114-discovery-24): 9930 e 9919 (sem agenda) saíram de hoje e foram para A planejar; ci = a posição de antes, para o código das outras não mudar. · 04/12 (varredura da Agenda do PM do Service, CAL-01 e CAL-03): as equipes que valem na tela são as do cadastro (dados.json › equipesTecnicos; o motor troca em 03-agenda.js › agvEquipes); «equipes» e «semEquipe» daqui dão os técnicos e os ids. As três OS de migração (campo «caso»: MIG-AGENDA-010, 011, 012) têm cliente e título da base, sem nome de robô; «semHora» e «fim» são lidos pela grade (CAL-17). · 16/12 (3ª passada da tela de Colaboradores; decisão do PM do Service SVC-1216-7, o Calendário segue o Mapa, AGE-3-4): a situação de cada técnico é a do Mapa e de Colaboradores (Carlos e Ana «Em campo», Rafael «Disponível», Lucas «Sem sinal», Paulo «GPS desligado», Bruno «Indisponível», João «Em movimento», Fernanda «Parado»), com os sete estados do Colaborador; Diego Ramos, contato de cliente, saiu dos técnicos, e a Fernanda Costa ficou com a OS dele. A OS 9947 do Rafael (câmara fria do açougue) fica Finalizada (finalizou às 10:20; o bloco segue no horário agendado, 08:00 a 13:00), como na Agenda, no Mapa e na aba Dia dele (SVC-1215-39). ~~Marcos Lima e Júlia Prado seguem «Parado» (não estão em Colaboradores; nota aberta em calendario.feature).~~ · 16/12 (integração, pedido do PM do Service; dado de exemplo): o Calendário só mostra colaboradores que existem em Colaboradores; Marcos Lima e Júlia Prado, que não existiam lá e não tinham OS, saíram da grade (a «Equipe Instalações» saiu com eles).",
+ "status": {
+  "Finalizada": "#15803D",
+  "Em andamento": "#1D4ED8",
+  "Planejada": "#60606C",
+  "Atrasada": "#B91C1C",
+  "Em pausa": "var(--status-azul-claro)"
+ },
+ "equipes": [
+  {
+   "id": "refr",
+   "n": "Equipe Refrigeração",
+   "tecs": [
+    [
+     "carlos",
+     "Carlos Mendes"
+    ],
+    [
+     "rafael",
+     "Rafael Souza"
+    ],
+    [
+     "lucas",
+     "Lucas Machado"
+    ]
+   ]
+  },
+  {
+   "id": "clim",
+   "n": "Equipe Climatização",
+   "tecs": [
+    [
+     "ana",
+     "Ana Silveira"
+    ],
+    [
+     "paulo",
+     "Paulo Antunes"
+    ],
+    [
+     "bruno",
+     "Bruno Rocha"
+    ]
+   ]
+  }
+ ],
+ "semEquipe": [
+  {
+   "id": "joao",
+   "n": "João Pereira"
+  },
+  {
+   "id": "fernanda",
+   "n": "Fernanda Costa"
+  }
+ ],
+ "tarefasDeHoje": [
+  {
+   "tec": "carlos",
+   "h": 8,
+   "d": 1,
+   "s": "Finalizada",
+   "t": "Preventiva mensal · áreas comuns",
+   "c": "Condomínio Parque das Águas",
+   "o": "Manutenção",
+   "ci": 0
+  },
+  {
+   "tec": "carlos",
+   "h": 9,
+   "d": 1.3,
+   "s": "Em andamento",
+   "t": "Instalação 2 splits",
+   "c": "Padaria Bom Grão",
+   "n": 9918,
+   "o": "Projeto 1024",
+   "ci": 1
+  },
+  {
+   "tec": "carlos",
+   "h": 11,
+   "d": 1.5,
+   "s": "Em pausa",
+   "t": "Corretiva split da recepção",
+   "c": "Clínica Vida Sul",
+   "n": 9936,
+   "ci": 2
+  },
+  {
+   "tec": "carlos",
+   "h": 16.5,
+   "d": 1,
+   "s": "Planejada",
+   "t": "Troca de filtro",
+   "c": "Ótica Visão Clara",
+   "ci": 4
+  },
+  {
+   "tec": "rafael",
+   "h": 8,
+   "d": 5,
+   "s": "Finalizada",
+   "t": "Instalação da câmara fria do açougue",
+   "c": "Mercado Central São José",
+   "ci": 5
+  },
+  {
+   "tec": "rafael",
+   "h": 13.5,
+   "d": 0.5,
+   "s": "Planejada",
+   "t": "Visita rápida · medição",
+   "c": "Lanchonete do Porto",
+   "ci": 6
+  },
+  {
+   "tec": "rafael",
+   "h": 16.5,
+   "d": 1,
+   "s": "Planejada",
+   "t": "Preventiva do split da sala de reunião",
+   "c": "Escritório Nunes Advocacia",
+   "ci": 7
+  },
+  {
+   "tec": "lucas",
+   "h": 9,
+   "d": 2.5,
+   "s": "Em andamento",
+   "t": "Gelo na evaporadora",
+   "c": "Rede Bom Preço Supermercados",
+   "ci": 8
+  },
+  {
+   "tec": "lucas",
+   "h": 10.5,
+   "d": 1,
+   "s": "Planejada",
+   "t": "Encaixe · vazamento",
+   "c": "Farmácia Saúde Já",
+   "ci": 9
+  },
+  {
+   "tec": "lucas",
+   "h": 13.5,
+   "d": 2,
+   "s": "Planejada",
+   "t": "Manutenção da câmara fria",
+   "c": "Supermercado Ilha",
+   "ci": 10
+  },
+  {
+   "tec": "lucas",
+   "h": 16,
+   "d": 1,
+   "s": "Planejada",
+   "t": "Preventiva",
+   "c": "Padaria Trigo de Ouro",
+   "ci": 11
+  },
+  {
+   "tec": "ana",
+   "h": 14,
+   "d": 2,
+   "s": "Em pausa",
+   "t": "Corretiva splits do restaurante do hotel",
+   "c": "Hotel Vista da Lagoa",
+   "n": 9931,
+   "ci": 13
+  },
+  {
+   "tec": "paulo",
+   "h": 8,
+   "d": 2,
+   "s": "Atrasada",
+   "t": "Corretiva chiller 02",
+   "c": "Hospital São Lucas",
+   "n": 9921,
+   "o": "Projeto 1027",
+   "ci": 14
+  },
+  {
+   "tec": "paulo",
+   "h": 13,
+   "d": 1.5,
+   "s": "Planejada",
+   "t": "Preventiva PMOC · bloco B",
+   "c": "Hospital São Lucas",
+   "ci": 15
+  },
+  {
+   "tec": "bruno",
+   "h": 8,
+   "d": 1.5,
+   "s": "Em pausa",
+   "t": "Troca de compressor 18k",
+   "c": "Mercado Central São José",
+   "n": 9928,
+   "ci": 16
+  },
+  {
+   "tec": "bruno",
+   "h": 11.5,
+   "d": 1.5,
+   "s": "Planejada",
+   "t": "Visita técnica · levantamento PMOC",
+   "c": "Hotel Vista da Lagoa",
+   "ci": 17
+  },
+  {
+   "tec": "bruno",
+   "h": 15,
+   "d": 1,
+   "s": "Planejada",
+   "t": "Corretiva",
+   "c": "Loja Casa & Cia",
+   "ci": 18
+  },
+  {
+   "tec": "joao",
+   "h": 11,
+   "d": 1,
+   "s": "Planejada",
+   "t": "Corretiva split 9k",
+   "c": "Residência Família Costa",
+   "ci": 19
+  },
+  {
+   "tec": "fernanda",
+   "h": 15,
+   "d": 1,
+   "s": "Planejada",
+   "t": "Visita de orçamento",
+   "c": "Ótica Visão Clara",
+   "ci": 20
+  },
+  {
+   "tec": "carlos",
+   "h": 8,
+   "d": 1,
+   "s": "Planejada",
+   "t": "Visita de garantia do split da secretaria",
+   "c": "Colégio Santa Inês",
+   "o": "Avulsa",
+   "semHora": true,
+   "caso": "MIG-AGENDA-010"
+  },
+  {
+   "tec": "lucas",
+   "h": 13,
+   "d": 2,
+   "s": "Planejada",
+   "t": "Instalação da câmara fria da cozinha",
+   "c": "Restaurante Maré Alta",
+   "o": "Avulsa",
+   "fim": 11,
+   "caso": "MIG-AGENDA-012"
+  },
+  {
+   "tec": "carlos",
+   "h": 16.5,
+   "d": 1,
+   "s": "Planejada",
+   "t": "Preventiva dos splits da recepção",
+   "c": "Academia Corpo Forte",
+   "o": "Avulsa",
+   "caso": "MIG-AGENDA-011"
+  }
+ ],
+ "estados": {
+  "desl": {
+   "texto": "Em movimento",
+   "icone": "Car",
+   "cor": "#60606C"
+  },
+  "atend": {
+   "texto": "Em campo",
+   "icone": "LoaderCircle",
+   "cor": "#1D4ED8"
+  },
+  "parado": {
+   "texto": "Parado",
+   "icone": "Clock",
+   "cor": "#60606C"
+  },
+  "gps": {
+   "texto": "GPS desligado",
+   "icone": "MapPinOff",
+   "cor": "#60606C"
+  },
+  "disp": {
+   "texto": "Disponível",
+   "icone": "User",
+   "cor": "var(--status-azul)"
+  },
+  "indisp": {
+   "texto": "Indisponível",
+   "icone": "CalendarX",
+   "cor": "var(--texto-secundario)"
+  },
+  "semsinal": {
+   "texto": "Sem sinal",
+   "icone": "WifiOff",
+   "cor": "var(--texto-secundario)"
+  }
+ },
+ "situacao": {
+  "carlos": [
+   "atend",
+   "10:39"
+  ],
+  "rafael": [
+   "disp",
+   "10:37"
+  ],
+  "lucas": [
+   "semsinal",
+   "10:38"
+  ],
+  "ana": [
+   "atend",
+   "10:36"
+  ],
+  "paulo": [
+   "gps",
+   "10:35"
+  ],
+  "bruno": [
+   "indisp",
+   "09:52"
+  ],
+  "joao": [
+   "desl",
+   "10:38"
+  ],
+  "fernanda": [
+   "parado",
+   "10:31"
+  ]
+ },
+ "iconeDoStatus": {
+  "Finalizada": "CircleCheck",
+  "Em andamento": "LoaderCircle",
+  "Planejada": "CalendarCheck",
+  "Atrasada": "TriangleAlert",
+  "Em pausa": "Pause"
+ },
+ "horas": {
+  "de": 7,
+  "ate": 19,
+  "agora": 10.67
+ }
+}

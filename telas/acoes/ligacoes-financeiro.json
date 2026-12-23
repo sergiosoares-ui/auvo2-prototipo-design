@@ -1,0 +1,149 @@
+[
+ {
+  "tela": "*",
+  "obj": "Compra a pagar",
+  "rotulo": "Pagar",
+  "id": "FI-016",
+  "titulo": "Pagar conta"
+ },
+ {
+  "tela": "*",
+  "obj": "Conta fixa a pagar",
+  "rotulo": "Pagar",
+  "id": "FI-016",
+  "titulo": "Pagar conta"
+ },
+ {
+  "tela": "*",
+  "obj": "Parcela a receber",
+  "rotulo": "Gerar boleto",
+  "id": "CT-006",
+  "titulo": "Gerar boleto"
+ },
+ {
+  "tela": "*",
+  "obj": "Parcela a receber",
+  "rotulo": "Enviar",
+  "id": "V1AR-ENVIAR",
+  "titulo": "Enviar"
+ },
+ {
+  "tela": "*",
+  "obj": "Parcela a receber",
+  "rotulo": "Vincular",
+  "id": "V1AR-VINCULAR",
+  "titulo": "Vincular"
+ },
+ {
+  "tela": "*",
+  "obj": "Parcela a receber",
+  "rotulo": "Emitir nota",
+  "id": "V1AR-NOTA-COBRANCA",
+  "titulo": "Emitir nota"
+ },
+ {
+  "tela": "*",
+  "obj": "Serviço a receber",
+  "rotulo": "Gerar boleto",
+  "id": "CT-006",
+  "titulo": "Gerar boleto"
+ },
+ {
+  "tela": "*",
+  "obj": "Serviço a receber",
+  "rotulo": "Enviar",
+  "id": "V1AR-ENVIAR",
+  "titulo": "Enviar"
+ },
+ {
+  "tela": "*",
+  "obj": "Serviço a receber",
+  "rotulo": "Vincular",
+  "id": "V1AR-VINCULAR",
+  "titulo": "Vincular"
+ },
+ {
+  "tela": "*",
+  "obj": "Serviço a receber",
+  "rotulo": "Emitir nota",
+  "id": "V1AR-NOTA-COBRANCA",
+  "titulo": "Emitir nota"
+ },
+ {
+  "tela": "*",
+  "obj": "Compra a pagar",
+  "rotulo": "Vincular",
+  "id": "V1AR-VINCULAR",
+  "titulo": "Vincular"
+ },
+ {
+  "tela": "*",
+  "obj": "Conta fixa a pagar",
+  "rotulo": "Vincular",
+  "id": "V1AR-VINCULAR",
+  "titulo": "Vincular"
+ },
+ {
+  "tela": "*",
+  "obj": "Fatura",
+  "rotulo": "Enviar",
+  "id": "V1AR-ENVIAR",
+  "titulo": "Enviar"
+ },
+ {
+  "tela": "*",
+  "obj": "Fatura",
+  "rotulo": "Vincular",
+  "id": "V1AR-VINCULAR",
+  "titulo": "Vincular"
+ },
+ {
+  "tela": "*",
+  "obj": "Fatura",
+  "rotulo": "Gerar boleto",
+  "id": "CT-006",
+  "titulo": "Gerar boleto"
+ },
+ {
+  "tela": "*",
+  "obj": "Fatura",
+  "rotulo": "Emitir nota",
+  "id": "NF-002",
+  "titulo": "Emitir nota fiscal"
+ },
+ {
+  "tela": "faturas",
+  "obj": "*",
+  "rotulo": "Vincular",
+  "id": "V1AR-VINCULAR",
+  "titulo": "Vincular"
+ },
+ {
+  "tela": "conciliacao",
+  "obj": "*",
+  "rotulo": "Diferença por dia",
+  "id": "C2",
+  "titulo": "Diferença por dia"
+ },
+ {
+  "tela": "conciliacao",
+  "obj": "*",
+  "rotulo": "Conciliações feitas",
+  "id": "FI-023",
+  "titulo": "Conciliações feitas"
+ },
+ {
+  "tela": "conciliacao",
+  "obj": "*",
+  "rotulo": "Criar lançamento",
+  "id": "FA117-LANC",
+  "titulo": "Criar lançamento do extrato"
+ },
+ {
+  "tela": "detalhe",
+  "obj": "Projeto",
+  "rotulo": "+ Nota de serviço",
+  "id": "PJC-NOTA",
+  "titulo": "Nota de serviço do projeto"
+ }
+]

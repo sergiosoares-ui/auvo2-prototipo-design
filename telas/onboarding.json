@@ -1,0 +1,14 @@
+{
+ "id": "onboarding",
+ "titulo": "Configurações",
+ "item": "Treinamentos",
+ "menu": ["Configurações", "Treinamentos"],
+ "fonte": "v142: Ajustes › Onboarding",
+ "ajustes": {
+  "tipo": "onboarding",
+  "de": "ajustes.onboarding",
+  "sem": ["Roteiro até a primeira cobrança", "Trilha de começo"],
+  "mais": [{"t": "Eventos dos passos", "txt": "O que marca cada passo como feito e quando foi registrado. A equipe da Auvo vê os mesmos eventos, para ajudar quem travou num passo.", "botoes": [{"t": "Abrir os eventos", "pri": true, "acao": "RB-93", "titulo": "Eventos dos passos"}]}],
+  "topo": []
+ }
+}

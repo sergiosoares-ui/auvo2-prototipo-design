@@ -1,0 +1,19 @@
+/* Tooltip rico do DS (Figma 329:6496, M3 rich tooltip; catalogo.md:131: «entra quando a tela for mexida»). 02/12 INFO-FALTA, Desenho W.
+   Um componente só, montado por triBt() no núcleo do motor: o «?» (botão de ícone) ao lado do valor e a caixa que abre no clique, com título,
+   texto, a lista do que falta (até 3, cada uma com o tipo e o link para corrigir) e «e mais N». Decoração do botão em ::before (o ::after é
+   da área de clique). Só tokens. */
+.ds-trico-bt{position:relative;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:var(--md-sys-space-24);height:var(--md-sys-space-24);margin-left:var(--md-sys-space-4);padding:0;border:0;border-radius:var(--md-sys-shape-corner-full);background:none;color:var(--texto-secundario);cursor:pointer;font:inherit}
+.ds-trico-bt::before{content:"";position:absolute;inset:0;border-radius:inherit;background:currentColor;opacity:0;transition:opacity .12s}
+.ds-trico-bt:hover::before,.ds-trico-bt[aria-expanded="true"]::before{opacity:.08}
+.ds-trico-bt:focus-visible{outline:2px solid var(--borda-foco);outline-offset:2px}
+.ds-trico-bt svg{position:relative}
+.ds-trico{position:fixed;z-index:200;box-sizing:border-box;width:max-content;max-width:min(320px,calc(100vw - var(--md-sys-space-16)));display:flex;flex-direction:column;gap:var(--md-sys-space-8);padding:var(--md-sys-space-12) var(--md-sys-space-16);background:var(--fundo-superficie);color:var(--texto-secundario);border:1px solid var(--borda-linha);border-radius:12px;box-shadow:var(--sombra-3);font-size:var(--md-sys-typescale-body-medium-size);line-height:var(--md-sys-typescale-body-medium-line-height);text-align:left}
+.ds-trico-tit{font-size:var(--md-sys-typescale-title-small-size);font-weight:600;color:var(--texto-principal)}
+.ds-trico-tx{margin:0}
+.ds-trico-lst{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--md-sys-space-8)}
+.ds-trico-lst li{display:flex;flex-direction:column;gap:var(--md-sys-space-2)}
+.ds-trico-tipo{font-size:var(--md-sys-typescale-label-small-size);font-weight:600;color:var(--texto-terciario)}
+.ds-trico-ir{align-self:flex-start;font-size:var(--md-sys-typescale-label-medium-size);font-weight:600;color:var(--texto-link);text-decoration:none}
+.ds-trico-ir:hover{text-decoration:underline}
+.ds-trico-ir:focus-visible{outline:2px solid var(--borda-foco);outline-offset:2px;border-radius:var(--md-sys-shape-corner-extra-small)}
+@media (prefers-reduced-motion:reduce){.ds-trico-bt::before{transition:none}}

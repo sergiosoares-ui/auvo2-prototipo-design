@@ -1,0 +1,12 @@
+/* Faixa de aviso (08/12, /ds-codigo; EST-DS-FAIXA, opção B): montada por window.FaixaAviso (componentes/o-que-ver.js). Neutra em cinza, crítica no vermelho do crítico; nunca amarela (#1109-discovery-43). O botão e o × são os da novidade */
+/* Arquivo próprio desde o A42 (08/12): a página carrega no index.html; as abas em sombra ligam este mesmo arquivo ao abrir (cssV142, motor/05-acoes.js) */
+.ds-faixa-aviso{box-sizing:border-box;display:flex;align-items:center;flex-wrap:wrap;gap:var(--md-sys-space-8) var(--md-sys-space-12);margin:0 0 var(--md-sys-layout-spacer);padding:var(--md-sys-space-12) var(--md-sys-space-16);border:1px solid var(--borda-sutil);border-left:3px solid var(--texto-secundario);border-radius:var(--md-sys-shape-corner-small);background:var(--fundo-sutil);color:var(--texto-principal);font-size:var(--md-sys-typescale-body-medium-size)}
+.ds-faixa-aviso[data-ds-variante=critica]{background:var(--risco-fundo);border-color:var(--risco-borda);border-left-color:var(--risco-texto);color:var(--risco-texto)}
+.ds-faixa-aviso[data-ds-escopo=bloco]{margin-bottom:var(--md-sys-space-12)}
+.ds-faixa-aviso-tx>svg{position:absolute;left:0;top:0;width:18px;height:18px}.ds-faixa-aviso-tx:has(>svg){padding-left:calc(18px + var(--md-sys-space-12))}
+.ds-faixa-aviso-tx{position:relative;flex:1 1 220px;min-width:0}
+.ds-faixa-aviso-tx>p{margin:0;line-height:1.4;overflow-wrap:anywhere}
+.ds-faixa-aviso-tx b{font-weight:700}
+.ds-faixa-aviso-ir{flex:none;min-height:var(--espaco-24);padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--texto-link);text-decoration:underline;cursor:pointer}
+.ds-faixa-aviso[data-ds-variante=critica] :is(.ds-faixa-aviso-ir,.mp117-x){color:inherit}
+.ds-faixa-aviso :is(.ds-faixa-aviso-ir,.mp117-bt,.mp117-x):focus-visible{outline:2px solid var(--borda-foco);outline-offset:2px}

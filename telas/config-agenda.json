@@ -1,0 +1,159 @@
+{
+ "id": "config-agenda",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Tarefas"
+ ],
+ "fonte": "v142: Ajustes › Configurações › Agenda › Agenda (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Tarefas",
+  "item": "Agenda",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "Agenda",
+    "n": "",
+    "tela": "config-agenda"
+   }
+  ],
+  "topo": [],
+  "tipo": "config",
+  "de": "ajustes.config.agenda",
+  "editar": {
+   "Avisar tarefa sem data": {
+    "tipo": "valor",
+    "un": "dias",
+    "padrao": "3"
+   },
+   "Como a tarefa é iniciada": {
+    "tipo": "escolha",
+    "opcoes": [
+     "Manual",
+     "Automático",
+     "Os dois"
+    ],
+    "padrao": "Manual"
+   },
+   "Margem de horário para Iniciar": {
+    "tipo": "valor",
+    "un": "minutos",
+    "padrao": "15"
+   },
+   "Raio do endereço para Iniciar": {
+    "tipo": "valor",
+    "un": "metros",
+    "padrao": "250"
+   },
+   "Tarefas passadas na Agenda": {
+    "tipo": "valor",
+    "un": "dias",
+    "padrao": "7"
+   },
+   "Execução fora da jornada": {
+    "tipo": "escolha",
+    "opcoes": [
+     "Só avisar",
+     "Bloquear"
+    ],
+    "padrao": "Só avisar"
+   },
+   "Numeração dos projetos": {
+    "tipo": "numeracao",
+    "rotulo": "Começar a numeração em"
+   },
+   "Critério do km do sistema": {
+    "tipo": "escolha",
+    "opcoes": [
+     "Rota mais rápida",
+     "Menor distância"
+    ],
+    "padrao": "Rota mais rápida"
+   },
+   "Prazo para resolver o impedimento": {
+    "tipo": "valor",
+    "un": "horas",
+    "padrao": "24"
+   }
+  },
+  "vai": {
+   "Tipos de tarefa ›": "ajustes-cadastro",
+   "Motivos ›": "ajustes-cadastro"
+  },
+  "secoes": [
+   {
+    "t": "Agendamento e avisos",
+    "linhas": [
+     "Avisar tarefa sem data",
+     "Ao agendar, avisar o cliente",
+     "Avisar OS duplicada ao criar",
+     "Impedir duas OS no mesmo horário",
+     "Avisar OS fora da jornada ao criar",
+     "Tarefas passadas na Agenda"
+    ]
+   },
+   {
+    "t": "App do técnico",
+    "linhas": [
+     "Como a tarefa é iniciada",
+     "Pedir confirmação ao técnico antes do início automático",
+     "Margem de horário para Iniciar",
+     "Raio do endereço para Iniciar",
+     "Ocultar a quilometragem no app",
+     "Critério do km do sistema",
+     "Técnico pode ajustar produto na tarefa",
+     "Execução fora da jornada",
+     "Prazo para resolver o impedimento",
+     "Mostrar a rota por dia",
+     "O que a OS mostra no app"
+    ],
+    "com": "previa"
+   },
+   {
+    "t": "Relatório da OS",
+    "linhas": [
+     "Permitir enviar a tarefa finalizada para o cliente assinar à distância",
+     "Permitir remover a assinatura coletada",
+     "Relatório da OS no padrão Auvo",
+     "Retorno à base no controle de horas"
+    ]
+   },
+   {
+    "t": "Regras e modelos",
+    "linhas": [
+     "Regras da tarefa",
+     "Tipo de OS obrigatório",
+     "Escolher a categoria financeira na OS",
+     "Categoria financeira obrigatória na OS",
+     "Contar na cobrança as OS sem tipo",
+     "Campos personalizados na OS",
+     "Numeração dos projetos"
+    ]
+   }
+  ],
+  "linhasMais": [
+   {
+    "depois": "Ordem de serviço",
+    "noLugar": true,
+    "linha": {
+     "k": "linha",
+     "t": "Numeração dos projetos",
+     "txt": "O número de cada projeto é sequencial na conta e não se edita. Aqui você escolhe em que número a sequência continua.",
+     "usado": "usado em Agenda › Projetos",
+     "v": "",
+     "o": "Padrão Auvo",
+     "ctl": "seta"
+    }
+   }
+  ],
+  "soSe": {
+   "Categoria financeira obrigatória na OS": {
+    "linha": "Escolher a categoria financeira na OS",
+    "e": "Ligado"
+   }
+  }
+ }
+}

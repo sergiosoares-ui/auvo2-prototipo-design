@@ -1,0 +1,55 @@
+{
+ "id": "config-nota-fiscal",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Financeiro"
+ ],
+ "fonte": "v142: Ajustes › Configurações › Financeiro › Nota fiscal (r137j: migalha, título = grupo, abas) · 27/11 NUM-INUT (Maira, #1127-discovery-18): «Numeração inutilizada da NF-e» vira item desta lista e abre a tela dela",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Financeiro",
+  "item": "Nota fiscal",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "Financeiro",
+    "n": "15",
+    "tela": "config-financeiro"
+   },
+   {
+    "t": "Centro de custo",
+    "n": "3",
+    "tela": "config-centro-de-custo"
+   },
+   {
+    "t": "AuvoPay",
+    "n": "1",
+    "tela": "config-conta-digital-auvobank"
+   },
+   {
+    "t": "Nota fiscal",
+    "n": "10",
+    "tela": "config-nota-fiscal"
+   }
+  ],
+  "topo": [],
+  "tipo": "config",
+  "de": "ajustes.config.nota-fiscal",
+  "vai": {
+   "Serviços e produtos fiscais ›": "ajustes-cadastro",
+   "Natureza de operação ›": "ajustes-cadastro",
+   "Nota fiscal em passos ›": "ajustes-cadastro"
+  },
+  "editar": {
+   "Autorizados a receber o XML": {
+    "tipo": "valor"
+   }
+  },
+  "abre": {
+   "Numeração inutilizada da NF-e": "tela:cadastro-numeracao-inutilizada-da-nf-e"
+  }
+ }
+}

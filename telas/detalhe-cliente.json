@@ -1,0 +1,446 @@
+{
+ "id": "detalhe-cliente",
+ "objeto": "Cliente",
+ "nome": "{nome}",
+ "buscaEm": [
+  "clientes"
+ ],
+ "cartao": {
+  "grade": "44px 120px fit-content(200px) minmax(0,1fr) fit-content(320px)",
+  "notaLargura": "08/12 CURTOS-DS (/ds-codigo): as colunas das etiquetas e das células têm a largura do que mostram, até as de antes. Vazias, elas reservavam 520 px, e a 1280 o nome do cliente cortava em «Hospital…»",
+  "notaNumeros": "16/12 (integração; SVC-1216-20 e SVC-1216-19): «Recebido até hoje» no lugar de «Faturado até hoje», como nas 30 páginas copiadas; os três valores são R$ 0,00 porque os três clientes deste molde (Oficina Ponte Alta, Pousada Recanto do Sol, Clínica Odonto Sorriso) não têm conta a receber (a aba «Financeiro» vazia). «OS feitas», «OS nos últimos 12 meses» e «Último serviço» vêm das OS do cliente (11x-cliente-tela, ctNumeros), e o «—» daqui é só o lugar."
+ },
+ "abas": [
+  "Resumo",
+  "Dados",
+  "Comercial",
+  "Agenda",
+  "Atendimento",
+  "Administrativo",
+  "Financeiro",
+  "Estrutura",
+  "Anexos",
+  "Atividades"
+ ],
+ "resumo": {
+  "principal": [
+   {
+    "tipo": "vinculos",
+    "itens": [
+     {
+      "r": "Segmento",
+      "v": "{seg}",
+      "se": {
+       "seg": {
+        "nao": "Sem segmento"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "tipo": "campos",
+    "titulo": "Cadastro do cliente",
+    "colunas": 3,
+    "campos": [
+     {
+      "r": "Nome",
+      "v": "{nome}",
+      "larg": 2
+     },
+     {
+      "r": "Segmento",
+      "v": "{seg}"
+     },
+     {
+      "r": "{ab.curtos.0.1}",
+      "v": "{ab.curtos.0.0}"
+     },
+     {
+      "r": "{ab.curtos.1.1}",
+      "v": "{ab.curtos.1.0}"
+     },
+     {
+      "r": "{ab.curtos.2.1}",
+      "v": "{ab.curtos.2.0}"
+     },
+     {
+      "r": "Endereço",
+      "v": "{ab.secoes.0.2}",
+      "larg": 3
+     }
+    ]
+   }
+  ],
+  "apoio": [
+   {
+    "tipo": "pares",
+    "titulo": "Situação e números",
+    "itens": [
+     {
+      "r": "Status",
+      "v": "{_status}"
+     },
+     {
+      "r": "OS feitas",
+      "v": "—"
+     },
+     {
+      "r": "OS nos últimos 12 meses",
+      "v": "—"
+     },
+     {
+      "r": "Tempo médio de atendimento",
+      "v": "—"
+     },
+     {
+      "r": "Atraso médio",
+      "v": "—"
+     },
+     {
+      "r": "Reagendamentos · 6 meses",
+      "v": "—"
+     },
+     {
+      "r": "NPS última pesquisa",
+      "v": "{nps.0}"
+     },
+     {
+      "r": "Recebido até hoje",
+      "v": "R$ 0,00"
+     },
+     {
+      "r": "Em aberto",
+      "v": "R$ 0,00"
+     },
+     {
+      "r": "Em atraso",
+      "v": "R$ 0,00"
+     }
+    ]
+   },
+   {
+    "tipo": "contato",
+    "titulo": "Contato",
+    "r": "{nome|de:detalhe.contatos:0}",
+    "v": "{nome|de:detalhe.contatos:1}",
+    "se": {
+     "semContato": {
+      "vazio": true
+     }
+    }
+   },
+   {
+    "tipo": "atividades",
+    "titulo": "Últimas atividades",
+    "link": "Ver todas as atividades",
+    "itens": [
+     {
+      "t": "{ultima|tira: · .*$}",
+      "quem": "{ultima|tira:^[^·]*· }",
+      "se": {
+       "ultima": {
+        "vazio": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "conteudo": {
+  "Dados": [
+   {
+    "tipo": "campos",
+    "titulo": "Dados do cliente",
+    "colunas": 3,
+    "campos": [
+     {
+      "r": "Nome fantasia",
+      "v": "{nome}",
+      "larg": 2
+     },
+     {
+      "r": "Razão social",
+      "v": "{razao|ou:—}"
+     },
+     {
+      "r": "{ab.curtos.0.1}",
+      "v": "{ab.curtos.0.0}"
+     },
+     {
+      "r": "Código externo",
+      "v": "{codigoExterno|ou:—}"
+     },
+     {
+      "r": "Segmento",
+      "v": "{seg}"
+     },
+     {
+      "r": "{ab.curtos.1.1}",
+      "v": "{ab.curtos.1.0}"
+     },
+     {
+      "r": "{ab.curtos.2.1}",
+      "v": "{ab.curtos.2.0}"
+     },
+     {
+      "r": "Situação",
+      "v": "{situacao|ou:Ativo}"
+     },
+     {
+      "r": "E-mails",
+      "v": "{emails|ou:—}"
+     },
+     {
+      "r": "Endereço",
+      "v": "{ab.secoes.0.2}",
+      "larg": 3
+     },
+     {
+      "r": "Descrição",
+      "v": "{ab.secoes.1.2}",
+      "larg": 3
+     }
+    ]
+   },
+   {
+    "tipo": "campos",
+    "titulo": "Cobrança e dados fiscais",
+    "colunas": 3,
+    "campos": [
+     {
+      "r": "Endereço de cobrança",
+      "v": "{cobranca.endereco|ou:—}",
+      "larg": 3
+     },
+     {
+      "r": "Contribuinte do ICMS",
+      "v": "{cobranca.contribuinte|ou:—}"
+     },
+     {
+      "r": "Consumidor final",
+      "v": "{cobranca.consumidorFinal|ou:—}"
+     },
+     {
+      "r": "Órgão público",
+      "v": "{cobranca.orgaoPublico|ou:Não}"
+     },
+     {
+      "r": "Inscrição estadual",
+      "v": "{cobranca.ie|ou:—}"
+     },
+     {
+      "r": "Inscrição municipal",
+      "v": "{cobranca.im|ou:—}"
+     },
+     {
+      "r": "Descontar a retenção de ISS",
+      "v": "{cobranca.retencaoIss|ou:Não}"
+     },
+     {
+      "r": "E-mails de cobrança",
+      "v": "{cobranca.emails|ou:—}",
+      "larg": 3
+     },
+     {
+      "r": "Empresa emitente da nota de produto",
+      "v": "{cobranca.empresaProduto|ou:Seguir preferência de emissão}"
+     },
+     {
+      "r": "Empresa emitente da nota de serviço",
+      "v": "{cobranca.empresaServico|ou:Seguir preferência de emissão}"
+     },
+     {
+      "r": "Centro de custo",
+      "v": "{cobranca.centroCusto|ou:—}"
+     }
+    ]
+   }
+  ],
+  "Ordens de Serviço (OS)": [
+   {
+    "tipo": "lista",
+    "titulo": "Ordens de Serviço (OS)",
+    "botao": "+ Nova OS",
+    "itens": []
+   }
+  ],
+  "Orçamentos": [
+   {
+    "tipo": "lista",
+    "titulo": "Orçamentos",
+    "botao": "+ Novo orçamento",
+    "itens": []
+   }
+  ],
+  "Contratos": [
+   {
+    "tipo": "lista",
+    "titulo": "Contratos",
+    "botao": "+ Novo contrato",
+    "itens": []
+   }
+  ],
+  "Faturas": [
+   {
+    "tipo": "lista",
+    "titulo": "Faturas",
+    "itens": []
+   }
+  ],
+  "Anexos": [
+   {
+    "tipo": "lista",
+    "titulo": "Anexos",
+    "botao": "+ Anexar arquivo",
+    "itens": []
+   }
+  ],
+  "Atividades": [
+   {
+    "tipo": "atividades",
+    "titulo": "Atividades",
+    "itens": [
+     {
+      "chave": "ex-cli-01",
+      "t": "OS 9930 · Reagendada",
+      "quem": "Paula Ramos · atendente · 18/11 10:05",
+      "det": {
+       "Data da tarefa": {
+        "antes": "20/11/2026 08:00",
+        "depois": "27/11/2026 08:00"
+       },
+       "motivo": "Cliente pediu outra data"
+      },
+      "se": {
+       "nome": "Colégio Santa Inês"
+      }
+     },
+     {
+      "chave": "ex-cli-02",
+      "t": "OS 9930 · Agendada",
+      "quem": "Paula Ramos · atendente · 12/11 15:30",
+      "se": {
+       "nome": "Colégio Santa Inês"
+      }
+     },
+     {
+      "chave": "ex-cli-03",
+      "t": "OS 9930 · Criada",
+      "quem": "Automático · 12/11 15:22",
+      "se": {
+       "nome": "Colégio Santa Inês"
+      }
+     },
+     {
+      "chave": "ex-cli-04",
+      "t": "Orçamento 2079 · Expirado",
+      "quem": "Automático · 10/11 00:00",
+      "se": {
+       "nome": "Colégio Santa Inês"
+      }
+     },
+     {
+      "chave": "ex-cli-05",
+      "t": "Orçamento 2079 · Enviado por e-mail",
+      "quem": "Marcos · comercial · 01/09 11:10",
+      "se": {
+       "nome": "Colégio Santa Inês"
+      }
+     },
+     {
+      "chave": "ex-cli-06",
+      "t": "Orçamento 2079 · Criado",
+      "quem": "Marcos · comercial · 01/09 10:48",
+      "se": {
+       "nome": "Colégio Santa Inês"
+      }
+     },
+     {
+      "chave": "ex-cli-07",
+      "t": "Contrato A-311 · Parcela 11/12 gerada",
+      "quem": "Automático · 05/11 06:00",
+      "se": {
+       "nome": "Colégio Santa Inês"
+      }
+     },
+     {
+      "chave": "ex-cli-08",
+      "t": "Contrato A-311 · Parcela 10/12 paga",
+      "quem": "Automático · 08/10 14:12",
+      "se": {
+       "nome": "Colégio Santa Inês"
+      }
+     },
+     {
+      "chave": "ex-cli-09",
+      "t": "Contrato A-311 · Renovado",
+      "quem": "gestor · 15/10 09:30",
+      "se": {
+       "nome": "Colégio Santa Inês"
+      }
+     },
+     {
+      "chave": "ex-cli-10",
+      "t": "Comentário",
+      "quem": "gestor · 14/10 17:02",
+      "se": {
+       "nome": "Colégio Santa Inês"
+      }
+     },
+     {
+      "chave": "ex-cli-11",
+      "t": "Contato atualizado · Irmã Lúcia",
+      "quem": "gestor · 02/10 08:55",
+      "se": {
+       "nome": "Colégio Santa Inês"
+      }
+     },
+     {
+      "chave": "ex-cli-12",
+      "t": "Cliente cadastrado",
+      "quem": "Automático · 15/10/2025 10:00",
+      "se": {
+       "nome": "Colégio Santa Inês"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "cadastro": {
+  "titulo": "Cadastro do cliente",
+  "campos": [
+   {
+    "r": "Nome fantasia",
+    "v": "{nome}"
+   },
+   {
+    "r": "Razão social",
+    "v": "{razao}"
+   },
+   {
+    "curto": "CPF ou CNPJ"
+   },
+   {
+    "r": "Código externo",
+    "v": "{codigoExterno}"
+   },
+   {
+    "r": "Segmento",
+    "v": "{seg}"
+   },
+   {
+    "curto": "Responsável"
+   },
+   {
+    "curto": "Cliente desde"
+   },
+   {
+    "secao": "Endereço"
+   }
+  ],
+  "_leia": "14/12 (correção dos achados livres do Service, Cad #5 e Cad #31; o Editar tem os campos do Novo: clientes.feature «Criar o cliente» e «Quem é», colaboradores.feature, produtos.feature; telas/criar.json): os campos do bloco são os do Novo, com os rótulos dele («Nome fantasia», não «Nome»); o que o dado de exemplo não tem fica «—». Saíram «Detalhe» (a linha de baixo do card, que junta dois campos) e «Cliente desde» (data de cadastro, que não se edita). O formulário do Editar, com os controles de cada campo, é o comum (motor/11-detalhe-editar.js), pedido ao PM de DS. 15/12 (tela de Clientes do CAD-1): «Cliente desde» volta ao bloco, porque clientes.feature «Resumo da página e edição do cadastro» o lista; no «Editar» ele fica só para leitura (motor/11x-cliente-tela.js)."
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "id": "cadastro-modelos-de-documento-e-mensagem",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Modelos"
+ ],
+ "fonte": "v142: Ajustes › Cadastro › Modelos › Modelos de documento e mensagem (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Modelos",
+  "item": "Modelos de documento e mensagem",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "Modelos de contrato",
+    "n": "3",
+    "tela": "cadastro-modelos-de-contrato"
+   },
+   {
+    "t": "Modelos de relatório",
+    "n": "14",
+    "tela": "cadastro-modelos-de-relatorio"
+   },
+   {
+    "t": "Modelos de documento e mensagem",
+    "n": "18",
+    "tela": "cadastro-modelos-de-documento-e-mensagem"
+   }
+  ],
+  "topo": [
+   {
+    "t": "?",
+    "tipo": "ajuda"
+   },
+   {
+    "t": "+ Novo modelo de documento",
+    "tipo": "pri"
+   },
+   {
+    "t": "⋮",
+    "tipo": "mais"
+   }
+  ],
+  "tipo": "lista",
+  "barra": {
+   "busca": "Buscar",
+   "filtros": true,
+   "ordenar": [
+    "Ordenar: padrão",
+    "Nome A–Z",
+    "Nome Z–A"
+   ]
+  },
+  "antes": [],
+  "criado": {"t": "{Nome do modelo}", "s": "Documento", "d": ["", ""]},
+  "de": "ajustes.cadastros.modelos-de-documento-e-mensagem",
+  "depois": [],
+  "cli": "d0so"
+ }
+}

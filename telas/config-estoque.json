@@ -1,0 +1,54 @@
+{
+ "id": "config-estoque",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Inventários e serviços"
+ ],
+ "fonte": "v142: Ajustes › Configurações › Administrativo › Estoque (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Inventários e serviços",
+  "item": "Estoque",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "Estoque",
+    "n": "2",
+    "tela": "config-estoque"
+   },
+   {
+    "t": "Perfis e acesso",
+    "n": "5",
+    "tela": "config-perfis-e-acesso"
+   },
+   {
+    "t": "Monitoramento do app",
+    "n": "6",
+    "tela": "config-monitoramento-do-app"
+   }
+  ],
+  "topo": [],
+  "tipo": "config",
+  "de": "ajustes.config.estoque",
+  "editar": {
+   "Quando dar baixa no estoque": {
+    "tipo": "escolha",
+    "opcoes": [
+     "Manual",
+     "Ao finalizar a tarefa",
+     "Na etapa do orçamento que movimenta estoque",
+     "Ao faturar",
+     "Ao finalizar a tarefa e ao faturar a venda sem tarefa"
+    ],
+    "padrao": "Ao finalizar a tarefa",
+    "aviso": "Vale a partir de agora: o que já aconteceu não muda o estoque. Desfazer"
+   }
+  },
+  "vai": {
+   "Produtos ›": "ajustes-cadastro"
+  }
+ }
+}

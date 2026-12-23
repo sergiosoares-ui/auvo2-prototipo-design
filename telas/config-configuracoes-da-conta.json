@@ -1,0 +1,114 @@
+{
+ "id": "config-configuracoes-da-conta",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Sua empresa"
+ ],
+ "fonte": "v142: Ajustes › Configurações › Sua empresa › Configurações da conta (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Sua empresa",
+  "item": "Configurações da conta",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "Configurações da conta",
+    "n": "19",
+    "tela": "config-configuracoes-da-conta"
+   },
+   {
+    "t": "Notificações",
+    "n": "1",
+    "tela": "config-notificacoes"
+   },
+   {
+    "t": "Avisos",
+    "n": "8",
+    "tela": "config-avisos"
+   },
+   {
+    "t": "Integrações",
+    "n": "7",
+    "tela": "config-integracoes"
+   },
+   {
+    "t": "Jonas, o agente de IA",
+    "n": "2",
+    "tela": "config-jonas-o-agente-de-ia"
+   },
+   {
+    "t": "Erros registrados",
+    "n": "1",
+    "tela": "config-erros-registrados"
+   }
+  ],
+  "topo": [],
+  "tipo": "config",
+  "de": "ajustes.config.configuracoes-da-conta",
+  "vai": {
+   "Dados da empresa ›": "ajustes-cadastro",
+   "Assinatura da Auvo ›": "ajustes-cadastro"
+  },
+  "secoes": [
+   {
+    "t": "Dados da conta",
+    "linhas": [
+     "Dados da empresa",
+     "Idioma",
+     "Fuso horário da empresa",
+     "Formato da hora",
+     "Minha conta e empresa",
+     "Uso do sistema"
+    ],
+    "com": "bloco"
+   },
+   {
+    "t": "Segurança e permissões",
+    "linhas": [
+     "Segurança",
+     "Permissões por módulo e adesão",
+     "Visibilidade por hierarquia de gestão"
+    ]
+   },
+   {
+    "t": "Mensagens ao cliente",
+    "linhas": [
+     "Notificações ao cliente",
+     "Mensagens prontas",
+     "E-mail de envio e modelos",
+     "Relatórios"
+    ]
+   },
+   {
+    "t": "Implantação",
+    "linhas": [
+     "Conta que nasce pronta",
+     "Padrão de cada configuração",
+     "Preenchimento automático na implantação",
+     "Dados identificados nas notas",
+     "Cadastro de clientes"
+    ]
+   },
+   {
+    "t": "Módulos contratados",
+    "linhas": [
+     "App do técnico",
+     "Contratar o Atendimento (AuvoDesk)"
+    ]
+   }
+  ],
+  "editar": {
+   "Formato da hora": {
+    "tipo": "escolha",
+    "opcoes": [
+     "24 horas (14:30)",
+     "12 horas (2:30 PM)"
+    ],
+    "padrao": "24 horas (14:30)"
+   }
+  }
+ }
+}

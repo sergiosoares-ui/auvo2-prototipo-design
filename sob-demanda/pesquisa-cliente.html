@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesquisa de Satisfação</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../ds/ds-tokens.css">
+<link rel="stylesheet" href="../ds/ds-fundacoes.css">
+<!--
+  A página que o cliente abre pelo link da pesquisa de satisfação de uma OS, sem login (16/12/2026, decisão do PM do Service SVC-1216-82;
+  cadastro-pesquisa-de-satisfacao.feature «O link da pesquisa já respondida e o de uma OS que não existe», @AGE-12). Paridade com o Auvo 1
+  (Auvo_Suite 6d1a33a9bb): Solucao/Auvo_Web/Areas/Sistema/Controllers/PesquisaSatisfacaoController.cs:63-76;
+  Views/PesquisaSatisfacao/DetalheFormulario.cshtml:20-87 (o cabeçalho da empresa e «Pesquisa já respondida!») e Views/PesquisaSatisfacao/Error.cshtml:4-7
+  (título «Não Encontrado», «Tarefa não encontrada!»; no 2.0, «Não encontrado» e «OS não encontrada!», termo do 2.0).
+  17/12/2026, decisão do PM do Service SVC-1216-150 (cadastro-pesquisa-de-satisfacao.feature «O cliente responde a pesquisa pelo link», @AGE-12): o
+  formulário da pesquisa, no mesmo quadro. Paridade com o Auvo 1 (Auvo_Suite 6d1a33a9bb): Views/PesquisaSatisfacao/Formulario.cshtml:95-97 («Nome»,
+  obrigatório), :101-191 (até 3 perguntas de escolha, cada uma obrigatória quando o cadastro diz), :195-196 («Observação», até 500), :204-212 (a nota de
+  1 a 5 estrelas, «Qual a sua satisfação com o serviço prestado?», obrigatória); Scripts/Pages/pesquisa-satisfacao/pesquisaSatisfacao.js:84-137 (o que
+  falta mostra «Este campo é obrigatório.»), :44-45 («Questionário respondido!» no lugar do formulário), :62-69 (a falha ao salvar);
+  Controllers/PesquisaSatisfacaoController.cs:119-139 (o mesmo e-mail que já respondeu não grava de novo). Melhoria do 2.0: o botão «Enviar» (no Auvo 1,
+  «Salvar»), a nota da NPS (0 a 10) e a da CES (escala de esforço, 1 a 5), que só o 2.0 tem (SVC-1216-121).
+  17/12/2026, decisão do PM do Service SVC-1216-170 (paridade; cadastro-pesquisa-de-satisfacao.feature «O cliente responde a pesquisa pelo link»): a pergunta
+  de escolha com a marca «Várias respostas» (a «Múltipla escolha» do Auvo 1) mostra caixas de marcar e aceita várias opções; a sem a marca, botões de opção e
+  uma só (Auvo_Suite 6d1a33a9bb, Views/PesquisaSatisfacao/Formulario.cshtml:112, :143 e :174, «MultiplaEscolha ? "checkbox" : "radio"»; cada opção marcada é
+  uma resposta, Scripts/Pages/pesquisa-satisfacao/pesquisaSatisfacao.js:99-101, :112-114 e :124-126). «Pode marcar mais de uma.» embaixo do título é do 2.0.
+  O protótipo não tem servidor: os parâmetros fazem o papel dele.
+    ?os=<número>          a OS do link (tabelas.tarefas do dados.json); a que não está lá é a OS que não existe. O padrão é a 9932.
+    ?email=<e-mail>       quem abre (o e-mail para quem a pesquisa foi).
+    ?respondida=nao       esse e-mail ainda não respondeu: o formulário da pesquisa padrão da conta. Sem o parâmetro, o e-mail já respondeu:
+                          a página «Pesquisa já respondida!».
+    ?pesquisa=<nome>      faz de conta que a padrão da conta é outra: «NPS», «Pós-instalação» (as do cadastro) ou «CES» (o modelo pronto da CES).
+    ?falha=1              a gravação falha.
+  As perguntas vêm do cadastro (telas/acoes/abas-cadastro.json › pesquisa-de-satisfacao, aba «Perguntas»). A resposta enviada fica no armazenamento do
+  navegador (auvo2-pq-respostas): o mesmo link do mesmo e-mail passa a abrir «Pesquisa já respondida!», e a resposta da pesquisa padrão entra na tabela
+  «Respostas» de Relatórios › Clientes › Pesquisa de satisfação (motor/14l-pesquisa-respostas.js).
+  A empresa é a do exemplo (a mesma da fatura-cliente.html e da equipamento-qr.html).
+-->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo-app); color: var(--texto-principal); font: 400 var(--texto-tamanho-14)/1.5 Inter, system-ui, sans-serif; }
+  .pq { max-width: 880px; margin: var(--md-sys-space-32) auto; padding: var(--md-sys-space-32); background: var(--fundo-superficie); border: 1px solid var(--borda-sutil); border-radius: var(--md-sys-shape-corner-medium); }
+  .pq-cab { display: flex; align-items: flex-start; gap: var(--md-sys-space-16); padding-bottom: var(--md-sys-space-24); border-bottom: 1px solid var(--borda-linha); }
+  .pq-logo { flex: none; width: 56px; height: 56px; border-radius: var(--md-sys-shape-corner-small); background: var(--fundo-faixa); color: var(--texto-secundario); display: grid; place-items: center; font-weight: 700; font-size: var(--texto-tamanho-18); }
+  .pq-cab h1 { margin: 0 0 var(--md-sys-space-8); font-size: var(--texto-tamanho-18); overflow-wrap: anywhere; }
+  .pq-dados { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--md-sys-space-2) var(--md-sys-space-24); margin: 0; }
+  .pq-dados p { margin: 0; color: var(--texto-secundario); font-size: var(--texto-tamanho-13); overflow-wrap: anywhere; }
+  .pq-dados b { color: var(--texto-principal); font-weight: 600; }
+  .pq-msg { text-align: center; padding: var(--md-sys-space-32) 0 var(--md-sys-space-16); }
+  .pq-msg h2 { margin: 0; font-size: var(--texto-tamanho-20); }
+  .pq-msg p { color: var(--texto-secundario); margin: var(--md-sys-space-8) auto 0; max-width: 520px; overflow-wrap: anywhere; }
+  .pq-rod { margin-top: var(--md-sys-space-24); padding-top: var(--md-sys-space-16); border-top: 1px solid var(--borda-linha); color: var(--texto-secundario); font-size: var(--texto-tamanho-12); text-align: center; }
+  /* 16/12 (PM do Service, SVC-1216-306; design): a OS que não existe vinha com o título solto no fundo da página; agora no mesmo quadro das outras, centrado, e continua só com a frase (regra) */
+  .pq-nada { max-width: 880px; margin: var(--md-sys-space-32) auto; padding: var(--md-sys-space-32); background: var(--fundo-superficie); border: 1px solid var(--borda-sutil); border-radius: var(--md-sys-shape-corner-medium); text-align: center; }
+  .pq-nada h1 { margin: 0; font-size: var(--texto-tamanho-20); }
+  /* 17/12 (SVC-1216-150): o formulário. Os campos seguem o Campo do DS da aba de criar (criar.css › .cr-c): rótulo label-large 600, 8 até o campo,
+     campo de 36 com canto do campo, linha de baixo mais forte, o «*» na cor de erro e a mensagem de erro embaixo; 24 entre um campo e o outro */
+  .pq-form { display: flex; flex-direction: column; gap: var(--md-sys-space-24); padding-top: var(--md-sys-space-24); }
+  .pq-intro { margin: 0; color: var(--texto-secundario); font-size: var(--texto-tamanho-13); }
+  .pq-c { display: flex; flex-direction: column; gap: var(--md-sys-space-8); margin: 0; padding: 0; border: 0; min-width: 0; }
+  .pq-c > label, .pq-c > legend { padding: 0; font-size: var(--md-sys-typescale-label-large-size); font-weight: 600; color: var(--texto-principal); overflow-wrap: anywhere; }
+  .pq-c > legend { margin-bottom: var(--md-sys-space-8); }
+  .pq-req { color: var(--risco-texto); }
+  .pq-c input[type=text], .pq-c textarea { font: inherit; font-size: var(--md-sys-typescale-title-small-size); color: var(--texto-principal); background: var(--fundo-superficie); border: 1px solid var(--borda-campo); border-bottom-color: var(--borda-campo-linha); border-radius: var(--canto-campo); padding: 0 var(--md-sys-space-12); width: 100%; }
+  .pq-c input[type=text] { height: var(--altura-36); max-width: 480px; }
+  .pq-c textarea { padding: var(--md-sys-space-8) var(--md-sys-space-12); min-height: 96px; resize: vertical; }
+  .pq-c input:focus-visible, .pq-c textarea:focus-visible, .pq-esc input:focus-visible + span, .pq-nota input:focus-visible + span { outline: 2px solid var(--borda-foco); outline-offset: 1px; }
+  .pq-apoio, .pq-dica { margin: 0; color: var(--texto-secundario); font-size: var(--md-sys-typescale-label-medium-size); }
+  .pq-c > legend + .pq-dica { margin-top: calc(-1 * var(--md-sys-space-8)); } /* 17/12 (SVC-1216-170): a dica fica colada ao título, como o apoio do Campo do DS, e as opções vêm a 8 dela */
+  .pq-erro { margin: 0; color: var(--risco-texto); font-size: var(--md-sys-typescale-label-medium-size); font-weight: 600; }
+  .pq-c.err input[type=text], .pq-c.err textarea { border-color: var(--risco-texto); box-shadow: inset 0 0 0 1px var(--risco-texto); } /* a borda de 2 do erro do Campo do DS, sem mexer no respiro */
+  /* a nota: um grupo de rádios; a estrela (CSAT) e a caixa numerada (NPS e CES) são o rótulo do rádio, que fica fora da vista e segue com o teclado */
+  .pq-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pq-nota { display: flex; flex-wrap: wrap; gap: var(--md-sys-space-8); }
+  .pq-nota label { position: relative; cursor: pointer; }
+  .pq-nota .pq-est span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--md-sys-shape-corner-small); color: var(--borda-campo-linha); }
+  .pq-nota .pq-est svg { width: 32px; height: 32px; fill: currentColor; }
+  .pq-nota .pq-est.on span { color: var(--atencao-texto); }
+  .pq-nota .pq-num span { display: grid; place-items: center; min-width: 40px; height: var(--altura-36); padding: 0 var(--md-sys-space-8); border: 1px solid var(--borda-campo); border-radius: var(--canto-campo); font-size: var(--md-sys-typescale-title-small-size); font-weight: 600; color: var(--texto-principal); background: var(--fundo-superficie); }
+  .pq-nota .pq-num input:checked + span { background: var(--acao-primaria); border-color: var(--acao-primaria); color: var(--texto-sobre-acao); }
+  .pq-escala { display: grid; gap: var(--md-sys-space-8); width: fit-content; max-width: 100%; }
+  .pq-pontas { display: flex; justify-content: space-between; gap: var(--md-sys-space-16); color: var(--texto-secundario); font-size: var(--md-sys-typescale-label-medium-size); }
+  .pq-c.err .pq-nota .pq-num span { border-color: var(--risco-texto); }
+  .pq-esc { display: flex; flex-direction: column; gap: var(--md-sys-space-8); }
+  .pq-esc label { display: inline-flex; align-items: center; gap: var(--md-sys-space-8); cursor: pointer; font-size: var(--md-sys-typescale-title-small-size); width: fit-content; max-width: 100%; }
+  .pq-esc input { accent-color: var(--acao-primaria); width: 16px; height: 16px; margin: 0; flex: none; }
+  .pq-acoes { display: flex; flex-direction: column; align-items: flex-end; gap: var(--md-sys-space-12); padding-top: var(--md-sys-space-8); }
+  .pq-enviar { font: inherit; font-size: var(--md-sys-typescale-title-small-size); font-weight: 600; height: var(--altura-36); padding: 0 var(--md-sys-space-24); border-radius: var(--md-sys-shape-corner-small); border: 1px solid var(--acao-primaria); background: var(--acao-primaria); color: var(--texto-sobre-acao); cursor: pointer; }
+  .pq-enviar[aria-busy=true] { opacity: var(--md-sys-state-disabled-content-opacity); cursor: progress; }
+  .pq-falha { align-self: stretch; margin: 0; padding: var(--md-sys-space-12) var(--md-sys-space-16); border-radius: var(--md-sys-shape-corner-small); background: var(--risco-fundo); color: var(--risco-texto); font-weight: 600; font-size: var(--md-sys-typescale-label-large-size); }
+  @media (max-width: 640px) { .pq { margin: 0; border: 0; border-radius: 0; padding: var(--md-sys-space-16); } .pq-nada { margin: 0; padding: var(--md-sys-space-16); } .pq-acoes { align-items: stretch; } }
+</style>
+</head>
+<body>
+<main id="pq" aria-live="polite"></main>
+<script>
+(function () {
+  'use strict';
+  /* os dados da empresa no cabeçalho, cada um só quando existe (DetalheFormulario.cshtml:43-63) */
+  var EMP = { nome: 'Frescor Clima Ltda', sigla: 'FC', cnpj: '12.345.678/0001-90', email: 'contato@frescor.exemplo.com', tel: '(48) 3222-4100' };
+  var q = new URLSearchParams(location.search), OS = q.get('os') || '9932', EMAIL = q.get('email') || '', RESP = q.get('respondida') !== 'nao', PESQ = q.get('pesquisa') || '', FALHA = q.get('falha') === '1', M = document.getElementById('pq');
+  var GUARDA = 'auvo2-pq-respostas', OBRIG = 'Este campo é obrigatório.';
+  /* a nota da CSAT vinda do Auvo 1 tem no cadastro o nome com que a resposta é gravada («Nota de satisfação», pesquisaSatisfacao.js:135); a página mostra a pergunta do Auvo 1 (Formulario.cshtml:204, Translate.resx pesquisaSatisfacaoNotaLabel) */
+  var PERGUNTA_NOTA = { 'Nota de satisfação': 'Qual a sua satisfação com o serviço prestado?' };
+  /* o modelo pronto da CES (só o 2.0 tem; SVC-1216-150): a pergunta de esforço, de «Muito difícil» a «Muito fácil», e o comentário */
+  var CES = [['', 'Quão fácil foi resolver o que você precisava com a nossa empresa?', 'Esforço de 1 a 5 · obrigatória'], ['', 'Comentário', 'Texto']];
+  var ESFORCO = ['Muito difícil', 'Difícil', 'Nem fácil nem difícil', 'Fácil', 'Muito fácil'];
+  var ESTRELA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.53L12 17.49l-5.87 3.08 1.12-6.53L2.5 9.41l6.56-.95z"/></svg>';
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function le() { try { return JSON.parse(localStorage.getItem(GUARDA) || '[]') || []; } catch (e) { return []; } }
+  function grava(r) { try { var L = le(); L.push(r); localStorage.setItem(GUARDA, JSON.stringify(L)); } catch (e) { /* sem armazenamento: a resposta vale só nesta página */ } }
+  function jaRespondeu() { return le().some(function (r) { return String(r.os) === String(OS) && String(r.email || '') === EMAIL; }); }
+  function cab() { return '<header class="pq-cab" data-pq-cab=""><div class="pq-logo" role="img" aria-label="Logo de ' + esc(EMP.nome) + '">' + esc(EMP.sigla) + '</div><div><h1>Pesquisa de Satisfação</h1><div class="pq-dados">' +
+      [['Empresa:', EMP.nome], ['CNPJ:', EMP.cnpj], ['Email:', EMP.email], ['Telefone:', EMP.tel]].filter(function (x) { return x[1]; }).map(function (x) { return '<p>' + esc(x[0]) + ' <b>' + esc(x[1]) + '</b></p>'; }).join('') + '</div></div></header>'; }
+  function rod() { return '<footer class="pq-rod">© ' + new Date().getFullYear() + ' ' + esc(EMP.nome) + ' · Desenvolvido por Auvo</footer>'; }
+  /* a OS que não existe: só o texto, sem o cabeçalho da empresa (Error.cshtml:4-7) */
+  function naoEncontrada() { document.title = 'Não encontrado'; M.className = 'pq-nada'; M.innerHTML = '<h1 data-pq-nao="">OS não encontrada!</h1>'; }
+  /* o e-mail que já respondeu: o cabeçalho e «Pesquisa já respondida!» no lugar das perguntas (DetalheFormulario.cshtml:87) */
+  function respondida() { document.title = 'Pesquisa de Satisfação'; M.className = 'pq';
+    M.innerHTML = cab() + '<section class="pq-msg"><h2 data-pq-resp="">Pesquisa já respondida!</h2></section>' + rod(); }
+  /* cada pergunta do cadastro vira um campo: [texto, descrição] → tipo, opções e se é obrigatória */
+  function campo(p, i) { var tx = p[1], ds = String(p[2] || ''), ob = /obrigatória/.test(ds), m;
+    if (/estrelas|^De 1 a 5/.test(ds)) return { k: 'q' + i, t: PERGUNTA_NOTA[tx] || tx, grava: tx, tipo: 'estrelas', ob: ob, nota: true };
+    if (/^De 0 a 10/.test(ds)) return { k: 'q' + i, t: tx, grava: tx, tipo: 'nps', ob: ob, nota: true };
+    if (/^Esforço de 1 a 5/.test(ds)) return { k: 'q' + i, t: tx, grava: tx, tipo: 'esforco', ob: ob, nota: true };
+    if (/^Sim\/não/i.test(ds)) return { k: 'q' + i, t: tx, grava: tx, tipo: 'escolha', op: ['Sim', 'Não'], ob: ob };
+    /* 17/12 (SVC-1216-170): a pergunta de escolha do cadastro («Escolha · <opções>»), com a marca «várias respostas» quando aceita mais de uma (Formulario.cshtml:112) */
+    if ((m = /^Escolha · ([^·]+)/.exec(ds))) return { k: 'q' + i, t: tx, grava: tx, tipo: 'escolha', op: m[1].split(',').map(function (s) { return s.trim(); }), ob: ob, varias: /·\s*várias respostas/.test(ds) };
+    return { k: 'q' + i, t: tx, grava: tx, tipo: 'texto', ob: false }; }
+  function rot(c, id) { return '<label' + (id ? ' for="' + id + '"' : '') + '>' + esc(c.t) + (c.ob ? ' <span class="pq-req" aria-hidden="true">*</span>' : '') + '</label>'; }
+  function legenda(c) { return '<legend>' + esc(c.t) + (c.ob ? ' <span class="pq-req" aria-hidden="true">*</span>' : '') + '</legend>'; }
+  function erroDe(c) { return '<p class="pq-erro" id="' + c.k + '-er" data-pq-erro="" hidden>' + OBRIG + '</p>'; }
+  function radios(c, vals, desenho) { return vals.map(function (v, j) { var id = c.k + '-' + j, r = desenho(v, j);
+      return '<label class="' + r.cls + '" for="' + id + '"><input class="pq-sr" type="radio" id="' + id + '" name="' + c.k + '" value="' + esc(v) + '"' + (c.ob ? ' required' : '') + '><span>' + r.html + '</span><span class="pq-sr">' + esc(r.leitura) + '</span></label>'; }).join(''); }
+  function htmlCampo(c) {
+    var at = ' data-pq-campo="' + c.k + '" data-pq-tipo="' + c.tipo + '"' + (c.ob ? ' data-pq-ob=""' : '');
+    if (c.tipo === 'texto') return '<div class="pq-c"' + at + '>' + rot(c, c.k + '-in') + '<textarea id="' + c.k + '-in" maxlength="500" rows="4" aria-describedby="' + c.k + '-ap"></textarea><p class="pq-apoio" id="' + c.k + '-ap">Opcional. Até 500 caracteres.</p></div>';
+    /* 17/12 (SVC-1216-170): com «Várias respostas», caixas de marcar (Formulario.cshtml:112 e :119, type=checkbox) e a dica «Pode marcar mais de uma.»; sem a marca, botões de opção */
+    if (c.tipo === 'escolha') { var tp = c.varias ? 'checkbox' : 'radio';
+      return '<fieldset class="pq-c"' + at + (c.varias ? ' data-pq-varias=""' : '') + ' aria-describedby="' + (c.varias ? c.k + '-dc ' : '') + c.k + '-er">' + legenda(c) + (c.varias ? '<p class="pq-dica" id="' + c.k + '-dc">Pode marcar mais de uma.</p>' : '') + '<div class="pq-esc">' + c.op.map(function (o, j) { var id = c.k + '-' + j;
+        return '<label for="' + id + '"><input type="' + tp + '" id="' + id + '" name="' + c.k + '" value="' + esc(o) + '"' + (c.ob && !c.varias ? ' required' : '') + '>' + esc(o) + '</label>'; }).join('') + '</div>' + erroDe(c) + '</fieldset>'; }
+    var corpo = '';
+    if (c.tipo === 'estrelas') corpo = radios(c, [1, 2, 3, 4, 5], function (v) { return { cls: 'pq-est', html: ESTRELA, leitura: v + (v === 1 ? ' estrela' : ' estrelas') }; });
+    else if (c.tipo === 'nps') corpo = radios(c, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], function (v) { return { cls: 'pq-num', html: String(v), leitura: '' }; }) ;
+    else corpo = radios(c, [1, 2, 3, 4, 5], function (v) { return { cls: 'pq-num', html: String(v), leitura: ESFORCO[v - 1] }; });
+    var pontas = c.tipo === 'nps' ? ['0 · Nada provável', '10 · Muito provável'] : c.tipo === 'esforco' ? ['1 · ' + ESFORCO[0], '5 · ' + ESFORCO[4]] : null;
+    return '<fieldset class="pq-c"' + at + ' aria-describedby="' + c.k + '-er">' + legenda(c) + '<div class="pq-escala"><div class="pq-nota">' + corpo + '</div>' +
+      (pontas ? '<div class="pq-pontas" aria-hidden="true"><span>' + esc(pontas[0]) + '</span><span>' + esc(pontas[1]) + '</span></div>' : '') + '</div>' + erroDe(c) + '</fieldset>'; }
+  function aResponder(P, T, D) { document.title = 'Pesquisa de Satisfação'; M.className = 'pq';
+    var C = P.perguntas.map(campo), nome = { k: 'nome', t: 'Nome', ob: true, tipo: 'nome' };
+    M.innerHTML = cab() + '<form class="pq-form" data-pq-form="" data-pq-pesquisa="' + esc(P.nome) + '" novalidate>' +
+      '<p class="pq-intro">Os campos com <span class="pq-req">*</span> são obrigatórios.</p>' +
+      '<div class="pq-c" data-pq-campo="nome" data-pq-tipo="nome" data-pq-ob="">' + rot(nome, 'nome-in') + '<input type="text" id="nome-in" autocomplete="name" maxlength="250" required aria-describedby="nome-er">' + erroDe(nome) + '</div>' +
+      C.map(htmlCampo).join('') +
+      '<div class="pq-acoes"><p class="pq-falha" role="alert" data-pq-falha="" hidden>Não foi possível salvar a sua resposta. Tente novamente em instantes.</p><button type="submit" class="pq-enviar" data-pq-enviar="">Enviar</button></div></form>' + rod();
+    var F = M.querySelector('form');
+    /* a estrela acende até a escolhida (Formulario.cshtml:205-211; pesquisaSatisfacao.js:150-155) */
+    F.addEventListener('change', function (e) { var c = e.target.closest('[data-pq-campo]'); if (!c) return; marcaErro(c, false);
+      if (c.getAttribute('data-pq-tipo') === 'estrelas') { var v = +e.target.value; [].forEach.call(c.querySelectorAll('.pq-est'), function (l, j) { l.classList.toggle('on', j < v); }); } });
+    F.addEventListener('input', function (e) { var c = e.target.closest('[data-pq-campo]'); if (c && e.target.value.trim()) marcaErro(c, false); });
+    F.addEventListener('submit', function (e) { e.preventDefault(); envia(F, P, C, T, D); }); }
+  function marcaErro(c, on) { c.classList.toggle('err', on); var er = c.querySelector('[data-pq-erro]'); if (er) er.hidden = !on; var i = c.querySelector('input[type=text], textarea'); if (i) { if (on) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); } }
+  function valor(c) { var t = c.getAttribute('data-pq-tipo'); if (t === 'nome') return c.querySelector('input').value.trim(); if (t === 'texto') return c.querySelector('textarea').value.trim(); return [].map.call(c.querySelectorAll('input:checked'), function (x) { return x.value; }).join(', '); } /* 17/12 (SVC-1216-170): a de «Várias respostas» tem uma ou mais */
+  /* «Enviar»: o que falta e é obrigatório mostra «Este campo é obrigatório.» e nada é enviado (pesquisaSatisfacao.js:84-133); com tudo, grava e troca o formulário por «Questionário respondido!» (:44-45) */
+  function envia(F, P, C, T, D) { var b = F.querySelector('[data-pq-enviar]'), fa = F.querySelector('[data-pq-falha]'); if (b.getAttribute('aria-busy') === 'true') return; fa.hidden = true;
+    var falta = [].filter.call(F.querySelectorAll('[data-pq-campo]'), function (c) { var f = c.hasAttribute('data-pq-ob') && !valor(c); marcaErro(c, f); return f; });
+    if (falta.length) { var i = falta[0].querySelector('input, textarea'); falta[0].scrollIntoView({ block: 'center' }); if (i) i.focus({ preventScroll: true }); return; }
+    b.setAttribute('aria-busy', 'true'); b.textContent = 'Enviando';
+    setTimeout(function () { b.removeAttribute('aria-busy'); b.textContent = 'Enviar';
+      if (FALHA) { fa.hidden = false; return; } /* o que foi preenchido continua (pesquisaSatisfacao.js:62-69) */
+      var nota = C.filter(function (c) { return c.nota; })[0], txt = C.filter(function (c) { return c.tipo === 'texto'; })[0], cli = ((D.tabelas || {}).clientes || {})[T.cli] || {};
+      var R = { os: OS, email: EMAIL, pesquisa: P.nome, padrao: P.padrao, nome: valor(F.querySelector('[data-pq-campo="nome"]')), nota: nota ? valor(F.querySelector('[data-pq-campo="' + nota.k + '"]')) : '',
+        obs: txt ? valor(F.querySelector('[data-pq-campo="' + txt.k + '"]')) : '', cliente: cli.nome || '', tecnico: T.tec || '', data: String(D.HOJE || '').slice(8, 10) + '/' + String(D.HOJE || '').slice(5, 7),
+        /* 17/12 (SVC-1216-170): cada opção marcada é uma resposta da pergunta, como o Auvo 1 grava (pesquisaSatisfacao.js:99-101) */
+        respostas: [].concat.apply([], C.filter(function (c) { return c.tipo === 'escolha'; }).map(function (c) { return [].map.call(F.querySelectorAll('[data-pq-campo="' + c.k + '"] input:checked'), function (x) { return [c.grava, x.value]; }); })) };
+      if (!jaRespondeu()) grava(R); /* o mesmo e-mail que já respondeu não grava de novo (PesquisaSatisfacaoController.cs:125-128) */
+      var fim = document.createElement('section'); fim.className = 'pq-msg'; fim.innerHTML = '<h2 data-pq-ok="" tabindex="-1">Questionário respondido!</h2>'; F.replaceWith(fim); fim.firstChild.focus(); }, 400); }
+  /* a pesquisa padrão da conta (a linha «Padrão da conta» do cadastro), ou a do ?pesquisa=; as perguntas, da aba «Perguntas» do cadastro dela */
+  function pesquisa(D, A) { var L = []; (((D.ajustes || {}).cadastros || {})['pesquisa-de-satisfacao'] || []).forEach(function (b) { L = L.concat(b.linhas || []); });
+    var I = ((A || {})['pesquisa-de-satisfacao'] || {}).itens || {}, pad = L.filter(function (l) { return /Padrão da conta/.test(l.s || ''); })[0], nm = PESQ || (pad ? pad.t : '');
+    if (/^CES$/i.test(nm) && !I[nm]) return { nome: 'CES', padrao: false, perguntas: CES };
+    var P = ((I[nm] || {}).Perguntas || [])[0], lista = P && P.c && P.c[0] ? P.c[0][1] : [];
+    return { nome: nm, padrao: !!pad && pad.t === nm, perguntas: lista || [] }; }
+  function mostra(D, A) { var T = ((D.tabelas || {}).tarefas) || [], t = T.filter(function (x) { return String(x.n) === String(OS); })[0];
+    if (!t) { naoEncontrada(); return; } if (RESP || jaRespondeu()) respondida(); else aResponder(pesquisa(D, A), t, D); }
+  Promise.all([fetch('../dados.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }), fetch('../telas/acoes/abas-cadastro.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })])
+    .then(function (x) { mostra(x[0], x[1]); }).catch(function () { naoEncontrada(); });
+})();
+</script>
+</body>
+</html>

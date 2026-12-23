@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório da OS</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../ds/ds-tokens.css">
+<link rel="stylesheet" href="../ds/ds-fundacoes.css">
+<!--
+  A página da OS que o cliente abre pelo link (OS digital), sem login, com o selo de integridade da OS assinada (16/12/2026, decisão do PM do Service
+  SVC-1216-81; config-agenda.feature «Selo de integridade da OS assinada», @AGE-13). Paridade com o Auvo 1 (Auvo_Suite 6d1a33a9bb, AT-1897):
+  Solucao/Auvo_Web/Areas/Sistema/Views/Informacoes/OsDigital.cshtml:27-41 (o bloco «Integridade do documento», no fim da página: o cadeado, «Documento selado
+  contra alteração em <data>. Qualquer alteração posterior é indicada pelo leitor de PDF.», a situação do carimbo e o SHA-256 do arquivo selado);
+  Areas/Sistema/Controllers/InformacoesController.cs:1079-1182 (o download entrega o PDF selado), :1422-1427 (selo mais antigo que a assinatura: sela de novo)
+  e :1441 (a frase da falha); Auvo_Componentes/Utilidades/UtilSeloOs.cs:31-39 (a hora no fuso, dd/MM/yyyy HH:mm).
+  Só o que a regra pede está desenhado: os dados da OS, a assinatura, «Baixar PDF» e o selo. O relatório completo, com as partes que a conta escolhe, é o
+  da aba «Relatório da OS» (AGE-11) e não se repete aqui.
+  O protótipo não tem servidor: os parâmetros fazem o papel dele.
+    ?os=<número>        a OS (tabelas.tarefas do dados.json); o padrão é a 9932, assinada. A OS sem «assinatura» no dado (9925, 9927) não tem o selo.
+    ?selo=confirmado    o carimbo confirmado pela autoridade (o padrão);
+    ?selo=provisorio    o carimbo ainda não confirmado;
+    ?selo=refazendo     a OS foi assinada de novo e o selo novo ainda não ficou pronto: o bloco não aparece;
+    ?pdf=falha          o PDF selado não pode ser obtido agora: «Baixar PDF» dá a frase da falha.
+  SIMULADO: a hora do selo é a do fim da OS mais 2 minutos; a autoridade de carimbo é um nome de exemplo; o SHA-256 é o de um texto com o número da OS
+  (crypto.subtle), não o de um PDF.
+-->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo-app); color: var(--texto-principal); font: 400 var(--texto-tamanho-14)/1.5 Inter, system-ui, sans-serif; }
+  .od { max-width: 900px; margin: var(--md-sys-space-32) auto var(--md-sys-space-16); padding: var(--md-sys-space-32); background: var(--fundo-superficie); border: 1px solid var(--borda-sutil); border-radius: var(--md-sys-shape-corner-medium); }
+  .od-cab { display: flex; align-items: center; gap: var(--md-sys-space-16); padding-bottom: var(--md-sys-space-24); border-bottom: 1px solid var(--borda-linha); }
+  .od-logo { flex: none; width: 56px; height: 56px; border-radius: var(--md-sys-shape-corner-small); background: var(--fundo-faixa); color: var(--texto-secundario); display: grid; place-items: center; font-weight: 700; font-size: var(--texto-tamanho-18); }
+  .od-cab > div:nth-child(2) { flex: 1 1 auto; min-width: 0; }
+  .od-cab h1 { margin: 0; font-size: var(--texto-tamanho-18); overflow-wrap: anywhere; }
+  .od-cab p { margin: 0; color: var(--texto-secundario); font-size: var(--texto-tamanho-13); overflow-wrap: anywhere; }
+  .od-bt { flex: none; cursor: pointer; font: inherit; font-weight: 600; min-height: var(--md-sys-control-height-medium); padding: 6px 14px; border-radius: var(--md-sys-shape-corner-small); border: 1px solid var(--borda-campo); background: var(--fundo-superficie); color: var(--acao-primaria); }
+  .od-bt:focus-visible { outline: 2px solid var(--borda-foco); outline-offset: 2px; }
+  .od h2 { margin: var(--md-sys-space-24) 0 var(--md-sys-space-8); font-size: var(--texto-tamanho-16); overflow-wrap: anywhere; }
+  dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--md-sys-space-4) var(--md-sys-space-16); margin: 0; }
+  dt { color: var(--texto-secundario); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  .od-aviso { margin: var(--md-sys-space-16) 0 0; padding: var(--md-sys-space-12) var(--md-sys-space-16); border-radius: var(--md-sys-shape-corner-medium); background: var(--risco-fundo); color: var(--risco-texto); }
+  .od-aviso[hidden] { display: none; }
+  .od-ok { margin: var(--md-sys-space-16) 0 0; color: var(--texto-secundario); }
+  .od-ok[hidden] { display: none; }
+  /* o bloco do selo: o do Auvo 1 (OsDigital.cshtml:34-38), com os tokens do 2.0 (a borda e o título na cor da marca) */
+  .od-selo { max-width: 900px; margin: 0 auto var(--md-sys-space-32); padding: var(--md-sys-space-16) var(--md-sys-space-24); border: 1px solid var(--borda-sutil); border-radius: var(--md-sys-shape-corner-small); background: var(--fundo-superficie); color: var(--texto-secundario); font-size: var(--texto-tamanho-13); overflow-wrap: anywhere; word-break: break-all; }
+  .od-selo strong { display: block; color: var(--acao-primaria); font-size: var(--texto-tamanho-14); word-break: normal; }
+  .od-selo p { margin: var(--md-sys-space-4) 0 0; }
+  .od-selo p:first-of-type { word-break: normal; }
+  .od-rod { color: var(--texto-secundario); font-size: var(--texto-tamanho-12); text-align: center; margin: 0 0 var(--md-sys-space-32); }
+  @media (max-width: 640px) { .od { margin: 0; border: 0; border-radius: 0; padding: var(--md-sys-space-16); } .od-cab { flex-wrap: wrap; } .od-selo { margin: 0 var(--md-sys-space-16) var(--md-sys-space-16); } }
+</style>
+</head>
+<body>
+<main id="od" aria-live="polite"></main>
+<script>
+(function () {
+  'use strict';
+  var EMP = { nome: 'Frescor Clima Ltda', sigla: 'FC', tel: '(48) 3222-4100', email: 'contato@frescor.exemplo.com' };
+  var ACT = 'ACT Exemplo Carimbo do Tempo';
+  var q = new URLSearchParams(location.search), OS = q.get('os') || '9932', SELO = q.get('selo') || 'confirmado', FALHA = q.get('pdf') === 'falha', M = document.getElementById('od');
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function dia(x) { return String(x || '').slice(0, 10).split('-').reverse().join('/'); }
+  function sha(t) { if (!window.crypto || !crypto.subtle) return Promise.resolve(''); return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (b) { return [].map.call(new Uint8Array(b), function (x) { return (x < 16 ? '0' : '') + x.toString(16); }).join(''); }); }
+  /* «Juliana Prado · no local» → «Coletada no local · Juliana Prado» (a mesma frase da página da OS, motor/11w-assinatura-os.js) */
+  function assFrase(a) { var p = String(a || '').split(' · '); return 'Coletada ' + (p[1] || 'no local') + (p[0] ? ' · ' + p[0] : ''); }
+  function nada() { document.title = 'OS não encontrada'; M.className = 'od'; M.innerHTML = '<h1 data-od-nao="">OS não encontrada.</h1>'; }
+  function mostra(D) { var T = ((D.tabelas || {}).tarefas) || [], t = T.filter(function (x) { return String(x.n) === String(OS); })[0]; if (!t) { nada(); return; }
+    var c = (((D.tabelas || {}).clientes) || {})[t.cli] || {}, ass = String(t.assinatura || '').trim(), fim = t.fim || String(t.data || '').slice(0, 10);
+    document.title = 'Relatório da OS ' + t.n;
+    M.className = 'od'; M.setAttribute('data-od-cli', c.nome || t.cli || '');
+    M.innerHTML = '<header class="od-cab"><div class="od-logo" role="img" aria-label="Logo de ' + esc(EMP.nome) + '">' + esc(EMP.sigla) + '</div><div><h1>' + esc(EMP.nome) + '</h1><p>' + esc(EMP.tel) + ' · ' + esc(EMP.email) + '</p></div>' +
+      '<button type="button" class="od-bt" data-od-pdf="">Baixar PDF</button></header>' +
+      '<p class="od-aviso" role="alert" data-od-falha="" hidden></p><p class="od-ok" role="status" data-od-baixou="" hidden></p>' +
+      '<h2 data-od-tt="">Relatório da OS #' + esc(t.n) + ' · ' + esc(t.titulo || '') + '</h2><dl data-od-dados=""><dt>Cliente</dt><dd>' + esc(c.nome || t.cli || '') + '</dd>' +
+      (t.tipo ? '<dt>Tipo</dt><dd>' + esc(t.tipo) + '</dd>' : '') + '<dt>Feito em</dt><dd>' + esc(dia(t.data)) + '</dd>' + (t.tec ? '<dt>Técnico</dt><dd>' + esc(t.tec) + '</dd>' : '') + '<dt>Status</dt><dd>' + esc(t.st || '') + '</dd></dl>' +
+      '<h2>Assinatura do cliente</h2><p data-od-ass="">' + esc(ass ? assFrase(ass) : 'Pendente') + '</p>';
+    var rod = '<p class="od-rod">© ' + new Date().getFullYear() + ' ' + esc(EMP.nome) + ' · Desenvolvido por Auvo</p>';
+    /* o selo só na OS assinada e só o selo vigente (o «refazendo» é o selo mais antigo que a assinatura nova: não aparece) */
+    if (!ass || SELO === 'refazendo') { M.insertAdjacentHTML('afterend', rod); return; }
+    var quando = dia(fim) + ' 11:42', carimbo = SELO === 'provisorio' ? 'Carimbo de tempo provisório (aguardando confirmação da autoridade de carimbo).' : 'Carimbo de tempo confirmado por ' + ACT + '.';
+    sha('OS ' + t.n + ' · ' + ass + ' · ' + quando).then(function (h) {
+      M.insertAdjacentHTML('afterend', '<section class="od-selo" id="bloco-selo-integridade" aria-label="Integridade do documento" data-od-selo=""><strong>Integridade do documento</strong>' +
+        '<p data-od-selado=""><span aria-hidden="true">&#128274;</span> Documento selado contra alteração em ' + esc(quando) + '. Qualquer alteração posterior é indicada pelo leitor de PDF.</p>' +
+        '<p data-od-carimbo="">' + esc(carimbo) + '</p><p data-od-sha="">SHA-256 do arquivo selado: ' + esc(h) + '</p></section>' + rod); }); }
+  M.addEventListener('click', function (e) { var b = e.target.closest('[data-od-pdf]'); if (!b) return; var f = M.querySelector('[data-od-falha]'), o = M.querySelector('[data-od-baixou]');
+    if (FALHA) { o.hidden = true; f.textContent = 'Não foi possível obter o documento selado agora. Tente novamente em instantes.'; f.hidden = false; return; }
+    f.hidden = true; o.textContent = 'OS_' + OS + '_' + (M.getAttribute('data-od-cli') || 'cliente') + '.pdf baixado.'; o.hidden = false; });
+  fetch('../dados.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(mostra).catch(nada);
+})();
+</script>
+</body>
+</html>

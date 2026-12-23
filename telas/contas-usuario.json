@@ -1,0 +1,23 @@
+{
+ "fonte": "MIG-CASCA-3 (Desenho W, 06/12): as contas do menu do usuário e a conta de teste, como a v142 (prototipo/v1-equipe-atend-r108.js:190-215, contas conectadas neste navegador; prototipo/v1-teste-gratis-2-r110.js, conta de teste e «Limpar dados de teste», RB-199 e RB-208). Só do protótipo.",
+ "contas": [
+  {"nome": "Brisa Norte Climatização", "papel": "Gestor"},
+  {"nome": "Gelo Fácil Refrigeração", "papel": "Administrador"},
+  {"nome": "Serra Azul Elétrica", "papel": "Gestor"},
+  {"nome": "Polo Frio Manutenção", "papel": "Usuário"}
+ ],
+ "teste": {"nome": "Clima Norte Refrigeração"},
+ "itens": {"entrar": "Entrar na conta de teste (protótipo)", "limpar": "Limpar dados de teste", "sair": "Sair da conta de teste (protótipo)", "conta": "Conta e cobrança", "passos": "Primeiros passos"},
+ "atraso": {"titulo": "Pagamento da Auvo em atraso", "texto": "O trabalho segue até 31/10/2026, a data do bloqueio.", "acao": "Regularizar", "vai": "cadastro-assinatura-da-auvo", "menuEntra": "Ver conta com a assinatura em atraso", "menuSai": "Ver conta com a assinatura em dia", "entrou": "Protótipo: a conta aparece com a assinatura em atraso.", "saiu": "Protótipo: a conta aparece com a assinatura em dia."},
+ "avisos": {
+  "troca": "Você entrou na conta {nome} ({papel}), sem digitar a senha. Para voltar, abra o menu do usuário.",
+  "sai": "Voltou à conta {nome} (protótipo).",
+  "limpo": "Dados de teste limpos. A configuração padrão ficou."
+ },
+ "limpar": {
+  "titulo": "Limpar os dados de teste?",
+  "efeito": "Saem só os registros de exemplo que a Auvo pôs na conta de {nome}. A configuração padrão fica, e você pode editá-la.",
+  "lista": ["Saem os clientes, a equipe, as tarefas, os orçamentos, os contratos, as faturas e as contas de exemplo", "Fica a configuração padrão: tipos de tarefa, questionário, formas de pagamento, modelo de relatório e os dados da empresa", "Registro de exemplo que você editou ou ligou a um seu fica, e deixa de ser exemplo"],
+  "palavra": "Limpar"
+ }
+}

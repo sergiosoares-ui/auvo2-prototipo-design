@@ -1,0 +1,1242 @@
+{
+ "nota": "Mapa da Agenda: dados e textos do estudo estudos/mapa-tecnicos-2026-11-10/mapa.html (versão final, Maira 11/11, #1111-discovery-27, -30 a -38), sem mudança; a data «Hoje» sai de dados.json › HOJE. 12/11 (Maira, #1112-discovery-13): «Clientes» no O que ver, «Lista de técnicos» no O que ver e o fundo em mosaico local. 12/11 15h19 (LV-4): «Clientes» saiu de «No mapa» (sem pinos) e virou a lista de clientes na coluna da direita, no lugar do A planejar. 12/11 16h50 (#1112-discovery-37): colunas no O que ver, uma de cada lado; sem o botão «A planejar» sobre o mapa. 12/11 19h (#1112-discovery-66): monitoramento por técnico (dados.monitoramento) é fictício e coerente com o estado, a hora da localização e as tarefas do dia de cada um (Simulado; sem rótulo na tela, regra da Maira de 25/10); camadas Rotas, Linha do tempo e Legenda saíram; «Clientes no mapa» entrou. 13/11 (Maira, #1113-discovery-17): t16 a t18 são tarefas agendadas de outros dias (campo «dia» = dias depois de hoje, «tec» = técnico), dado de exemplo, para o Período do mapa mostrar quais agendadas aparecem. 13/11 (Maira, MP-10/MP-9, lote mapa-2026-11-13-d): cada tarefa, técnico e item A planejar ganhou «ll» [lat, lng] sobre terra, num endereço plausível do fundo local; «p» (viewBox 1000×620) passa a ser calculado de «ll» no mapa.js com a mesma projeção da rota (o fundo não escala com o contêiner). Paradas da rota (telas/rotas.json): t1 e t2 = paradas de Carlos (pontos 24 e 91), t12 = parada de Bruno (ponto 14). Dado fictício. · 16/12 (3ª passada da tela de Colaboradores, conserto de dado da revisão independente): Diego Ramos é contato de cliente (dados.json, Academia Corpo Forte) e sai dos técnicos; entra a Fernanda Costa, «Parado» em Colaboradores, com a posição e a OS dele; o GPS do Paulo fica desligado desde 14:12, como em Colaboradores (o relógio do Mapa, 10:40, e o de Colaboradores, 14:40, seguem diferentes). · 16/12 (integração, pedido do PM do Service): o «desde» do GPS desligado do Paulo passa a 10:35, o horário da última posição dele (loc), antes do relógio do Mapa (agora 10:40); era 14:12, o horário de Colaboradores, que tem outro relógio (09/10 14:40), e ficava depois do agora.",
+ "dados": {
+  "agora": "10:40",
+  "data": "Hoje, 10/11",
+  "statusTarefa": {
+   "Finalizada": {
+    "cor": "#15803D",
+    "icone": "CircleCheck"
+   },
+   "Em andamento": {
+    "cor": "#1D4ED8",
+    "icone": "LoaderCircle"
+   },
+   "Planejada": {
+    "cor": "#60606C",
+    "icone": "CalendarCheck"
+   },
+   "Atrasada": {
+    "cor": "#B91C1C",
+    "icone": "TriangleAlert"
+   },
+   "Em pausa": {
+    "cor": "#027AB8",
+    "icone": "Pause"
+   }
+  },
+  "estadosTecnico": {
+   "desl": {
+    "texto": "Em movimento",
+    "icone": "Car",
+    "cor": "#60606C"
+   },
+   "atend": {
+    "texto": "Em campo",
+    "icone": "LoaderCircle",
+    "cor": "#1D4ED8"
+   },
+   "parado": {
+    "texto": "Parado",
+    "icone": "Clock",
+    "cor": "#60606C"
+   },
+   "gps": {
+    "texto": "GPS desligado",
+    "icone": "MapPinOff",
+    "cor": "#60606C"
+   },
+   "disp": {
+    "texto": "Disponível",
+    "icone": "User",
+    "cor": "var(--status-azul)"
+   },
+   "indisp": {
+    "texto": "Indisponível",
+    "icone": "CalendarX",
+    "cor": "var(--texto-secundario)"
+   },
+   "semsinal": {
+    "texto": "Sem sinal",
+    "icone": "WifiOff",
+    "cor": "var(--texto-secundario)"
+   }
+  },
+  "tarefas": {
+   "t1": {
+    "t": "Preventiva mensal · áreas comuns",
+    "u": "Manutenção · Condomínio Parque das Águas",
+    "h": "08:00",
+    "d": 1,
+    "s": "Finalizada",
+    "p": [
+     300,
+     190
+    ],
+    "ll": [
+     -27.603539,
+     -48.585079
+    ]
+   },
+   "t2": {
+    "t": "Instalação 2 splits",
+    "u": "Projeto 1024 · Padaria Bom Grão",
+    "h": "09:00",
+    "d": 3,
+    "s": "Em andamento",
+    "p": [
+     420,
+     262
+    ],
+    "ll": [
+     -27.572121,
+     -48.53461
+    ]
+   },
+   "t3": {
+    "t": "Corretiva split da recepção",
+    "u": "Avulsa · Clínica Vida Sul",
+    "h": "11:00",
+    "d": 2,
+    "s": "Em pausa",
+    "p": [
+     668,
+     372
+    ],
+    "ll": [
+     -27.605,
+     -48.52
+    ]
+   },
+   "t5": {
+    "t": "Instalação da câmara fria do açougue",
+    "u": "Avulsa · Mercado Central São José",
+    "h": "08:00",
+    "d": 27,
+    "s": "Finalizada",
+    "p": [
+     232,
+     432
+    ],
+    "ll": [
+     -27.572578,
+     -48.531177
+    ]
+   },
+   "t6": {
+    "t": "Preventiva do split da sala de reunião",
+    "u": "Avulsa · Escritório Nunes Advocacia",
+    "h": "16:30",
+    "d": 1,
+    "s": "Planejada",
+    "p": [
+     372,
+     548
+    ],
+    "ll": [
+     -27.5965,
+     -48.5475
+    ]
+   },
+   "t7": {
+    "t": "Gelo na evaporadora",
+    "u": "Avulsa · Rede Bom Preço Supermercados",
+    "h": "09:00",
+    "d": 2.5,
+    "s": "Em andamento",
+    "p": [
+     706,
+     150
+    ],
+    "ll": [
+     -27.595,
+     -48.615
+    ]
+   },
+   "t8": {
+    "t": "Manutenção da câmara fria",
+    "u": "Avulsa · Supermercado Ilha",
+    "h": "13:30",
+    "d": 2,
+    "s": "Planejada",
+    "p": [
+     884,
+     256
+    ],
+    "ll": [
+     -27.599,
+     -48.595
+    ]
+   },
+   "t10": {
+    "t": "Corretiva splits do restaurante do hotel",
+    "u": "Avulsa · Hotel Vista da Lagoa",
+    "h": "14:00",
+    "d": 2,
+    "s": "Em pausa",
+    "p": [
+     96,
+     92
+    ],
+    "ll": [
+     -27.592,
+     -48.49
+    ]
+   },
+   "t11": {
+    "t": "Corretiva chiller 02",
+    "u": "Projeto 1027 · Hospital São Lucas",
+    "h": "08:00",
+    "d": 2,
+    "s": "Atrasada",
+    "p": [
+     884,
+     560
+    ],
+    "ll": [
+     -27.592,
+     -48.58
+    ]
+   },
+   "t12": {
+    "t": "Troca de compressor 18k",
+    "u": "Avulsa · Mercado Central São José",
+    "h": "08:00",
+    "d": 1.5,
+    "s": "Em pausa",
+    "p": [
+     352,
+     108
+    ],
+    "ll": [
+     -27.572578,
+     -48.531177
+    ]
+   },
+   "t13": {
+    "t": "Visita técnica · levantamento PMOC",
+    "u": "Avulsa · Hotel Vista da Lagoa",
+    "h": "11:30",
+    "d": 1.5,
+    "s": "Planejada",
+    "p": [
+     596,
+     64
+    ],
+    "ll": [
+     -27.592,
+     -48.49
+    ]
+   },
+   "t14": {
+    "t": "Corretiva split 9k",
+    "u": "Avulsa · Residência Família Costa",
+    "h": "11:00",
+    "d": 1,
+    "s": "Planejada",
+    "p": [
+     330,
+     300
+    ],
+    "ll": [
+     -27.608,
+     -48.585
+    ]
+   },
+   "t15": {
+    "t": "Visita de orçamento",
+    "u": "Avulsa · Ótica Visão Clara",
+    "h": "15:00",
+    "d": 1,
+    "s": "Planejada",
+    "p": [
+     540,
+     450
+    ],
+    "ll": [
+     -27.5985,
+     -48.55
+    ]
+   },
+   "t16": {
+    "t": "Preventiva mensal · splits do salão",
+    "u": "Contrato · Restaurante Sabor da Ilha",
+    "h": "09:00",
+    "d": 1.5,
+    "s": "Planejada",
+    "p": [
+     478,
+     196
+    ],
+    "dia": 1,
+    "tec": "carlos",
+    "ll": [
+     -27.56,
+     -48.515
+    ]
+   },
+   "t17": {
+    "t": "Corretiva da câmara fria",
+    "u": "Avulsa · Supermercado Ilha",
+    "h": "14:00",
+    "d": 2,
+    "s": "Planejada",
+    "p": [
+     820,
+     330
+    ],
+    "dia": 1,
+    "tec": "rafael",
+    "ll": [
+     -27.599,
+     -48.595
+    ]
+   },
+   "t18": {
+    "t": "Instalação de split 12k",
+    "u": "Avulsa · Residência Família Prado",
+    "h": "10:00",
+    "d": 2,
+    "s": "Planejada",
+    "p": [
+     250,
+     520
+    ],
+    "dia": 4,
+    "tec": "lucas",
+    "ll": [
+     -27.603,
+     -48.62
+    ]
+   }
+  },
+  "tecnicos": [
+   {
+    "id": "carlos",
+    "eq": "refr",
+    "n": "Carlos Mendes",
+    "c": "Carlos M.",
+    "s": "atend",
+    "p": [
+     546,
+     316
+    ],
+    "ag": "Em campo · Instalação 2 splits desde 10:04",
+    "ts": ["t1", "t2"],
+    "f": 2,
+    "loc": "10:39",
+    "ll": [
+     -27.587184,
+     -48.519848
+    ]
+   },
+   {
+    "id": "rafael",
+    "eq": "refr",
+    "n": "Rafael Souza",
+    "c": "Rafael S.",
+    "s": "disp",
+    "p": [
+     256,
+     418
+    ],
+    "ag": "Disponível · finalizou a OS do Mercado Central às 10:20",
+    "ts": [
+     "t5",
+     "t6"
+    ],
+    "f": 0,
+    "loc": "10:37",
+    "ll": [
+     -27.572578,
+     -48.531177
+    ]
+   },
+   {
+    "id": "lucas",
+    "eq": "refr",
+    "n": "Lucas Machado",
+    "c": "Lucas M.",
+    "s": "semsinal",
+    "p": [
+     730,
+     136
+    ],
+    "ag": "Sem sinal desde 10:20 · última posição na Rede Bom Preço",
+    "ts": ["t12", "t7", "t3", "t8"],
+    "f": 0,
+    "loc": "10:38",
+    "ll": [
+     -27.595,
+     -48.615
+    ]
+   },
+   {
+    "id": "ana",
+    "eq": "clim",
+    "n": "Ana Silveira",
+    "c": "Ana S.",
+    "s": "atend",
+    "p": [
+     174,
+     222
+    ],
+    "ag": "No Colégio Santa Inês desde 10:05",
+    "ts": [
+     "t10"
+    ],
+    "f": 0,
+    "loc": "10:36",
+    "ll": [
+     -27.583,
+     -48.505
+    ]
+   },
+   {
+    "id": "paulo",
+    "eq": "clim",
+    "n": "Paulo Antunes",
+    "c": "Paulo A.",
+    "s": "gps",
+    "p": [
+     640,
+     520
+    ],
+    "ag": "GPS desligado desde 10:35 · OS das 08:00 atrasada",
+    "ts": [
+     "t11"
+    ],
+    "f": 1,
+    "loc": "10:35",
+    "ll": [
+     -27.594,
+     -48.583
+    ]
+   },
+   {
+    "id": "joao",
+    "n": "João Pereira",
+    "c": "João P.",
+    "s": "desl",
+    "p": [
+     300,
+     340
+    ],
+    "ag": "A caminho da Residência Família Costa · chega 10:55",
+    "ts": [
+     "t14"
+    ],
+    "f": 0,
+    "loc": "10:38",
+    "ll": [
+     -27.59,
+     -48.575
+    ]
+   },
+   {
+    "id": "fernanda",
+    "n": "Fernanda Costa",
+    "c": "Fernanda C.",
+    "s": "parado",
+    "p": [
+     560,
+     470
+    ],
+    "ag": "Parado na base desde 09:30",
+    "ts": [
+     "t15"
+    ],
+    "f": 0,
+    "loc": "10:31",
+    "ll": [
+     -27.603,
+     -48.54
+    ]
+   },
+   {
+    "id": "bruno",
+    "eq": "clim",
+    "n": "Bruno Rocha",
+    "c": "Bruno R.",
+    "s": "indisp",
+    "p": [
+     470,
+     96
+    ],
+    "ag": "Indisponível · de férias até 17/10",
+    "ts": ["t13"],
+    "f": 0,
+    "loc": "09:52",
+    "ll": [
+     -27.56786,
+     -48.509891
+    ]
+   }
+  ],
+  "equipes": [
+   {
+    "id": "refr",
+    "n": "Equipe Refrigeração"
+   },
+   {
+    "id": "clim",
+    "n": "Equipe Climatização"
+   }
+  ],
+  "aPlanejar": [
+   {
+    "id": "p1",
+    "tipo": "Preventiva",
+    "origem": "PMOC",
+    "prio": "Alta",
+    "aberta": "Valmir Dias",
+    "abertura": 3,
+    "grupo": "Sem grupo",
+    "kw": "Hospitalar",
+    "v": 1800,
+    "valorTxt": "R$ 1.800,00",
+    "t": "Preventiva trimestral",
+    "c": "Hospital São Lucas",
+    "o": "PMOC · Contrato anual",
+    "d": 2.5,
+    "tec": "Paulo Antunes",
+    "eq": "Equipe Climatização",
+    "p": [
+     930,
+     520
+    ],
+    "ll": [
+     -27.592,
+     -48.58
+    ],
+    "local": {
+     "nome": "Bloco A · Internação",
+     "end": "Av. Beira-Mar Norte, 6690 · Florianópolis",
+     "n": 3
+    },
+    "etiquetas": [
+     "Sem data"
+    ]
+   },
+   {
+    "id": "p2",
+    "tipo": "Instalação",
+    "origem": "Projeto",
+    "prio": "Média",
+    "aberta": "Marina Costa",
+    "abertura": 12,
+    "grupo": "Sem grupo",
+    "v": 6400,
+    "valorTxt": "R$ 6.400,00",
+    "t": "Instalação de 3 splits",
+    "c": "Clínica Bem Estar",
+    "o": "Projeto 1031",
+    "d": 4,
+    "p": [
+     610,
+     210
+    ],
+    "ll": [
+     -27.594,
+     -48.5505
+    ],
+    "local": {
+     "nome": "Clínica",
+     "end": "R. Felipe Schmidt, 515 · Florianópolis",
+     "n": 1
+    },
+    "etiquetas": [
+     "Sem data",
+     "Sem técnico"
+    ]
+   },
+   {
+    "id": "p3",
+    "tipo": "Corretiva",
+    "origem": "Avulsa",
+    "prio": "Alta",
+    "aberta": "Valmir Dias",
+    "abertura": 0,
+    "grupo": "Rede de lojas",
+    "kw": "Chiller",
+    "v": 450,
+    "valorTxt": "R$ 450,00",
+    "t": "Corretiva · não gela",
+    "c": "Restaurante Sabor da Ilha",
+    "o": "Avulsa",
+    "d": 1.5,
+    "tec": "Lucas Machado",
+    "eq": "Equipe Refrigeração",
+    "p": [
+     392,
+     286
+    ],
+    "ll": [
+     -27.56,
+     -48.515
+    ],
+    "local": {
+     "nome": "Restaurante",
+     "end": "R. Lauro Linhares, 1288 · Florianópolis",
+     "n": 1
+    },
+    "etiquetas": [
+     "Sem data"
+    ]
+   },
+   {
+    "id": "p4",
+    "tipo": "Limpeza de dutos",
+    "origem": "Manutenção",
+    "prio": "Média",
+    "aberta": "Marina Costa",
+    "abertura": 20,
+    "grupo": "Condomínios",
+    "v": 1200,
+    "valorTxt": "R$ 1.200,00",
+    "t": "Limpeza de dutos",
+    "c": "Condomínio Jardins",
+    "o": "Manutenção · Plano mensal",
+    "d": 3,
+    "p": [
+     440,
+     290
+    ],
+    "ll": [
+     -27.615,
+     -48.51
+    ],
+    "local": {
+     "nome": "Condomínio",
+     "end": "R. João Pio Duarte Silva, 400 · Florianópolis",
+     "n": 1
+    },
+    "etiquetas": [
+     "Sem data",
+     "Sem técnico"
+    ]
+   },
+   {
+    "id": "p5",
+    "tipo": "Corretiva",
+    "origem": "Avulsa",
+    "prio": "Média",
+    "aberta": "Valmir Dias",
+    "abertura": 1,
+    "grupo": "Sem grupo",
+    "v": 280,
+    "valorTxt": "R$ 280,00",
+    "t": "Troca de capacitor",
+    "c": "Academia Corpo Forte",
+    "o": "Avulsa",
+    "d": 1,
+    "tec": "Carlos Mendes",
+    "eq": "Equipe Refrigeração",
+    "p": [
+     760,
+     520
+    ],
+    "ll": [
+     -27.597,
+     -48.508
+    ],
+    "local": {
+     "nome": "Escritório",
+     "end": "R. Esteves Júnior, 300 · Florianópolis",
+     "n": 1
+    },
+    "etiquetas": [
+     "Sem data"
+    ]
+   },
+   {
+    "id": "p6",
+    "tipo": "Visita técnica",
+    "origem": "Projeto",
+    "prio": "Baixa",
+    "aberta": "Marina Costa",
+    "abertura": 40,
+    "grupo": "Rede de lojas",
+    "v": 300,
+    "valorTxt": "R$ 300,00",
+    "t": "Vistoria de entrega",
+    "c": "Padaria Bom Grão",
+    "o": "Projeto 1024",
+    "d": 1,
+    "p": [
+     440,
+     230
+    ],
+    "ll": [
+     -27.572121,
+     -48.53461
+    ],
+    "local": {
+     "nome": "Loja",
+     "end": "Rua Bocaiúva, 2100 · Florianópolis",
+     "n": 1
+    },
+    "etiquetas": [
+     "Sem data",
+     "Sem técnico"
+    ]
+   },
+   {
+    "id": "p7",
+    "tipo": "Preventiva",
+    "origem": "PMOC",
+    "prio": "Média",
+    "aberta": "Valmir Dias",
+    "abertura": 5,
+    "grupo": "Sem grupo",
+    "v": 900,
+    "valorTxt": "R$ 900,00",
+    "t": "Preventiva PMOC",
+    "c": "Escola Aprender",
+    "o": "PMOC · Contrato anual",
+    "d": 2,
+    "tec": "Ana Silveira",
+    "eq": "Equipe Climatização",
+    "p": [
+     120,
+     160
+    ],
+    "ll": [
+     -27.575,
+     -48.6
+    ],
+    "local": {
+     "nome": "Escola",
+     "end": "R. Santos Saraiva, 800 · Florianópolis",
+     "n": 1
+    },
+    "etiquetas": [
+     "Sem data"
+    ]
+   },
+   {
+    "id": "p8",
+    "tipo": "Preventiva",
+    "origem": "PMOC",
+    "prio": "Média",
+    "aberta": "Valmir Dias",
+    "abertura": 4,
+    "grupo": "Sem grupo",
+    "kw": "PMOC",
+    "t": "Preventiva PMOC",
+    "c": "Colégio Santa Inês",
+    "o": "PMOC · Contrato anual",
+    "d": 2.5,
+    "n": 9930,
+    "p": [
+     150,
+     236
+    ],
+    "ll": [
+     -27.583,
+     -48.505
+    ],
+    "endereco": "baixa confiança",
+    "etiquetas": [
+     "Sem data",
+     "Sem técnico",
+     "Endereço inconsistente"
+    ]
+   },
+   {
+    "id": "p9",
+    "tipo": "Preventiva",
+    "origem": "Avulsa",
+    "prio": "Média",
+    "aberta": "Marina Costa",
+    "abertura": 1,
+    "grupo": "Sem grupo",
+    "kw": "PMOC",
+    "t": "Preventiva mensal (reagendada)",
+    "c": "Academia Corpo Forte",
+    "o": "Avulsa",
+    "d": 1.5,
+    "n": 9919,
+    "p": [
+     792,
+     470
+    ],
+    "ll": [
+     -27.597,
+     -48.508
+    ],
+    "etiquetas": [
+     "Sem data",
+     "Sem técnico"
+    ]
+   },
+   {
+    "id": "p10",
+    "tipo": "Visita técnica",
+    "origem": "Avulsa",
+    "prio": "Média",
+    "aberta": "Marina Costa",
+    "abertura": 12,
+    "grupo": "Sem grupo",
+    "t": "Visita técnica · levantamento PMOC 32 aparelhos",
+    "c": "Hotel Vista da Lagoa",
+    "o": "Avulsa",
+    "d": 4,
+    "n": 9901,
+    "p": [
+     96,
+     92
+    ],
+    "ll": [
+     -27.592,
+     -48.49
+    ],
+    "endereco": "inconsistente",
+    "etiquetas": [
+     "Sem data",
+     "Sem técnico",
+     "Endereço inconsistente"
+    ]
+   },
+   {
+    "id": "p11",
+    "tipo": "Preventiva",
+    "origem": "PMOC",
+    "prio": "Média",
+    "aberta": "Valmir Dias",
+    "abertura": 2,
+    "grupo": "Rede de lojas",
+    "kw": "PMOC",
+    "t": "PMOC 12 lojas · visita da semana",
+    "c": "Rede Bom Preço Supermercados (12 lojas)",
+    "o": "PMOC · Contrato",
+    "d": 2,
+    "n": 9852,
+    "p": [
+     706,
+     150
+    ],
+    "ll": [
+     -27.595,
+     -48.615
+    ],
+    "endereco": "incompleto",
+    "etiquetas": [
+     "Sem data",
+     "Sem técnico",
+     "Endereço inconsistente"
+    ]
+   }
+  ],
+  "monitoramento": {
+   "carlos": {
+    "situacao": "Online · GPS alta precisão",
+    "online": true,
+    "endereco": "Av. Mauro Ramos, 1450 · Centro · Florianópolis",
+    "atualizado": "10:39",
+    "precisao": "26 m",
+    "bateria": "72%",
+    "statusGps": "Alta precisão às 10:39",
+    "dispositivo": "Moto g54 · Android 14",
+    "checkins": 2,
+    "emEspera": 2,
+    "feitas": 2,
+    "total": 4,
+    "historico": [
+     [
+      "07:46",
+      "Primeira coordenada registrada do dia",
+      ""
+     ],
+     [
+      "08:00",
+      "Check-in em Condomínio Parque das Águas",
+      "Preventiva mensal · áreas comuns"
+     ],
+     [
+      "09:00",
+      "Check-out em Condomínio Parque das Águas",
+      "OS finalizada"
+     ],
+     [
+      "09:00",
+      "Check-in em Padaria Bom Grão",
+      "Instalação 2 splits"
+     ],
+     [
+      "10:18",
+      "Check-out em Padaria Bom Grão",
+      "OS finalizada"
+     ],
+     [
+      "10:39",
+      "Última coordenada registrada",
+      ""
+     ]
+    ]
+   },
+   "rafael": {
+    "situacao": "Online · GPS alta precisão",
+    "online": true,
+    "endereco": "Av. Presidente Kennedy, 5000 · Campinas · São José",
+    "atualizado": "10:37",
+    "precisao": "26 m",
+    "bateria": "58%",
+    "statusGps": "Alta precisão às 10:37",
+    "dispositivo": "Galaxy A35 · Android 14",
+    "checkins": 1,
+    "emEspera": 1,
+    "feitas": 0,
+    "total": 2,
+    "historico": [
+     [
+      "07:46",
+      "Primeira coordenada registrada do dia",
+      ""
+     ],
+     [
+      "08:00",
+      "Check-in em Mercado Central São José",
+      "Instalação da câmara fria do açougue"
+     ],
+     [
+      "10:37",
+      "Última coordenada registrada",
+      ""
+     ]
+    ]
+   },
+   "lucas": {
+    "situacao": "Online · GPS alta precisão",
+    "online": true,
+    "endereco": "Rod. SC-401, 3116 · Saco Grande · Florianópolis",
+    "atualizado": "10:38",
+    "precisao": "23 m",
+    "bateria": "81%",
+    "statusGps": "Alta precisão às 10:38",
+    "dispositivo": "Redmi Note 13 · Android 14",
+    "checkins": 1,
+    "emEspera": 1,
+    "feitas": 0,
+    "total": 2,
+    "historico": [
+     [
+      "07:45",
+      "Primeira coordenada registrada do dia",
+      ""
+     ],
+     [
+      "09:00",
+      "Check-in em Rede Bom Preço Supermercados",
+      "Gelo na evaporadora"
+     ],
+     [
+      "10:38",
+      "Última coordenada registrada",
+      ""
+     ]
+    ]
+   },
+   "ana": {
+    "situacao": "Online · GPS alta precisão",
+    "online": true,
+    "endereco": "R. Delminda Silveira, 840 · Agronômica · Florianópolis",
+    "atualizado": "10:36",
+    "precisao": "17 m",
+    "bateria": "66%",
+    "statusGps": "Alta precisão às 10:36",
+    "dispositivo": "Galaxy A25 · Android 14",
+    "checkins": 1,
+    "emEspera": 1,
+    "feitas": 0,
+    "total": 2,
+    "historico": [
+     [
+      "07:43",
+      "Primeira coordenada registrada do dia",
+      ""
+     ],
+     [
+      "10:00",
+      "Check-in em Colégio Santa Inês",
+      "Preventiva PMOC"
+     ],
+     [
+      "10:36",
+      "Última coordenada registrada",
+      ""
+     ]
+    ]
+   },
+   "paulo": {
+    "situacao": "Online · GPS alta precisão",
+    "online": true,
+    "endereco": "Av. Beira-Mar Norte, 6690 · Centro · Florianópolis",
+    "atualizado": "10:35",
+    "precisao": "23 m",
+    "bateria": "44%",
+    "statusGps": "Alta precisão às 10:35",
+    "dispositivo": "Moto g34 · Android 14",
+    "checkins": 0,
+    "emEspera": 0,
+    "feitas": 0,
+    "total": 1,
+    "historico": [
+     [
+      "07:45",
+      "Primeira coordenada registrada do dia",
+      ""
+     ],
+     [
+      "10:35",
+      "Última coordenada registrada",
+      ""
+     ]
+    ]
+   },
+   "joao": {
+    "situacao": "Online · GPS alta precisão",
+    "online": true,
+    "endereco": "R. Lauro Linhares, 1288 · Trindade · Florianópolis",
+    "atualizado": "10:38",
+    "precisao": "20 m",
+    "bateria": "90%",
+    "statusGps": "Alta precisão às 10:38",
+    "dispositivo": "Galaxy A15 · Android 13",
+    "checkins": 0,
+    "emEspera": 1,
+    "feitas": 0,
+    "total": 1,
+    "historico": [
+     [
+      "07:44",
+      "Primeira coordenada registrada do dia",
+      ""
+     ],
+     [
+      "10:38",
+      "Última coordenada registrada",
+      ""
+     ]
+    ]
+   },
+   "fernanda": {
+    "situacao": "Online · GPS alta precisão",
+    "online": true,
+    "endereco": "R. Bocaiúva, 2100 · Centro · Florianópolis",
+    "atualizado": "10:31",
+    "precisao": "23 m",
+    "bateria": "63%",
+    "statusGps": "Alta precisão às 10:31",
+    "dispositivo": "Redmi 13C · Android 13",
+    "checkins": 0,
+    "emEspera": 1,
+    "feitas": 0,
+    "total": 1,
+    "historico": [
+     [
+      "07:45",
+      "Primeira coordenada registrada do dia",
+      ""
+     ],
+     [
+      "10:31",
+      "Última coordenada registrada",
+      ""
+     ]
+    ]
+   },
+   "bruno": {
+    "situacao": "Offline",
+    "online": false,
+    "endereco": "R. Esteves Júnior, 605 · Centro · Florianópolis",
+    "atualizado": "09:52",
+    "precisao": "—",
+    "bateria": "12%",
+    "statusGps": "Desligado desde 09:52",
+    "dispositivo": "Galaxy A15 · Android 13",
+    "checkins": 1,
+    "emEspera": 1,
+    "feitas": 1,
+    "total": 2,
+    "historico": [
+     [
+      "07:45",
+      "Primeira coordenada registrada do dia",
+      ""
+     ],
+     [
+      "08:00",
+      "Check-in em Mercado Central São José",
+      "Troca de compressor 18k"
+     ],
+     [
+      "09:30",
+      "Check-out em Mercado Central São José",
+      "OS finalizada"
+     ],
+     [
+      "09:52",
+      "Aplicativo indisponível",
+      "Provavelmente sem bateria, sem internet ou fechado"
+     ],
+     [
+      "09:52",
+      "Última posição conhecida",
+      ""
+     ]
+    ]
+   }
+  }
+ },
+ "tela": {
+  "inicial": {
+   "_nota": "Abertura padrão do Mapa (Maira 13/11, #1113-discovery-17 item 4): vale a cada abertura, nada persiste; o Período abre sempre em Hoje. 13/11 (volta da /desenho-revisao, lote 8; RG-1 = B): o padrão vale só na primeira abertura; depois o Mapa volta como a pessoa deixou (componentes/lembra-tela.js), menos o Período do mapa, que abre sempre em Dia = hoje (CMP-3: Dia · Semana · Mês).",
+   "listaAberta": true,
+   "listaTecnicos": true,
+   "agrupar": "",
+   "aPlanejar": true,
+   "aPlanejarAberta": false,
+   "periodo": "dia",
+   "camadas": {
+    "posicao": true,
+    "tarefas": false,
+    "aPlanejar": false,
+    "clientes": false
+   }
+  },
+  "camadas": [
+   {
+    "id": "tarefas",
+    "rotulo": "OS do dia"
+   },
+   {
+    "id": "clientes",
+    "rotulo": "Clientes no mapa"
+   }
+  ],
+  "escopos": [
+   {
+    "id": "sel",
+    "rotulo": "Só o técnico selecionado"
+   },
+   {
+    "id": "todos",
+    "rotulo": "Todos"
+   }
+  ],
+  "fundos": [
+   {
+    "id": "m",
+    "rotulo": "Mapa",
+    "lyrs": "m"
+   },
+   {
+    "id": "k",
+    "rotulo": "Satélite",
+    "lyrs": "s"
+   },
+   {
+    "id": "h",
+    "rotulo": "Satélite com ruas",
+    "lyrs": "y"
+   },
+   {
+    "id": "p",
+    "rotulo": "Relevo",
+    "lyrs": "p"
+   }
+  ],
+  "fundoGoogle": {
+   "lat": -27.5954,
+   "lng": -48.548,
+   "z": 13,
+   "estilo": "s.t%3A2%7Cp.v%3Aoff%2Cs.t%3A4%7Cp.v%3Aoff"
+  },
+  "linhaDoTempo": {
+   "deHora": 7,
+   "ateHora": 19
+  },
+  "textos": {
+   "titulo": "Agenda",
+   "subtitulo": "Hoje",
+   "verComo": "Mapa",
+   "oQueVer": "O que ver",
+   "secCamadas": "No mapa",
+   "secEscopo": "Técnicos",
+   "buscaTecnico": "Buscar técnico ou equipe",
+   "buscaMapa": "Técnico, cliente ou nº da OS",
+   "porTecnico": "Ver técnicos",
+   "telaCheia": "Tela cheia",
+   "sairTelaCheia": "Sair da tela cheia",
+   "de": " de ",
+   "tarefa": "OS",
+   "horario": "Horário",
+   "abrir": "Abrir",
+   "legTecnico": "técnico",
+   "legTarefa": "OS (nº = ordem do dia)",
+   "legFeito": "feito",
+   "legFalta": "falta",
+   "secLado": "Ao lado do mapa",
+   "listaTecnicos": "Lista de técnicos",
+   "clientes": "Clientes",
+   "secEsquerda": "À esquerda do mapa",
+   "secDireita": "À direita do mapa (uma coluna)",
+   "nenhuma": "Nenhuma",
+   "aPlanejar": "A planejar",
+   "filtroClientes": "Clientes no mapa · mostrar",
+   "verRota": "Ver rota",
+   "ocultarRota": "Ocultar rota",
+   "detalhar": "Detalhar monitoramento",
+   "tipoMapa": "Tipo de mapa",
+   "secMostrar": "Ao lado do mapa",
+   "periodo": "Período",
+   "noMapa": "No mapa",
+   "detalheDia": "Detalhe do dia",
+   "verMais": "Ver mais",
+   "verMenos": "Ver menos",
+   "gerandoRota": "Gerando rota…",
+   "semRota": "Sem trajeto registrado hoje.",
+   "todos": "Todos"
+  },
+  "fundoLocal": {
+   "nota": "mosaico local do fundo (produto/v1/lotes/fundo-mapa.mjs): o artefato publicado não carrega imagem de fora",
+   "arquivo": "agenda/fundo-{id}.jpg",
+   "largura": 2304,
+   "altura": 1536
+  },
+  "filtroClientes": [
+   {
+    "id": "",
+    "rotulo": "Todos"
+   },
+   {
+    "id": "hoje",
+    "rotulo": "Com OS hoje"
+   },
+   {
+    "id": "ap",
+    "rotulo": "Só a planejar"
+   }
+  ],
+  "periodos": [
+   {
+    "id": "dia",
+    "rotulo": "Dia"
+   },
+   {
+    "id": "semana",
+    "rotulo": "Semana"
+   },
+   {
+    "id": "mes",
+    "rotulo": "Mês"
+   }
+  ],
+  "filtrosClientes": [
+   "Carteira",
+   "Grupo de clientes",
+   "Segmento"
+  ]
+ }
+}

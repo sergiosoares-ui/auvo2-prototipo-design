@@ -1,0 +1,1209 @@
+{
+ "id": "hoje",
+ "titulo": "Agenda",
+ "capturasTambem": {
+  "finalizada": "finalizadas"
+ },
+ "item": "Hoje",
+ "menu": [
+  "Agenda",
+  "Hoje"
+ ],
+ "modo": "Lista",
+ "nota": "Igual à v142 (Agenda › Hoje, 10/11). Estado, dia e hora, origem e alertas de cada tarefa estão em dados.json, areas.Agenda.cards[].ag (vinham do código antigo). · 13/11 (Maira, #1113-discovery-60, opção D com ajustes): indicador «A planejar» depois de Finalizada (6 indicadores, exceção dela à regra dos 5), lista única de A planejar (telas/agenda-mapa.json › dados.aPlanejar, injetada em D.aPlanejar), Período Dia/Semana/Mês fora da barra também na Lista, Finalizadas dentro da Hoje com as tags Pendências e Itens a faturar, Faturada / Não faturada e filtros rápidos na barra com Finalizada ligado.",
+ "barra": {
+  "busca": "Buscar OS, cliente ou técnico"
+ },
+ "fontes": [
+  {
+   "tipo": "tarefa",
+   "de": "areas.Agenda.cards",
+   "onde": {
+    "ag.estado": {
+     "em": [
+      "Atrasada",
+      "Planejada",
+      "Em andamento",
+      "Em pausa"
+     ]
+    }
+   }
+  },
+  {
+   "tipo": "finalizada",
+   "de": "areas.Agenda.cards",
+   "onde": {
+    "ag.estado": "Finalizada"
+   }
+  },
+  {
+   "tipo": "aplanejar",
+   "de": "aPlanejar"
+  }
+ ],
+ "ordenar": [
+  {
+   "campo": "ag.estado",
+   "valores": [
+    "Atrasada",
+    "Planejada",
+    "Em andamento",
+    "Em pausa",
+    "Finalizada"
+   ]
+  },
+  {
+   "campo": "quando"
+  }
+ ],
+ "tipos": {
+  "tarefa": {
+   "porItem": true,
+   "objeto": "Tarefa",
+   "status": "{ag.estado}",
+   "cor": [
+    {
+     "se": {
+      "ag.critico": true
+     },
+     "v": "vermelho"
+    },
+    {
+     "se": {
+      "ag.estado": "Planejada",
+      "ag.alertas": {
+       "contem": "Endereço inconsistente"
+      }
+     },
+     "v": "vermelho"
+    },
+    {
+     "se": {
+      "ag.estado": "Planejada"
+     },
+     "v": "cinza"
+    },
+    {
+     "se": {
+      "ag.estado": "Em andamento"
+     },
+     "v": "azul"
+    },
+    {
+     "se": {
+      "ag.estado": "Em pausa"
+     },
+     "v": "azulclaro"
+    },
+    {
+     "v": "vermelho"
+    }
+   ],
+   "icone": [
+    {
+     "se": {
+      "ag.critico": true
+     },
+     "v": "agenda-ponta-critica"
+    },
+    {
+     "se": {
+      "ag.estado": "Planejada",
+      "ag.alertas": {
+       "contem": "Endereço inconsistente"
+      }
+     },
+     "v": "agenda-ponta-critica"
+    },
+    {
+     "se": {
+      "ag.estado": "Planejada"
+     },
+     "v": "st-planejada"
+    },
+    {
+     "se": {
+      "ag.estado": "Em andamento"
+     },
+     "v": "agenda-ponta-andamento"
+    },
+    {
+     "se": {
+      "ag.estado": "Em pausa"
+     },
+     "v": "agenda-ponta-pausa"
+    },
+    {
+     "v": "agenda-ponta-critica"
+    }
+   ],
+   "grade": "44px 96px 152px minmax(0px,1fr) 432px 112px 36px 16px",
+   "etiquetas": "ag.alertas",
+   "titulo": "{item|tira:^Tarefa \\d+ · }",
+   "tituloTipo": "{tipo}",
+   "dica": "#{ag.num} · {item|tira:^Tarefa \\d+ · }",
+   "sub": [
+    {
+     "texto": "{ag.origem} · "
+    },
+    {
+     "texto": "{cliente}",
+     "link": true
+    }
+   ],
+   "celulas": [
+    {
+     "v": "{tec|ou:—}",
+     "r": "Técnico",
+     "w": 112,
+     "tipo": "pessoa"
+    },
+    {
+     "v": "{ag.quando}",
+     "r": "Dia e hora",
+     "w": 152,
+     "tipo": "data"
+    }
+   ],
+   "principal": "Abrir",
+   "mais": [
+    {
+     "se": {
+      "ag.estado": "Em pausa",
+      "ag.alertas": {
+       "contem": "Impedimento"
+      }
+     },
+     "v": [
+      "Comprar peças ↗",
+      "Ver no mapa",
+      "Reagendar",
+      "Editar",
+      "Adicionar lembrete",
+      "Vincular",
+      "-",
+      "Excluir"
+     ]
+    },
+    {
+     "se": {
+      "ag.estado": {
+       "em": [
+        "Em andamento",
+        "Em pausa"
+       ]
+      }
+     },
+     "v": [
+      "Ver no mapa",
+      "Reagendar",
+      "Editar",
+      {
+       "t": "Comprar peças ↗",
+       "se": {
+        "ag.pecas": true
+       }
+      },
+      "Adicionar lembrete",
+      "Vincular",
+      "-",
+      "Excluir"
+     ]
+    },
+    {
+     "se": {
+      "ag.alertas": {
+       "contem": "Impedimento"
+      }
+     },
+     "v": [
+      "Reagendar",
+      "Editar",
+      "Comprar peças ↗",
+      "Adicionar lembrete",
+      "Vincular",
+      "Ver no mapa",
+      "-",
+      "Excluir"
+     ]
+    },
+    {
+     "v": [
+      "Reagendar",
+      "Editar",
+      "Comprar peças ↗",
+      "Adicionar lembrete",
+      "Vincular",
+      "Ver no mapa",
+      "-",
+      "Excluir"
+     ]
+    }
+   ],
+   "aberto": {
+    "curtos": [
+     {
+      "v": "{tipo}",
+      "r": "Tipo de OS"
+     },
+     {
+      "v": "{prio}",
+      "r": "Prioridade"
+     },
+     {
+      "v": "{criadaPor|ou:Valmir Dias em 08/10}",
+      "r": "Criada por"
+     }
+    ],
+    "blocos": [
+     {
+      "titulo": "Endereço",
+      "texto": "{local.nome} · {local.end} · Como entrar: {local.entrar}",
+      "se": {
+       "local.nome": {
+        "vazio": false
+       },
+       "local.entrar": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "titulo": "Endereço",
+      "texto": "{local.nome} · {local.end}",
+      "se": {
+       "local.nome": {
+        "vazio": false
+       },
+       "local.entrar": {
+        "vazio": true
+       }
+      }
+     },
+     {
+      "titulo": "Endereço",
+      "texto": "{local.end} · Como entrar: {local.entrar}",
+      "se": {
+       "local.nome": {
+        "vazio": true
+       },
+       "local.entrar": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "titulo": "Endereço",
+      "texto": "{local.end}",
+      "se": {
+       "local.nome": {
+        "vazio": true
+       },
+       "local.entrar": {
+        "vazio": true
+       }
+      }
+     },
+     {
+      "titulo": "Orientação",
+      "texto": "{orient}",
+      "se": {
+       "orient": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "titulo": "Orientação",
+      "texto": "{item|tira:^Tarefa \\d+ · }. Falar com {contato.nome} ({contato.papel}) ao chegar.",
+      "se": {
+       "orient": {
+        "vazio": true
+       },
+       "contato.nome": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "titulo": "Orientação",
+      "texto": "{item|tira:^Tarefa \\d+ · }",
+      "se": {
+       "orient": {
+        "vazio": true
+       },
+       "contato.nome": {
+        "vazio": true
+       }
+      }
+     },
+     {
+      "titulo": "Equipe da tarefa",
+      "texto": "{tec} · Técnico",
+      "se": {
+       "tec": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "titulo": "Contato",
+      "texto": "{contato.nome} · {contato.papel} · {contato.fone}",
+      "lado": "dir",
+      "se": {
+       "contato.nome": {
+        "vazio": false
+       }
+      }
+     }
+    ],
+    "nota": "07/12 (refino 2, defeito 5; a mesma correção de 26/11 da página, detalhe-tarefa.json): a OS sem contato, sem nome do local ou sem «como entrar» (a criada na sessão) não monta «Falar com () ao chegar», « · … · Como entrar:» nem «Valmir Dias em 08/10». Cada dado curto e cada bloco aceita «se» (03-agenda › tipoDoItem): a linha sem dado não aparece. «Criada por» lê criadaPor (04-agendar › agvEntra); a orientação escrita na Nova OS (orient) vale quando existe"
+   },
+   "etiquetasFora": [
+    {
+     "se": {
+      "ag.estado": "Em pausa"
+     },
+     "v": [
+      "Impedimento",
+      "Pendência de faturar"
+     ]
+    },
+    {
+     "v": [
+      "Pendência de faturar"
+     ]
+    }
+   ],
+   "etiquetasNeutras": [
+    {
+     "se": {
+      "ag.estado": {
+       "em": [
+        "Em andamento",
+        "Em pausa"
+       ]
+      }
+     },
+     "v": [
+      "App sem registro",
+      "Endereço inconsistente"
+     ]
+    },
+    {
+     "v": [
+      "App sem registro"
+     ]
+    }
+   ],
+   "etiquetasNeutrasNota": "02/12 END-INC-2 (Maira, rg-0406b1, #1202-discovery-43 (3)): na Em andamento e na Em pausa a tag «Endereço inconsistente» é neutra e o card mantém a cor do status, porque o técnico já está no local; na Atrasada, A planejar e Planejada segue vermelha. Regra por item (tipoDoItem, 02-comercial)",
+   "critNota": "27/11 END-INC (Maira, pedido 174012, #1127-discovery-19 (3), corrigido em #1127-discovery-24 (1); hoje.feature, #1127-gherkin-2): OS a planejar ou planejada com endereço inconsistente, de baixa confiança, incompleto ou com qualquer problema fica crítica, com a tag vermelha «Endereço inconsistente»",
+   "abertoTopo": [
+    {
+     "v": "{valorTxt}",
+     "r": "Valor da OS",
+     "porCard": true
+    }
+   ],
+   "abertoTopoNota": "27/11 OS-VALOR (Maira, pedido 183018, #1127-discovery-25 (B)(1), literal: «Os cards de OS que tiverem o valor, o valor deve aparecer no card aberto, na linha superior.»): valorTxt vem do dado; porCard = só no card que tem o valor (sem «—»)",
+   "estreito": {
+    "abaixo": 1500,
+    "grade": "44px 96px minmax(0px,1fr) 392px 112px 36px 16px",
+    "etiquetasNoId": true,
+    "celulas": [
+     {
+      "v": "{tec|ou:—}",
+      "r": "Técnico",
+      "w": 112,
+      "tipo": "pessoa"
+     },
+     {
+      "v": "{ag.quando}",
+      "r": "Dia e hora",
+      "w": 152,
+      "tipo": "data"
+     }
+    ]
+   },
+   "notaGrade": "04/12 (varredura da Agenda, PM do Service, HOJ-12): a coluna das células tem a soma das larguras (Técnico 112, Dia e hora 152, Fatura 136; a mesma nos três tipos, para o Técnico ficar no mesmo x); antes 96 px cada, e «Lucas Machado» (99 px) e «08/10 a 09/10 · 2 dias» (140 px) saíam cortados com 112 px sobrando na coluna. Em janela com menos de 1500 px (estreito), as tags descem para baixo do cliente e a coluna do título ganha os 168 px delas."
+  },
+  "finalizada": {
+   "porItem": true,
+   "objeto": "Tarefa",
+   "status": "Finalizada",
+   "cor": "verde",
+   "icone": "st-concluida",
+   "grade": "44px 96px 152px minmax(0px,1fr) 432px 112px 36px 16px",
+   "etiquetas": "ag.tagsFin",
+   "titulo": "{item|tira:^Tarefa \\d+ · }",
+   "tituloTipo": "{tipo}",
+   "dica": "#{ag.num} · {item|tira:^Tarefa \\d+ · }",
+   "sub": [
+    {
+     "texto": "{ag.origem} · "
+    },
+    {
+     "texto": "{cliente}",
+     "link": true
+    }
+   ],
+   "celulas": [
+    {
+     "v": "{tec|ou:—}",
+     "r": "Técnico",
+     "w": 112,
+     "tipo": "pessoa"
+    },
+    {
+     "v": "{ag.quando}",
+     "r": "Dia e hora",
+     "w": 152,
+     "tipo": "data"
+    },
+    {
+     "v": "{ag.fatura}",
+     "r": "Fatura",
+     "w": 136,
+     "tipo": "curto",
+     "se": {
+      "ag.fatura": {
+       "vazio": false
+      }
+     }
+    }
+   ],
+   "principal": "Abrir",
+   "mais": [
+    "Faturar",
+    "Sem cobrança (com motivo)",
+    "Enviar relatório da OS",
+    "Incluir na cobrança",
+    "Reabrir para o técnico",
+    "Abrir retorno ou garantia",
+    "Remover assinatura",
+    {
+     "t": "Comprar peças ↗",
+     "se": {
+      "ag.pecas": true
+     }
+    },
+    "Editar",
+    "Adicionar lembrete",
+    "Vincular",
+    "Ver no mapa",
+    "-",
+    "Excluir"
+   ],
+   "aberto": {
+    "curtos": [
+     {
+      "v": "{tipo}",
+      "r": "Tipo de OS"
+     },
+     {
+      "v": "{prio}",
+      "r": "Prioridade"
+     },
+     {
+      "v": "{criadaPor|ou:Valmir Dias em 08/10}",
+      "r": "Criada por"
+     }
+    ],
+    "blocos": [
+     {
+      "titulo": "Endereço",
+      "texto": "{local.nome} · {local.end} · Como entrar: {local.entrar}",
+      "se": {
+       "local.nome": {
+        "vazio": false
+       },
+       "local.entrar": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "titulo": "Endereço",
+      "texto": "{local.nome} · {local.end}",
+      "se": {
+       "local.nome": {
+        "vazio": false
+       },
+       "local.entrar": {
+        "vazio": true
+       }
+      }
+     },
+     {
+      "titulo": "Endereço",
+      "texto": "{local.end} · Como entrar: {local.entrar}",
+      "se": {
+       "local.nome": {
+        "vazio": true
+       },
+       "local.entrar": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "titulo": "Endereço",
+      "texto": "{local.end}",
+      "se": {
+       "local.nome": {
+        "vazio": true
+       },
+       "local.entrar": {
+        "vazio": true
+       }
+      }
+     },
+     {
+      "titulo": "Orientação",
+      "texto": "{orient}",
+      "se": {
+       "orient": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "titulo": "Orientação",
+      "texto": "{item|tira:^Tarefa \\d+ · }. Falar com {contato.nome} ({contato.papel}) ao chegar.",
+      "se": {
+       "orient": {
+        "vazio": true
+       },
+       "contato.nome": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "titulo": "Orientação",
+      "texto": "{item|tira:^Tarefa \\d+ · }",
+      "se": {
+       "orient": {
+        "vazio": true
+       },
+       "contato.nome": {
+        "vazio": true
+       }
+      }
+     },
+     {
+      "titulo": "Equipe da tarefa",
+      "texto": "{tec} · Técnico",
+      "se": {
+       "tec": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "titulo": "Contato",
+      "texto": "{contato.nome} · {contato.papel} · {contato.fone}",
+      "lado": "dir",
+      "se": {
+       "contato.nome": {
+        "vazio": false
+       }
+      }
+     }
+    ],
+    "nota": "07/12 (refino 2, defeito 5; a mesma correção de 26/11 da página, detalhe-tarefa.json): a OS sem contato, sem nome do local ou sem «como entrar» (a criada na sessão) não monta «Falar com () ao chegar», « · … · Como entrar:» nem «Valmir Dias em 08/10». Cada dado curto e cada bloco aceita «se» (03-agenda › tipoDoItem): a linha sem dado não aparece. «Criada por» lê criadaPor (04-agendar › agvEntra); a orientação escrita na Nova OS (orient) vale quando existe"
+   },
+   "etiquetasFora": [
+    {
+     "v": [
+      "Pendência de faturar"
+     ]
+    }
+   ],
+   "etiquetasNeutras": [
+    "App sem registro"
+   ],
+   "etiquetaNeutra": true,
+   "abertoTopo": [
+    {
+     "v": "{valorTxt}",
+     "r": "Valor da OS",
+     "porCard": true
+    }
+   ],
+   "abertoTopoNota": "27/11 OS-VALOR (Maira, pedido 183018, #1127-discovery-25 (B)(1), literal: «Os cards de OS que tiverem o valor, o valor deve aparecer no card aberto, na linha superior.»): valorTxt vem do dado; porCard = só no card que tem o valor (sem «—»)",
+   "estreito": {
+    "abaixo": 1500,
+    "grade": "44px 96px minmax(0px,1fr) 392px 112px 36px 16px",
+    "etiquetasNoId": true,
+    "celulas": [
+     {
+      "v": "{tec|ou:—}",
+      "r": "Técnico",
+      "w": 112,
+      "tipo": "pessoa"
+     },
+     {
+      "v": "{ag.quando}",
+      "r": "Dia e hora",
+      "w": 152,
+      "tipo": "data"
+     },
+     {
+      "v": "{ag.fatura}",
+      "r": "Fatura",
+      "w": 96,
+      "tipo": "curto",
+      "se": {
+       "ag.fatura": {
+        "vazio": false
+       }
+      }
+     }
+    ]
+   },
+   "notaGrade": "04/12 (varredura da Agenda, PM do Service, HOJ-12): a coluna das células tem a soma das larguras (Técnico 112, Dia e hora 152, Fatura 136; a mesma nos três tipos, para o Técnico ficar no mesmo x); antes 96 px cada, e «Lucas Machado» (99 px) e «08/10 a 09/10 · 2 dias» (140 px) saíam cortados com 112 px sobrando na coluna. Em janela com menos de 1500 px (estreito), as tags descem para baixo do cliente e a coluna do título ganha os 168 px delas."
+  },
+  "aplanejar": {
+   "etiquetasNeutras": [
+    "Sem data",
+    "Sem técnico"
+   ],
+   "etiquetasNeutrasNota": "27/11 END-INC: era etiquetaNeutra: true (toda tag neutra, #1116-desenho-revisao-69 para Sem data e Sem técnico); vira a lista dessas duas, para «Endereço inconsistente» sair na tag vermelha (#1127-discovery-19 (3))",
+   "soNoIndicador": 4,
+   "porItem": true,
+   "objeto": "Tarefa",
+   "notaObjeto": "16/11 (#1116-discovery-30 e -41): na Agenda só card de OS. Os 11 itens de A planejar são OS a planejar (serviço a executar), com origem em projeto, PMOC, manutenção ou avulsa, que fica à vista na linha de baixo; antes, a OS com origem em projeto saía com o objeto «Projeto».",
+   "status": "A planejar",
+   "cor": [
+    {
+     "se": {
+      "etiquetas": {
+       "contem": "Endereço inconsistente"
+      }
+     },
+     "v": "vermelho"
+    },
+    {
+     "v": "amarelo"
+    }
+   ],
+   "icone": [
+    {
+     "se": {
+      "etiquetas": {
+       "contem": "Endereço inconsistente"
+      }
+     },
+     "v": "agenda-ponta-critica"
+    },
+    {
+     "v": "ponta-agenda"
+    }
+   ],
+   "grade": "44px 96px 152px minmax(0px,1fr) 432px 112px 36px 16px",
+   "etiquetas": "etiquetas",
+   "titulo": "{t}",
+   "tituloTipo": "{tipo}",
+   "dica": "{t}",
+   "sub": [
+    {
+     "texto": "{o} · "
+    },
+    {
+     "texto": "{c}",
+     "link": true
+    }
+   ],
+   "celulas": [
+    {
+     "v": "{tec|ou:—}",
+     "r": "Técnico",
+     "w": 112,
+     "tipo": "pessoa"
+    },
+    {
+     "v": "—",
+     "r": "Dia e hora",
+     "w": 152,
+     "tipo": "data"
+    }
+   ],
+   "principal": "Abrir",
+   "mais": [
+    "Agendar",
+    "Editar",
+    "Adicionar lembrete",
+    "Vincular",
+    "-",
+    "Excluir"
+   ],
+   "aberto": {
+    "curtos": [
+     {
+      "v": "{tipo}",
+      "r": "Tipo de OS"
+     },
+     {
+      "v": "{prio}",
+      "r": "Prioridade"
+     },
+     {
+      "v": "{aberta}",
+      "r": "Criada por"
+     }
+    ],
+    "blocos": [
+     {
+      "titulo": "Endereço",
+      "texto": "{local.nome} · {local.end} · Como entrar: {local.entrar}",
+      "se": {
+       "local.nome": {
+        "vazio": false
+       },
+       "local.entrar": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "titulo": "Endereço",
+      "texto": "{local.nome} · {local.end}",
+      "se": {
+       "local.nome": {
+        "vazio": false
+       },
+       "local.entrar": {
+        "vazio": true
+       }
+      }
+     },
+     {
+      "titulo": "Endereço",
+      "texto": "{local.end} · Como entrar: {local.entrar}",
+      "se": {
+       "local.nome": {
+        "vazio": true
+       },
+       "local.entrar": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "titulo": "Endereço",
+      "texto": "{local.end}",
+      "se": {
+       "local.nome": {
+        "vazio": true
+       },
+       "local.entrar": {
+        "vazio": true
+       }
+      }
+     },
+     {
+      "titulo": "Orientação",
+      "texto": "{orient}",
+      "se": {
+       "orient": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "titulo": "Orientação",
+      "texto": "{t}. Falar com {contato.nome} ({contato.papel}) ao chegar.",
+      "se": {
+       "orient": {
+        "vazio": true
+       },
+       "contato.nome": {
+        "vazio": false
+       }
+      }
+     },
+     {
+      "titulo": "Orientação",
+      "texto": "{t}",
+      "se": {
+       "orient": {
+        "vazio": true
+       },
+       "contato.nome": {
+        "vazio": true
+       }
+      }
+     },
+     {
+      "titulo": "Equipe",
+      "texto": "{eq|ou:Sem equipe}"
+     },
+     {
+      "titulo": "Contato",
+      "texto": "{contato.nome} · {contato.papel} · {contato.fone}",
+      "lado": "dir",
+      "se": {
+       "contato.nome": {
+        "vazio": false
+       }
+      }
+     }
+    ],
+    "nota": "15/12 SVC-1215-15 (hoje.feature «Card aberto da OS»): a OS a planejar tem os lugares de toda OS: Orientação, Equipe («Sem equipe» quando não há), Endereço com «Como entrar» e Contato, nos moldes do aberto de tipos.tarefa (com o título da OS, {t}, no lugar do item). Antes este molde só tinha a Equipe. Os blocos que nascem na execução não entram: motor/05g-os-card.js › abEhAPlanejar"
+   },
+   "etiquetasFora": [
+    {
+     "v": [
+      "Sem data",
+      "Sem técnico"
+     ]
+    }
+   ],
+   "critNota": "27/11 END-INC (Maira, pedido 174012, #1127-discovery-19 (3), corrigido em #1127-discovery-24 (1); hoje.feature, #1127-gherkin-2): OS a planejar ou planejada com endereço inconsistente, de baixa confiança, incompleto ou com qualquer problema fica crítica, com a tag vermelha «Endereço inconsistente»",
+   "abertoTopo": [
+    {
+     "v": "{valorTxt}",
+     "r": "Valor da OS",
+     "porCard": true
+    }
+   ],
+   "abertoTopoNota": "27/11 OS-VALOR (Maira, pedido 183018, #1127-discovery-25 (B)(1), literal: «Os cards de OS que tiverem o valor, o valor deve aparecer no card aberto, na linha superior.»): valorTxt vem do dado; porCard = só no card que tem o valor (sem «—»)",
+   "estreito": {
+    "abaixo": 1500,
+    "grade": "44px 96px minmax(0px,1fr) 392px 112px 36px 16px",
+    "etiquetasNoId": true,
+    "celulas": [
+     {
+      "v": "{tec|ou:—}",
+      "r": "Técnico",
+      "w": 112,
+      "tipo": "pessoa"
+     },
+     {
+      "v": "—",
+      "r": "Dia e hora",
+      "w": 152,
+      "tipo": "data"
+     }
+    ]
+   },
+   "notaGrade": "04/12 (varredura da Agenda, PM do Service, HOJ-12): a coluna das células tem a soma das larguras (Técnico 112, Dia e hora 152, Fatura 136; a mesma nos três tipos, para o Técnico ficar no mesmo x); antes 96 px cada, e «Lucas Machado» (99 px) e «08/10 a 09/10 · 2 dias» (140 px) saíam cortados com 112 px sobrando na coluna. Em janela com menos de 1500 px (estreito), as tags descem para baixo do cliente e a coluna do título ganha os 168 px delas."
+  }
+ },
+ "indicadores": {
+  "estilo": "agenda",
+  "semRodape": true,
+  "linhaExtra": true,
+  "notaRodape": "16/11 (pedido 2026-11-16-170010 item 3, #1116-discovery-55; volta da /discovery): sem a última linha (rodapé) nos indicadores da Lista; o texto dela vai para a dica. Todos os cartões reservam uma linha abaixo do número (linhaExtra): «+1 vs ontem» e «N com pendência» seguem visíveis nela (e na dica); nos outros fica vazia, e o período que quebra (A planejar, «sem data ou técnico») cabe nesse espaço, sem corte. Mesma altura e textos alinhados entre cartões.",
+  "base": {
+   "fontes": true,
+   "periodo": true,
+   "nota": "06/12 (telas da Agenda × regras, divergência 9; hoje.feature «OS aberta de antes do período continua na lista», #1116-discovery-4, REV-g1-11 e REV2-l-2): os indicadores contam só as OS do período, sem as que vêm de antes; a OS aberta de antes (Atrasada, Em andamento, Em pausa) continua na lista, e com o indicador do status dela ligado aparece na lista e fica fora do número. Volta o semAntes de 16/11 e sai a linha «N de antes de hoje», que só existia porque a conta as incluía. Substitui o 04/12 HOJ-03 (decisão 10, «indicador bate com a lista»). O cenário «\"Atrasada\" com OS atrasada de antes do período» voltou, em 07/12, ao texto da main («fica fora do número do indicador»).",
+   "semAntes": true
+  },
+  "anel": "itens",
+  "todas": {
+   "rotulo": "Todas",
+   "uni": [
+    "tarefa",
+    "tarefas"
+   ],
+   "per": "no período",
+   "rod": "do período · {abertas} abertas",
+   "pct": {
+    "ag.estado": "Finalizada"
+   },
+   "fechadas": {
+    "ag.estado": "Finalizada"
+   },
+   "dica": "OS do período: {quebra}. {pct}% finalizadas. Mostra a lista toda, com as finalizadas, sem filtros. A planejar fica no próprio indicador.",
+   "resto": "Planejada"
+  },
+  "dia": {
+   "nota": "16/11 (#1116-discovery-4): rótulos do 19615470 quando o período é Dia = hoje; em outro período ficam os de «período». · 04/12 (varredura da Agenda, PM do Service), HOJ-07: o «+1 vs ontem» de Atrasada só aparece em Dia = hoje (numa semana ou num mês «vs ontem» não diz nada).",
+   "todas": {
+    "per": "hoje",
+    "rod": "do dia · {abertas} abertas",
+    "dica": "OS do dia: {quebra}. {pct}% finalizadas. Mostra a lista toda, sem filtros."
+   },
+   "per": "hoje",
+   "itens": {
+    "Finalizada": {
+     "dica": "Finalizadas hoje, {pend} com pendência (a pendência é tag, fica sem cor). Filtra as finalizadas de hoje; a barra ganha os filtros rápidos."
+    },
+    "Atrasada": {
+     "var": "+1 vs ontem"
+    }
+   }
+  },
+  "itens": [
+   {
+    "rotulo": "Atrasada",
+    "icone": "agenda-ind-atrasada",
+    "crit": true,
+    "onde": {
+     "ag.estado": "Atrasada"
+    },
+    "uni": [
+     "tarefa",
+     "tarefas"
+    ],
+    "per": "no período",
+    "rod": "tecnico",
+    "dica": "{rotulo}: {k} de {n}. Clique para filtrar a lista; de novo, para desfazer."
+   },
+   {
+    "rotulo": "Em andamento",
+    "icone": "agenda-ind-andamento",
+    "cor": "#1D4ED8",
+    "onde": {
+     "ag.estado": "Em andamento"
+    },
+    "uni": [
+     "tarefa",
+     "tarefas"
+    ],
+    "per": "no período",
+    "rod": "tecnico",
+    "dica": "{rotulo}: {k} de {n}. Clique para filtrar a lista; de novo, para desfazer."
+   },
+   {
+    "rotulo": "Em pausa",
+    "icone": "agenda-ind-pausa",
+    "cor": "var(--status-azul-claro)",
+    "onde": {
+     "ag.estado": "Em pausa"
+    },
+    "uni": [
+     "tarefa",
+     "tarefas"
+    ],
+    "per": "no período",
+    "rod": "tecnico",
+    "dica": "{rotulo}: {k} de {n}. Clique para filtrar a lista; de novo, para desfazer."
+   },
+   {
+    "rotulo": "Finalizada",
+    "icone": "agenda-ind-finalizada",
+    "cor": "#15803D",
+    "onde": {
+     "ag.estado": "Finalizada"
+    },
+    "uni": [
+     "tarefa",
+     "tarefas"
+    ],
+    "per": "no período",
+    "rod": "tecnico",
+    "pend": {
+     "onde": {
+      "ag.tagsFin": {
+       "contem": "Pendências"
+      }
+     },
+     "texto": "{pend} com pendência"
+    },
+    "dica": "Finalizadas no período, {pend} com pendência (a pendência é tag, fica sem cor). Filtra as finalizadas do período; a barra ganha os filtros rápidos."
+   },
+   {
+    "rotulo": "A planejar",
+    "icone": "op-ind-planejar",
+    "cor": "#CA8A04",
+    "de": "aPlanejar",
+    "coluna": true,
+    "onde": {
+     "t": {
+      "vazio": false
+     }
+    },
+    "uni": [
+     "tarefa",
+     "tarefas"
+    ],
+    "per": "sem data ou técnico",
+    "rod": "para agendar",
+    "graf": "cheio",
+    "dica": "A planejar: {k} sem data ou sem técnico (fora de «Todas»). Clique para filtrar a lista; de novo, para desfazer.",
+    "pend": {
+     "onde": {
+      "etiquetas": {
+       "contem": "Endereço inconsistente"
+      }
+     },
+     "texto": "críticas: {pend}",
+     "nota": "27/11 END-INC (Maira, pedido 174012, #1127-discovery-19 (3), corrigido em #1127-discovery-24 (1); hoje.feature, #1127-gherkin-2): OS a planejar ou planejada com endereço inconsistente, de baixa confiança, incompleto ou com qualquer problema fica crítica, com a tag vermelha «Endereço inconsistente»"
+    }
+   }
+  ]
+ },
+ "verComo": {
+  "nota": "Ver como da v142 (v1-agenda-modos-r109.js, r123, r124; Mapa de partes/13b-mapa.html): Calendário abre na semana (Maira, v138), grade técnico × dia, manhã e tarde; Mapa voltou na v139; Linha do tempo oculta (v137).",
+  "vista": "hoje",
+  "opcoes": [
+   "Lista",
+   "Calendário",
+   "Mapa"
+  ],
+  "cores": {
+   "A planejar": "#A16207",
+   "Planejada": "#4A4458",
+   "Atrasada": "var(--risco-texto)",
+   "Em andamento": "#1D4ED8",
+   "Em pausa": "var(--status-azul-claro)",
+   "Finalizada": "#15803D"
+  },
+  "tecnicos": [
+   "Paulo Antunes",
+   "Ana Silveira",
+   "Carlos Mendes",
+   "Rafael Souza",
+   "Lucas Machado",
+   "Bruno Rocha"
+  ],
+  "mapa": {
+   "titulo": "Tarefas de hoje",
+   "pos": [
+    [
+     268,
+     168
+    ],
+    [
+     300,
+     214
+    ],
+    [
+     356,
+     196
+    ],
+    [
+     210,
+     186
+    ],
+    [
+     330,
+     120
+    ],
+    [
+     312,
+     290
+    ]
+   ],
+   "desloc": [
+    [
+     18,
+     -26
+    ],
+    [
+     -26,
+     14
+    ],
+    [
+     12,
+     24
+    ],
+    [
+     -24,
+     -22
+    ],
+    [
+     26,
+     8
+    ]
+   ],
+   "fundo": "<path d=\"M0 0 H150 C170 60 150 120 175 180 C150 240 170 300 150 380 H0 Z\" fill=\"#EFEDE6\" stroke=\"#CFCABD\"/><path d=\"M300 18 C335 10 372 30 380 62 C392 92 372 112 384 140 C398 170 430 180 426 214 C422 252 392 262 396 300 C400 336 372 368 336 366 C306 364 296 330 288 304 C278 270 254 262 252 228 C250 196 270 184 266 152 C262 120 238 104 246 72 C254 42 272 24 300 18 Z\" fill=\"#F4F2EC\" stroke=\"#CFCABD\"/><path d=\"M175 168 L252 176 M176 192 L252 200\" stroke=\"#B9B3A6\" stroke-width=\"3\"/><path d=\"M340 150 C352 170 344 196 352 214\" stroke=\"#9CC3DE\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><g font-family=\"Inter, sans-serif\" font-size=\"9\" fill=\"#60606C\"><text x=\"226\" y=\"212\">Centro</text><text x=\"252\" y=\"238\">Trindade</text><text x=\"352\" y=\"150\">Lagoa</text><text x=\"330\" y=\"312\">Campeche</text><text x=\"318\" y=\"48\">Ingleses</text><text x=\"298\" y=\"250\">Saco dos Limões</text></g>"
+  },
+  "semAgenda": {
+   "de": "areas.Agenda.cards",
+   "onde": {
+    "obj": "Tarefa",
+    "quando": {
+     "vazio": true
+    },
+    "status": {
+     "nao": "Finalizada"
+    }
+   }
+  },
+  "fonte": {
+   "de": "areas.Agenda.cards",
+   "onde": {
+    "obj": "Tarefa",
+    "status": {
+     "em": [
+      "Planejada",
+      "Em andamento",
+      "Em pausa",
+      "Aguardando peça"
+     ]
+    }
+   }
+  }
+ },
+ "periodoLista": {
+  "nota": "Período da Lista: o organismo Periodo (componentes/o-que-ver.js), o mesmo do Mapa e do Calendário; abre em Dia = hoje. leva: a OS Atrasada, Em andamento ou Em pausa agendada para antes do período continua na lista, em qualquer período; a Planejada de antes não entra (07/12, refino 2, defeito B; hoje.feature «OS aberta de antes do período continua na lista», REV3-g1-2; antes era «não Finalizada», e o núcleo só levava com hoje dentro do período).",
+  "inicial": "dia",
+  "leva": {
+   "ag.estado": {
+    "em": [
+     "Atrasada",
+     "Em andamento",
+     "Em pausa"
+    ]
+   }
+  }
+ },
+ "filtrosRapidos": [
+  {
+   "indicador": 3,
+   "rotulo": "Filtros rápidos das finalizadas",
+   "itens": [
+    {
+     "rotulo": "Pendências",
+     "onde": {
+      "ag.tagsFin": {
+       "contem": "Pendências"
+      }
+     },
+     "dica": "Falta preencher item obrigatório da tarefa"
+    },
+    {
+     "rotulo": "Faturada",
+     "onde": {
+      "ag.fatura": "Faturada"
+     },
+     "dica": "Finalizada sem pendências e já faturada"
+    },
+    {
+     "rotulo": "Não faturada",
+     "onde": {
+      "ag.fatura": "Não faturada"
+     },
+     "dica": "Finalizada sem pendências e ainda sem fatura"
+    }
+   ]
+  },
+  {
+   "indicador": 4,
+   "rotulo": "Filtros rápidos de A planejar",
+   "itens": [
+    {
+     "rotulo": "Sem data",
+     "onde": {
+      "etiquetas": {
+       "contem": "Sem data"
+      }
+     }
+    },
+    {
+     "rotulo": "Sem técnico",
+     "onde": {
+      "etiquetas": {
+       "contem": "Sem técnico"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

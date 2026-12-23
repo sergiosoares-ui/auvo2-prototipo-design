@@ -1,0 +1,54 @@
+/* Tabela de dados (DS, EST-DS-TABELA opção A; componentes/tabela-dados.js; 08/12). Linha de 40; número à direita; a até 560 px de largura da própria tabela, cada linha tem duas linhas de texto e o resto vai para a linha aberta. A tabela nunca rola de lado */
+.ds-tabela-cx{container-type:inline-size;min-width:0}
+.ds-tabela{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--md-sys-typescale-body-medium-size);color:var(--texto-principal)}
+.ds-tabela th,.ds-tabela thead td{height:var(--altura-36);padding:0 var(--md-sys-space-12);background:var(--fundo-sutil);border-bottom:1px solid var(--borda-linha);font-size:var(--md-sys-typescale-label-medium-size);font-weight:600;text-align:left;color:var(--texto-terciario);white-space:nowrap}
+.ds-tabela tbody td,.ds-tabela tfoot td{height:44px;box-sizing:border-box;padding:0 var(--md-sys-space-12);border-bottom:1px solid var(--borda-linha);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds-tabela tbody tr:hover td{background:var(--fundo-sutil)}
+.ds-tabela tfoot td{border-bottom:0;font-weight:600}
+.ds-tabela [data-tb-num]{text-align:right;font-variant-numeric:tabular-nums}
+.ds-tabela input[type=checkbox]{display:block;margin:0;accent-color:var(--acao-primaria)}
+.ds-tabela-c0{width:32px}.ds-tabela-cv{width:0}
+.ds-tabela :is(thead,tbody,tfoot) tr>td:last-child:not([colspan]){padding:0}
+.ds-tabela [data-tb-ord],.ds-ordt{display:inline-flex;align-items:center;gap:var(--md-sys-space-4);min-height:var(--espaco-24);padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+.ds-tabela [data-tb-ord]:hover,.ds-ordt:hover,.aj-cabl [aria-sort],.ds-tabela [aria-sort]{color:var(--texto-principal)}
+:is(.ds-tabela [data-tb-ord],.ds-ordt) .ms{font-size:var(--texto-tamanho-16);line-height:1;letter-spacing:0;text-transform:none}:is(.ds-tabela [data-tb-ord],.ds-ordt) .ms[data-sobe]{transform:rotate(180deg)}
+.ds-tabela :is([data-tb-ord],.ds-tabela-abre):focus-visible,.ds-ordt:focus-visible{outline:2px solid var(--borda-foco);outline-offset:2px}
+.ds-tabela-abre,.ds-tabela-det{display:none}
+.ds-tabela-pe{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--md-sys-space-8);min-height:var(--altura-36);padding:var(--md-sys-space-12) var(--md-sys-space-8) 0;font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-secundario)}
+.ds-tabela-esq{display:block;height:12px;width:70%;border-radius:var(--md-sys-shape-corner-extra-small);background:var(--fundo-faixa)}
+@container (max-width:560px){
+.ds-tabela [data-tb-some]{display:none}.ds-tabela-cv{width:40px}
+.ds-tabela tbody td{height:52px}
+.ds-tabela [data-tb-l2]::after{content:attr(data-tb-l2);display:block;overflow:hidden;text-overflow:ellipsis;font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-secundario)}
+.ds-tabela-abre{display:flex;align-items:center;justify-content:center;width:var(--altura-32);height:var(--altura-32);padding:0;border:0;background:none;color:var(--texto-secundario);cursor:pointer}
+.ds-tabela-abre[aria-expanded=true] .ms{transform:rotate(180deg)}
+.ds-tabela-det:not([hidden]){display:table-row}
+.ds-tabela .ds-tabela-det>td{height:auto;padding:var(--md-sys-space-8) var(--md-sys-space-8) var(--md-sys-space-12);white-space:normal}
+.ds-tabela-det dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--md-sys-space-8) var(--md-sys-space-16);margin:0}
+.ds-tabela-det dt{font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-secundario)}.ds-tabela-det dd{margin:0;overflow-wrap:anywhere}
+}
+/* a lista de cadastro e o relatório: a tabela é a deles; daqui vêm o título que ordena e o pé */
+.ds-ordt{letter-spacing:inherit;text-transform:inherit}.aj-pe{padding-left:0;padding-right:0}
+.ds-ordt:has(>.ms){color:var(--texto-principal)}
+[data-rel-pag] th .ds-ordt{position:relative;min-height:0;text-align:inherit;vertical-align:baseline}[data-rel-pag] th .ds-ordt::after{content:"";position:absolute;inset:-5px 0} /* a área de 24 fica por cima, e não empurra o texto para fora da linha dos outros títulos */
+/* linha de grupo do relatório (REL-AGRUPAR): nome e conta à esquerda, a soma embaixo de cada coluna */
+[data-rel-pag] .ds-tabela-grupo>td{height:var(--altura-36);box-sizing:border-box;padding:0 var(--md-sys-space-12);border-bottom:1px solid var(--borda-linha);background:var(--fundo-app);font-size:var(--md-sys-typescale-body-medium-size);font-weight:600;vertical-align:middle;white-space:nowrap}
+.ds-tabela-grupo button{display:inline-flex;align-items:center;gap:var(--md-sys-space-8);min-height:var(--espaco-24);padding:0;border:0;background:none;font:inherit;color:var(--texto-principal);text-align:left;white-space:normal;cursor:pointer}
+.ds-tabela-grupo button b{font-weight:600}.ds-tabela-grupo button b+span{font-weight:400;color:var(--texto-secundario)}.ds-tabela-grupo .ms{font-size:var(--texto-tamanho-16);line-height:1;color:var(--texto-secundario)}
+.ds-tabela-grupo button:focus-visible{outline:2px solid var(--borda-foco);outline-offset:2px}[data-rel-pag] tr[data-tr-fech]{display:none}
+/* as tabelas de dentro das abas (grupo 4, 08/12): nove classes da cópia com o mesmo desenho escrito em cada folha de aba. A medida e a letra são as da Tabela de dados, aqui uma vez só; a folha chega a toda aba pelo cssV142 (05-acoes.js).
+   A coluna das ações e a quebra do texto longo continuam da tabela de cada uma. Fora: fa117-tab (título em caixa alta) e as de cadastro, que têm o desenho delas */
+table:is(.vv-tb,.at-tab,.v1tr-tab,.v1cc-tab,.v1a-tab,.fn-tb,.nb-tb,.v117d-tab,.r124f-tab,.ds-anx){width:100%;border-collapse:collapse;font-size:var(--md-sys-typescale-body-medium-size);color:var(--texto-principal)}
+table:is(.vv-tb,.at-tab,.v1tr-tab,.v1cc-tab,.v1a-tab,.fn-tb,.nb-tb,.v117d-tab,.r124f-tab) thead th{height:var(--altura-36);box-sizing:border-box;padding:var(--md-sys-space-4) var(--md-sys-space-8);border-bottom:1px solid var(--borda-sutil);font-size:var(--md-sys-typescale-label-medium-size);font-weight:600;text-align:left;vertical-align:middle;color:var(--texto-secundario)}
+table:is(.vv-tb,.at-tab,.v1tr-tab,.v1cc-tab,.v1a-tab,.fn-tb,.nb-tb,.v117d-tab,.r124f-tab) :is(tbody,tfoot) td{height:var(--altura-40);box-sizing:border-box;padding:var(--md-sys-space-4) var(--md-sys-space-8);border-bottom:1px solid var(--borda-linha);vertical-align:middle}
+table:is(.vv-tb,.at-tab,.v1tr-tab,.v1cc-tab,.v1a-tab,.fn-tb,.nb-tb,.v117d-tab,.r124f-tab) :is(th,td).n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* o título segue o lado das células da coluna, mesmo sem a marca nele */
+table:is(.vv-tb,.at-tab,.v1tr-tab,.v1cc-tab,.v1a-tab,.fn-tb,.nb-tb,.v117d-tab,.r124f-tab):has(>tbody>tr>td.n:nth-child(1))>thead>tr>th:nth-child(1),
+table:is(.vv-tb,.at-tab,.v1tr-tab,.v1cc-tab,.v1a-tab,.fn-tb,.nb-tb,.v117d-tab,.r124f-tab):has(>tbody>tr>td.n:nth-child(2))>thead>tr>th:nth-child(2),
+table:is(.vv-tb,.at-tab,.v1tr-tab,.v1cc-tab,.v1a-tab,.fn-tb,.nb-tb,.v117d-tab,.r124f-tab):has(>tbody>tr>td.n:nth-child(3))>thead>tr>th:nth-child(3),
+table:is(.vv-tb,.at-tab,.v1tr-tab,.v1cc-tab,.v1a-tab,.fn-tb,.nb-tb,.v117d-tab,.r124f-tab):has(>tbody>tr>td.n:nth-child(4))>thead>tr>th:nth-child(4),
+table:is(.vv-tb,.at-tab,.v1tr-tab,.v1cc-tab,.v1a-tab,.fn-tb,.nb-tb,.v117d-tab,.r124f-tab):has(>tbody>tr>td.n:nth-child(5))>thead>tr>th:nth-child(5),
+table:is(.vv-tb,.at-tab,.v1tr-tab,.v1cc-tab,.v1a-tab,.fn-tb,.nb-tb,.v117d-tab,.r124f-tab):has(>tbody>tr>td.n:nth-child(6))>thead>tr>th:nth-child(6),
+table:is(.vv-tb,.at-tab,.v1tr-tab,.v1cc-tab,.v1a-tab,.fn-tb,.nb-tb,.v117d-tab,.r124f-tab):has(>tbody>tr>td.n:nth-child(7))>thead>tr>th:nth-child(7),
+table:is(.vv-tb,.at-tab,.v1tr-tab,.v1cc-tab,.v1a-tab,.fn-tb,.nb-tb,.v117d-tab,.r124f-tab):has(>tbody>tr>td.n:nth-child(8))>thead>tr>th:nth-child(8){text-align:right}
+table.at-tab thead th{white-space:nowrap}table.vv-tb{table-layout:fixed}table.vv-tb :is(thead th,tbody td):last-child{width:120px;text-align:right}table.vv-tb tbody td{overflow-wrap:anywhere}table.vv-tb td small{display:block;font-size:var(--md-sys-typescale-body-small-size);color:var(--texto-secundario)}

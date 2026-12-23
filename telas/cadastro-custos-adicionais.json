@@ -1,0 +1,81 @@
+{
+ "id": "cadastro-custos-adicionais",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Inventários e serviços"
+ ],
+ "fonte": "v142: Ajustes › Cadastro › Sua operação › Custos adicionais (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Inventários e serviços",
+  "item": "Custos adicionais",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "Centros de custo",
+    "n": "4",
+    "tela": "cadastro-centros-de-custo"
+   },
+   {
+    "t": "Equipamentos",
+    "n": "12",
+    "tela": "cadastro-equipamentos"
+   },
+   {
+    "t": "Produtos",
+    "n": "6",
+    "tela": "cadastro-produtos"
+   },
+   {
+    "t": "Serviços",
+    "n": "8",
+    "tela": "cadastro-servicos"
+   },
+   {
+    "t": "Formas de pagamento",
+    "n": "5",
+    "tela": "cadastro-formas-de-pagamento"
+   },
+   {
+    "t": "Custos adicionais",
+    "n": "3",
+    "tela": "cadastro-custos-adicionais"
+   }
+  ],
+  "topo": [
+   {
+    "t": "?",
+    "tipo": "ajuda"
+   },
+   {
+    "t": "Configurações",
+    "tipo": "sec"
+   },
+   {
+    "t": "+ Novo custo adicional",
+    "tipo": "pri"
+   },
+   {
+    "t": "⋮",
+    "tipo": "mais"
+   }
+  ],
+  "tipo": "lista",
+  "barra": {
+   "busca": "Buscar",
+   "filtros": true,
+   "ordenar": [
+    "Ordenar: padrão",
+    "Nome A–Z",
+    "Nome Z–A"
+   ]
+  },
+  "antes": [],
+  "criado": {"s": "{Valor padrão}", "d": []},
+  "de": "ajustes.cadastros.custos-adicionais",
+  "depois": []
+ }
+}

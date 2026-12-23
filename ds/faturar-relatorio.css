@@ -1,0 +1,45 @@
+/* 09/12 (#1209-service-9, decisão do PM do Service, pedido literal: «aqui precisa ter opçoes tmb»; motor/13-faturar-relatorio.js, regra em faturas.feature
+   «Enviar o relatório da OS junto, na Faturar»). As opções do relatório dentro da seção «Relatório da OS» da Faturar, ligada. A marcação é a MESMA da aba
+   «Relatório da OS» (14c-relatorio-opcoes.js: Grupo de escolha com legenda .vr-fs, Caixa de seleção .cr-chk, sanfona .cr-acc, Botões de opção .cr-seg,
+   campo .cr-c), mas a Faturar vive numa shadow root que não carrega ds/criar.css nem ds/ver-relatorio.css; aqui estão as mesmas peças, só dentro de
+   [data-frel-op], na escala de texto da Faturar (o texto dos campos, da chave e da caixa «Me enviar cópia do e-mail» é 13; o rótulo do grupo, 12/600,
+   como o rótulo dos campos «.fat-c b»). Na sombra, --borda-sutil é a da captura (#949086); a sanfona usa --borda-linha, que dá a mesma cor da aba (#EEECE7). O «Link | PDF anexo» tem a altura e o canto do
+   «Mandar por» da Cobrança (36, 8). Só tokens do DS. As partes em até três colunas, para a seção não empurrar o rodapé. */
+.fat-grade>[data-frel-op]{grid-column:1/-1}
+[data-frel-op]{display:flex;flex-direction:column;gap:var(--md-sys-space-12,12px);min-width:0}
+[data-frel-op] [hidden]{display:none!important}
+[data-frel-op] .vr-fs{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--md-sys-space-8,8px);min-width:0}
+[data-frel-op] .vr-fs>legend{padding:0;margin:0 0 var(--md-sys-space-8,8px);font-size:var(--md-sys-typescale-label-medium-size,12px);font-weight:600;line-height:1.45;color:var(--texto-principal)}
+[data-frel-op] .vro-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(180px,calc((100% - 2 * var(--md-sys-space-16,16px)) / 3)),1fr));gap:var(--md-sys-space-8,8px) var(--md-sys-space-16,16px)}
+[data-frel-op] .cr-chk{display:flex;gap:var(--md-sys-space-8,8px);align-items:flex-start;min-width:0;font-size:var(--md-sys-typescale-body-medium-size,13px);line-height:1.45;color:var(--texto-principal);cursor:pointer}
+[data-frel-op] .cr-chk input{flex:none;width:16px;height:16px;margin:1px 0 0;accent-color:var(--acao-primaria)}
+[data-frel-op] .cr-chk>span{min-width:0;overflow-wrap:anywhere}
+[data-frel-op] .cr-chk small{display:block;font-size:var(--md-sys-typescale-body-small-size,12px);line-height:1.45;color:var(--texto-secundario)}
+[data-frel-op] .cr-chk:has(input:disabled){cursor:default}
+[data-frel-op] .cr-chk:has(input:disabled)>span{color:var(--texto-secundario)}
+[data-frel-op] .d{margin:0;font-size:var(--md-sys-typescale-body-small-size,12px);line-height:1.45;color:var(--texto-secundario)}
+/* position:relative como o .cr-link de criar.css: o CSS da captura (ds/v142/capturas-detalhe--tarefa.css:23) dá a todo botão um ::after absoluto de área de toque; sem âncora ele cobria a seção e engolia o clique das caixas */
+[data-frel-op] .cr-link{all:unset;position:relative;align-self:flex-start;cursor:pointer;color:var(--acao-primaria);font-weight:600;font-size:var(--md-sys-typescale-label-medium-size,12px);line-height:1.45}
+[data-frel-op] .cr-link:focus-visible{outline:2px solid var(--borda-foco);outline-offset:2px}
+[data-frel-op] .cr-acc{border:1px solid var(--borda-linha);border-radius:var(--md-sys-shape-corner-small,8px);background:var(--fundo-superficie);min-width:0}
+[data-frel-op] .cr-acc>button{all:unset;position:relative;box-sizing:border-box;display:flex;gap:var(--md-sys-space-12,12px);align-items:baseline;width:100%;padding:var(--md-sys-space-8,8px) var(--md-sys-space-12,12px);cursor:pointer;min-width:0}
+[data-frel-op] .cr-acc>button b{flex:none;font-size:var(--md-sys-typescale-body-medium-size,13px);font-weight:600;line-height:1.45;color:var(--texto-principal)}
+[data-frel-op] .cr-acc>button span:not(.ms){min-width:0;font-size:var(--md-sys-typescale-body-small-size,12px);line-height:1.45;color:var(--texto-secundario);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-frel-op] .cr-acc>button:focus-visible{outline:2px solid var(--borda-foco)}
+[data-frel-op] .cr-acc .cr-in{padding:var(--md-sys-space-4,4px) var(--md-sys-space-12,12px) var(--md-sys-space-12,12px)}
+[data-frel-op] .ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;letter-spacing:0;text-transform:none;display:inline-flex;white-space:nowrap;font-feature-settings:"liga";-webkit-font-smoothing:antialiased}
+[data-frel-op] .ms.cr-seta{margin-left:auto;align-self:center;flex:none;color:var(--texto-secundario);font-size:var(--texto-tamanho-18,18px);transition:transform .2s}
+[data-frel-op] [aria-expanded=true]>.ms.cr-seta{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){[data-frel-op] .ms.cr-seta{transition:none}}
+[data-frel-op] .cr-c{display:flex;flex-direction:column;gap:var(--md-sys-space-4,4px)} /* sem min-width: com ele a regra seria a .fat-c de acoes-faturar.css, que o guarda-decisoes conta como componente repetido; a coluna já estica o campo */
+[data-frel-op] .cr-c>label,[data-frel-op] .cr-c .lb{font-size:var(--md-sys-typescale-label-medium-size,12px);font-weight:600;line-height:1.45;color:var(--texto-principal)}
+[data-frel-op] .cr-c textarea{min-height:72px;border:1px solid var(--borda-campo);border-radius:var(--md-sys-shape-corner-small,8px);padding:var(--md-sys-space-8,8px) var(--md-sys-space-12,12px);font:inherit;font-size:var(--md-sys-typescale-body-medium-size,13px);line-height:1.45;box-sizing:border-box;width:100%;min-width:0;resize:vertical;background:var(--fundo-superficie);color:var(--texto-principal)}
+[data-frel-op] .cr-c textarea:focus{outline:2px solid var(--borda-foco);outline-offset:1px;border-color:var(--acao-primaria)}
+/* «No e-mail, vai como»: rótulo, os dois botões e a frase do WhatsApp numa linha (quebra se faltar largura) */
+[data-frel-op] [data-vro-fmt]{flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--md-sys-space-8,8px) var(--md-sys-space-12,12px)}
+[data-frel-op] .cr-seg{display:inline-flex;border:1px solid var(--borda-campo);border-radius:var(--md-sys-shape-corner-small,8px);overflow:hidden;min-height:36px}
+[data-frel-op] .cr-seg label{display:flex;align-items:center;gap:var(--md-sys-space-8,8px);padding:0 var(--md-sys-space-12,12px);font-size:var(--md-sys-typescale-body-medium-size,13px);line-height:1.45;cursor:pointer;border-right:1px solid var(--borda-campo);color:var(--texto-principal)}
+[data-frel-op] .cr-seg label:last-child{border-right:0}
+[data-frel-op] .cr-seg label:has(input:checked){background:var(--fundo-sutil);font-weight:600}
+[data-frel-op] .cr-seg input{margin:0;accent-color:var(--acao-primaria)}
+[data-frel-op] .frel-so{display:flex;flex-direction:column;gap:var(--md-sys-space-8,8px);min-width:0}

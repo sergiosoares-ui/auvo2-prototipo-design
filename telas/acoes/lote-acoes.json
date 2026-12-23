@@ -1,0 +1,2285 @@
+{
+ "_leia": "MIG-LOTE (Desenho W2, 25/11, #1125-discovery-13): ações em lote por tela, com a FUNÇÃO e os textos da v142 (auvo-v1.dc.html 3712-3750, v1-agendafunc-r117.js 209-227, v1-confirma-r108b.js 103-118). Aparência do DS, no motor 05c-lote-acoes.js. grupos: o primeiro cujo «se» bate vale (indicador = rótulo do indicador ligado na tela). fora: a primeira regra que bate tira o item, com o motivo literal (st = status do card; tag = situação/tag do card (zona de alertas e tags); naoSt = status fora da lista; semCli; outroCli = cliente diferente do 1º marcado). n3 = confirmação nível 3 (digitar a palavra). abre = aba de ação que já existe no leve. semRevisao = vai direto à confirmação. semDesfazer = envio não volta. Arquivar em lote fica fora por decisão da Maira (#1028-objeto-22). · MIG-LOTE C (Desenho W2, 26/11): «executa» = a tela faz (motor: MOTOR_EXT[executa](itens) devolve o Desfazer; feito = o aviso); «direto» = aviso com Desfazer, sem revisão; «atualizar» = Atualizar em massa com estes campos; «ajustes» = tela do Ajustes › Cadastro, faixa aparece com linha marcada (sem o ⋯ › Ação em lote); «dica»/«dicaVazia» = o texto da faixa sem item marcado. · MIG-LOTE E: «todas» = o «Marcar todos desta lista» da faixa vira o «Selecionar todas do filtro» da tela, com limite e o aviso dela; «relatorio» = relatório (foto) com lote.",
+ "hoje": {
+  "objeto": [
+   "OS",
+   "OS"
+  ],
+  "genero": "a",
+  "grupos": [
+   {
+    "se": {
+     "indicador": "Finalizada"
+    },
+    "barra": [
+     "Enviar relatório da OS",
+     "Enviar pesquisa"
+    ],
+    "mais": [
+     "Vincular",
+     "Baixar fotos e anexos",
+     "Corrigir endereço"
+    ],
+    "_d99": "09/12 (D-99, PM do Financeiro): «Juntar numa fatura» e «Criar faturas» saem da barra das Finalizadas; a fatura da OS se cria pelo «Faturar» do card (hoje.feature)."
+   },
+   {
+    "se": {
+     "indicador": "A planejar"
+    },
+    "barra": [
+     "Atribuir a um técnico",
+     "Remover"
+    ],
+    "mais": [
+     "Roteirizar",
+     "Corrigir endereço"
+    ],
+    "_regra": "hoje.feature «Mais ações do lote que abrem aba» (REV3-g1-14): com «A planejar» ligado, «Atribuir a um técnico» e «Remover»; sem Reagendar, Transferir e Finalizar"
+   },
+   {
+    "barra": [
+     "Reagendar",
+     "Transferir para outro técnico",
+     "Finalizar",
+     "Remover"
+    ],
+    "mais": [
+     "Vincular",
+     "Roteirizar",
+     "Corrigir endereço"
+    ]
+   }
+  ],
+  "acoes": {
+   "Reagendar": {
+    "verbo": "Reagendar",
+    "avisa": true,
+    "nota": "Cada tarefa vai para a nova data, com o mesmo técnico.",
+    "campos": [
+     {
+      "k": "Nova data",
+      "op": [
+       "Amanhã, 10/10",
+       "Segunda, 12/10",
+       "Escolher outra data"
+      ]
+     },
+     {
+      "k": "Motivo",
+      "op": [
+       "Cliente pediu",
+       "Técnico indisponível",
+       "Falta de peça",
+       "Outro"
+      ]
+     }
+    ],
+    "fora": [
+     {
+      "st": [
+       "Em andamento",
+       "Em pausa"
+      ],
+      "motivo": "já começou: o técnico pausa ou finaliza no app"
+     },
+     {
+      "st": [
+       "Finalizada"
+      ],
+      "motivo": "já finalizada"
+     },
+     {
+      "st": [
+       "A planejar"
+      ],
+      "motivo": "sem data: use Agendar"
+     }
+    ]
+   },
+   "Transferir para outro técnico": {
+    "verbo": "Transferir",
+    "nota": "As tarefas mudam de técnico e mantêm a data e a hora.",
+    "campos": [
+     {
+      "k": "Técnico de destino",
+      "op": [
+       "Paulo Antunes",
+       "Ana Silveira",
+       "Carlos Mendes",
+       "Lucas Machado",
+       "Rafael Souza",
+       "Bruno Rocha"
+      ]
+     }
+    ],
+    "fora": [
+     {
+      "st": [
+       "Em andamento",
+       "Em pausa"
+      ],
+      "motivo": "o técnico já está no local"
+     },
+     {
+      "st": [
+       "Finalizada"
+      ],
+      "motivo": "já finalizada"
+     }
+    ],
+    "estados": {
+     "campo": "Técnico de destino",
+     "por": {
+      "Bruno Rocha": [
+       [
+        "FX-LOTE-APLICANDO",
+        "Transferir para outro técnico · aplicando"
+       ],
+       [
+        "FX-LOTE-ERRO",
+        "Transferir para outro técnico · nada foi feito"
+       ]
+      ],
+      "Ana Silveira": [
+       [
+        "FX-LOTE-APLICANDO",
+        "Transferir para outro técnico · aplicando"
+       ],
+       [
+        "FX-LOTE-PARCIAL",
+        "Transferir para outro técnico · 1 de 2 feita"
+       ]
+      ]
+     },
+     "_v142": "v1-fluxos-r2.js 1-14 (caminho na tela real) e 81-125 (estados FX-LOTE-*); FX-LOTE-FALHA e FX-LOTE-SEMPERM sem caminho na tela da v142 (só o gancho de desenho V1_FLUXO_ESTADO)"
+    }
+   },
+   "Finalizar": {
+    "verbo": "Finalizar",
+    "nota": "Finaliza pelo escritório as OS planejadas, atrasadas, em andamento e em pausa.",
+    "_por_que": "17/12, hoje.feature «Ações em lote das OS» (PAR-1210-FINALIZAR, decisão do PM do Service de 10/12; paridade, Auvo_Suite 49f007b1b1, dataTableTaskList.js:2040-2048) e «Ação em lote desligada diz o motivo»: era «naoSt Em andamento, Em pausa» com «ainda não começou: não há início registrado», que deixava de fora a Planejada e a Atrasada; ficam de fora só a finalizada e a A planejar (sdd-AGE-4 CA-08 e CA-56)",
+    "campos": [
+     {
+      "k": "Motivo",
+      "op": [
+       "Serviço concluído, o técnico não finalizou no app",
+       "Outro"
+      ]
+     }
+    ],
+    "fora": [
+     {
+      "st": [
+       "Finalizada"
+      ],
+      "motivo": "já finalizada"
+     },
+     {
+      "st": [
+       "A planejar",
+       "Sem agenda"
+      ],
+      "motivo": "sem técnico ou sem data: use Agendar"
+     }
+    ],
+    "nenhum": "Nenhuma das marcadas pode ser finalizada: já estão finalizadas ou ainda estão A planejar."
+   },
+   "Remover": {
+    "verbo": "Remover",
+    "semRevisao": true,
+    "fora": [
+     {
+      "st": [
+       "Em andamento",
+       "Em pausa"
+      ],
+      "motivo": "já começou: o técnico pausa ou finaliza no app"
+     },
+     {
+      "st": [
+       "Finalizada"
+      ],
+      "motivo": "já finalizada"
+     }
+    ],
+    "nenhum": "Nenhuma das marcadas pode ser removida: já começaram ou estão finalizadas.",
+    "n3": {
+     "titulo": "Remover {n} {obj}?",
+     "efeito": "Saem da agenda e do app do técnico e vão para a Lixeira.",
+     "palavra": "Remover",
+     "rodape": "Dá para restaurar em Configurações › Lixeira.",
+     "feito": "{n} {obj} {removidas}. Estão na Lixeira."
+    }
+   },
+   "Roteirizar": {
+    "abre": "AG-018",
+    "_feito": "ROT-LOTE (Desenho W, 26/11): a aba Roteirizar abre com as OS marcadas, um roteiro por técnico e dia (motor/05d-roteirizar.js); sem marcadas, a captura abre como antes. Nota atualizada em 28/11 (DEF-CDL, /ds-codigo)."
+   },
+   "Corrigir endereço": {
+    "abre": "RU-A5"
+   },
+   "Enviar relatório da OS": {
+    "verbo": "Enviar relatório",
+    "avisa": true,
+    "semDesfazer": true,
+    "nota": "Envia o relatório da OS de cada tarefa para o contato do cliente.",
+    "fora": [
+     {
+      "semCli": true,
+      "motivo": "sem cliente, não há para quem enviar"
+     }
+    ],
+    "n3": {
+     "palavra": "Enviar",
+     "efeito": "Cada cliente recebe o relatório da OS; o envio não volta."
+    }
+   },
+   "Enviar pesquisa": {
+    "verbo": "Enviar pesquisa",
+    "avisa": true,
+    "semDesfazer": true,
+    "nota": "Envia a pesquisa de satisfação do tipo de tarefa para o contato do cliente.",
+    "fora": [
+     {
+      "semCli": true,
+      "motivo": "sem cliente, não há para quem enviar"
+     }
+    ],
+    "n3": {
+     "palavra": "Enviar",
+     "efeito": "Cada cliente recebe a pesquisa de satisfação; o envio não volta."
+    }
+   },
+   "Baixar fotos e anexos": {
+    "verbo": "Baixar",
+    "nota": "Junta as fotos e os anexos das tarefas num arquivo só."
+   },
+   "Vincular": {
+    "vincular": {
+     "v1": [
+      "Orçamento",
+      "Contrato",
+      "Ticket",
+      "Fatura",
+      "Parcela",
+      "Equipamento",
+      "Projeto"
+     ],
+     "ideal": []
+    },
+    "_v142": "MIG-LOTE-011 (/ds-codigo, 05/12): «Vincular» em toda faixa de lote, como a v142 (v1-aba-rotas-r133.js:104, V1AR-VINCULAR). Pares v1 = PAR (com V1_VERSAO v1) e JA_V1 da v142 (linhas 67-73); o resto fica Ideal (chip desligado). Mesma aba «Vincular N itens» do Atendimento (PM-ATE-VINC). Na Hoje fica no «Mais ▾» (lote-23), para a faixa caber numa linha a 1280: #1205-discovery-3 (2), opção B."
+   },
+   "Atribuir a um técnico": {
+    "executa": "loteAtribuir",
+    "_regra": "abre «Agendar as marcadas» (componente-a-planejar.feature), a mesma aba do lote da coluna A planejar (03-agenda.js › lote)"
+   }
+  },
+  "todas": {
+   "rot": "Selecionar todas do filtro ({n})",
+   "limite": 500,
+   "avisoLimite": "Só as {lim} primeiras de {n} foram marcadas (limite por vez).",
+   "aviso": "As {n} tarefas do filtro estão marcadas, inclusive as de grupos fechados.",
+   "_v142": "limite do desenho AG-011 (v1-area-agenda-tarefa.js 951-955: «Limite por lote: 500 tarefas»); os dois avisos são os da tela da v142 (auvo-v1.dc.html 3661-3677), que no leve fazem sentido porque a lista mostra todas",
+   "_veto": "PARA VETO DA MAIRA (Maestro W, 26/11, a pedido da /estudos #1126-estudos-22): 500, do desenho AG-011; antes era 100, o LIM da tela da v142 (decisão anterior da Maestro W, MIG-LOTE E)"
+  }
+ },
+ "planejamento": {"objeto": ["plano", "planos"], "genero": "o", "_fonte": "OS-FUTURAS (Desenho W, 08/12): planejamento.feature, «Ação em lote dos Planos»; Maira, #1208-discovery-41 (1). As outras ações dessa regra (Alterar status, Pausar, Retomar, Encerrar e Remover) ainda não têm tela.", "grupos": [{"barra": ["Alterar as OS futuras"]}], "acoes": {"Alterar as OS futuras": {"executa": "osFuturas"}}},
+ "projetos": {
+  "objeto": [
+   "projeto",
+   "projetos"
+  ],
+  "genero": "o",
+  "_fonte": "MIG-PROJ-3 (Desenho W, 06/12): MIG-AGENDA-100 e MIG-ACAO-056, E3-5 opção 1 (Maira, #1201-discovery-11, literal: «Sim: traz como o pesado fazia, «Excluir» no lote de Projetos, com a confirmação e a Lixeira.»). Textos da v142: v1-projetos-r109p.js:422 («Excluir N projetos?», a palavra «Excluir», «Os projetos vão para a Lixeira, de onde dá para restaurar por 30 dias.»). O «Alterar status» segue no 05b-lote.js (LOTE_ST).",
+  "grupos": [
+   {
+    "barra": [
+     "Excluir"
+    ]
+   }
+  ],
+  "acoes": {
+   "Excluir": {
+    "verbo": "Excluir",
+    "semRevisao": true,
+    "n3": {
+     "titulo": "Excluir {n} {obj}?",
+     "efeito": "Os projetos vão para a Lixeira, de onde dá para restaurar por 30 dias.",
+     "palavra": "Excluir",
+     "feito": "{n} {obj} na Lixeira."
+    }
+   }
+  }
+ },
+ "orcamentos": {
+  "objeto": [
+   "orçamento",
+   "orçamentos"
+  ],
+  "genero": "o",
+  "grupos": [
+   {
+    "barra": [
+     "Enviar",
+     "Alterar status",
+     "Alterar etapa"
+    ],
+    "mais": [
+     "Marcar como enviado",
+     "Baixar PDF",
+     "Excluir"
+    ],
+    "_regra": "16/12 (PM do Service): orcamentos.feature «Ações em lote de orçamentos», SVC-1214-2 (Alterar etapa e Excluir, decididos em 14/12 e que o protótipo não tinha), COM-1-8 (a explicação sem «Aprovado vira contrato.») e SVC-1216-41 (Baixar PDF, paridade Index.cshtml:115-129); sem «Vincular», que a lista da regra não tem (regras-gerais.feature «\"Vincular\" na faixa de lote»)"
+   }
+  ],
+  "acoes": {
+   "Alterar etapa": {
+    "verbo": "Alterar etapa",
+    "nota": "A etapa vale para os marcados, com os efeitos dela; o status não muda.",
+    "campos": [
+     {
+      "k": "Etapa",
+      "op": [
+       "Abertos",
+       "Aprovados",
+       "Vendidos",
+       "Entregues",
+       "Cancelados"
+      ]
+     }
+    ],
+    "_op": "as opções e os «fora» («já está nessa etapa») vêm do cadastro de Etapas do orçamento, na ordem da posição (motor/12u-orcamento-tela.js)"
+   },
+   "Baixar PDF": {
+    "verbo": "Baixar PDF",
+    "aviso": "Baixando o PDF de {n} {obj}."
+   },
+   "Excluir": {
+    "verbo": "Excluir",
+    "executa": "orcLoteExclui",
+    "feito": "{n} {obj} na Lixeira."
+   },
+   "Enviar": {
+    "verbo": "Enviar",
+    "avisa": true,
+    "semDesfazer": true,
+    "nota": "Envia cada orçamento para o contato do cliente, com o link de aceite.",
+    "fora": [
+     {
+      "st": [
+       "Enviado"
+      ],
+      "motivo": "já foi enviado"
+     },
+     {
+      "naoSt": [
+       "Em andamento"
+      ],
+      "motivo": "está {status}"
+     }
+    ],
+    "n3": {
+     "palavra": "Enviar",
+     "efeito": "Cada cliente recebe por e-mail; o envio não volta."
+    }
+   },
+   "Alterar status": {
+    "verbo": "Alterar status",
+    "nota": "Recusado guarda o motivo, que ajuda no próximo orçamento.",
+    "campos": [
+     {
+      "k": "Novo status",
+      "op": [
+       "Aprovado",
+       "Recusado"
+      ]
+     },
+     {
+      "k": "Motivo",
+      "op": [
+       "Preço",
+       "Desistência",
+       "Fechou com outra empresa",
+       "Outro"
+      ]
+     }
+    ],
+    "fora": [
+     {
+      "st": [
+       "Em andamento"
+      ],
+      "motivo": "ainda não foi enviado ao cliente"
+     }
+    ]
+   },
+   "Marcar como enviado": {
+    "verbo": "Marcar como enviado",
+    "nota": "Para orçamento enviado fora do sistema, como no WhatsApp. Nada é enviado ao cliente.",
+    "fora": [
+     {
+      "naoSt": [
+       "Em andamento"
+      ],
+      "motivo": "já foi enviado"
+     }
+    ]
+   },
+   "Vincular": {
+    "vincular": {
+     "v1": [
+      "Tarefa",
+      "Projeto"
+     ],
+     "ideal": [
+      "Contrato",
+      "Ticket",
+      "Fatura",
+      "Parcela",
+      "Equipamento"
+     ]
+    },
+    "_v142": "MIG-LOTE-011 (/ds-codigo, 05/12): «Vincular» em toda faixa de lote, como a v142 (v1-aba-rotas-r133.js:104, V1AR-VINCULAR). Pares v1 = PAR (com V1_VERSAO v1) e JA_V1 da v142 (linhas 67-73); o resto fica Ideal (chip desligado). Mesma aba «Vincular N itens» do Atendimento (PM-ATE-VINC)."
+   }
+  }
+ },
+ "contratos": {
+  "objeto": [
+   "contrato",
+   "contratos"
+  ],
+  "genero": "o",
+  "_d88": "CT-6 (D-88, PM do Financeiro, 08/12/2026): as ações em massa de Contratos da produção (contratos.js:644-688, 975-1017; acoesEmMassaFinanceiro.js:121-175): Enviar cobrança por e-mail, Gerar Nota Fiscal (aqui «Gerar notas»), Gerar documentos de cobrança (aqui «Gerar boleto»), Cancelar cobranças e Excluir. «Enviar relatório» saiu da barra: não existe na produção (D-87); a definição fica abaixo, sem uso.",
+  "grupos": [
+   {
+    "barra": [
+     "Enviar cobrança por e-mail",
+     "Gerar boleto",
+     "Gerar notas",
+     "Cancelar cobranças",
+     "Vincular",
+     "Excluir"
+    ]
+   }
+  ],
+  "acoes": {
+   "Enviar cobrança por e-mail": {
+    "verbo": "Enviar cobrança por e-mail",
+    "avisa": true,
+    "semDesfazer": true,
+    "nota": "Envia ao cliente de cada contrato o e-mail de cobrança da fatura em aberto.",
+    "fora": [
+     {
+      "st": [
+       "Expirado"
+      ],
+      "motivo": "contrato expirado"
+     }
+    ],
+    "n3": {
+     "palavra": "Enviar",
+     "efeito": "Cada cliente recebe a cobrança por e-mail; o envio não volta."
+    }
+   },
+   "Cancelar cobranças": {
+    "verbo": "Cancelar cobranças",
+    "semDesfazer": true,
+    "nota": "Cancela o boleto e o Pix em aberto das faturas de cada contrato. Cobrança já paga não se cancela.",
+    "n3": {
+     "palavra": "Cancelar",
+     "efeito": "O boleto e o Pix em aberto deixam de valer no banco. Cobrança cancelada não volta: gera-se outra."
+    }
+   },
+   "Excluir": {
+    "verbo": "Excluir",
+    "semDesfazer": true,
+    "nota": "Os registros selecionados serão removidos do sistema e a ação não poderá ser revertida. Cadastros e notas fiscais transmitidas são preservados.",
+    "_fonte": "acoesEmMassaFinanceiro.js:171 (explicacaoExcluir), Auvo_Suite origin/master",
+    "n3": {
+     "titulo": "Confirmação de exclusão: {n} {obj}",
+     "efeito": "Você está prestes a excluir {n} {obj}. Os registros selecionados serão removidos do sistema e a ação não poderá ser revertida.",
+     "palavra": "Excluir"
+    }
+   },
+   "Gerar boleto": {
+    "verbo": "Gerar boleto",
+    "nota": "Gera o boleto da próxima parcela de cada contrato. O envio ao cliente é outra ação.",
+    "fora": [
+     {
+      "st": [
+       "Expirado"
+      ],
+      "motivo": "contrato expirado"
+     }
+    ],
+    "n3": {
+     "palavra": "Gerar",
+     "efeito": "O boleto de cada fatura é registrado no banco. Boleto registrado não se desfaz: só se cancela, um a um."
+    }
+   },
+   "Enviar relatório": {
+    "verbo": "Enviar relatório",
+    "avisa": true,
+    "semDesfazer": true,
+    "nota": "Envia ao cliente o relatório das OS feitas no contrato.",
+    "_v142": "MIG-LOTE-030 (/ds-codigo, 07/12; contratos.feature, «sem visita ou sem nada executado ficam de fora do lote»): sem OS feita no período, pela conta «N de M · OS do período» do card. A v142 (tela-de-area.js:578) olhava a situação e tirava até contrato com OS feita",
+    "fora": [
+     {
+      "dado": "ab.curtos",
+      "re": "(^|,)0 de [0-9]+,OS do período",
+      "motivo": "nenhuma OS feita ainda"
+     }
+    ],
+    "n3": {
+     "palavra": "Enviar",
+     "efeito": "Cada cliente recebe o relatório por e-mail; o envio não volta."
+    }
+   },
+   "Gerar notas": {
+    "verbo": "Gerar notas",
+    "nota": "Emite a nota fiscal de serviço da parcela do mês de cada contrato.",
+    "_v142": "MIG-LOTE-031 (/ds-codigo, 07/12): «A planejar» na v142 (tela-de-area.js:579) é o contrato sem OS na Agenda, aqui agendar = true; e o contrato com R$ 0,00 a faturar, do dado de exemplo",
+    "fora": [
+     {
+      "dado": "agendar",
+      "eq": [
+       "true"
+      ],
+      "motivo": "nada executado para faturar"
+     },
+     {
+      "dado": "aFaturar",
+      "re": "^R[$] 0,00$",
+      "motivo": "nada executado para faturar"
+     },
+     {
+      "st": [
+       "Expirado"
+      ],
+      "motivo": "contrato expirado"
+     }
+    ],
+    "n3": {
+     "palavra": "Gerar",
+     "efeito": "Cada fatura vira nota fiscal na prefeitura. Nota emitida não se desfaz: só se pede o cancelamento, uma a uma."
+    }
+   },
+   "Vincular": {
+    "vincular": {
+     "v1": [
+      "Tarefa",
+      "Parcela",
+      "Projeto"
+     ],
+     "ideal": [
+      "Orçamento",
+      "Ticket",
+      "Fatura",
+      "Equipamento"
+     ]
+    },
+    "_v142": "MIG-LOTE-011 (/ds-codigo, 05/12): «Vincular» em toda faixa de lote, como a v142 (v1-aba-rotas-r133.js:104, V1AR-VINCULAR). Pares v1 = PAR (com V1_VERSAO v1) e JA_V1 da v142 (linhas 67-73); o resto fica Ideal (chip desligado). Mesma aba «Vincular N itens» do Atendimento (PM-ATE-VINC)."
+   }
+  }
+ },
+ "oportunidades": {
+  "objeto": [
+   "oportunidade",
+   "oportunidades"
+  ],
+  "genero": "a",
+  "grupos": [
+   {
+    "barra": [
+     "Contatar cliente"
+    ]
+   }
+  ],
+  "acoes": {
+   "Contatar cliente": {
+    "verbo": "Enviar mensagem",
+    "avisa": true,
+    "nota": "Envia a mensagem pronta por WhatsApp a cada cliente e registra o contato nas Atividades do cliente."
+   }
+  }
+ },
+ "clientes": {
+  "objeto": [
+   "cliente",
+   "clientes"
+  ],
+  "genero": "o",
+  "grupos": [
+   {
+    "barra": [
+     "Atribuir responsável",
+     "Unificar"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atribuir responsável": {
+    "verbo": "Atribuir",
+    "nota": "Os clientes passam para o responsável escolhido, com o histórico.",
+    "campos": [
+     {
+      "k": "Responsável",
+      "op": [
+       "Bianca Torres",
+       "Valmir Dias",
+       "Marina Lopes"
+      ]
+     }
+    ]
+   },
+   "Unificar": {
+    "abre": "RU-C6",
+    "minimo": {
+     "n": 2,
+     "msg": "Marque pelo menos 2 clientes para unificar."
+    }
+   }
+  }
+ },
+ "atendimento": {
+  "objeto": [
+   "ticket",
+   "tickets"
+  ],
+  "genero": "o",
+  "grupos": [
+   {
+    "barra": [
+     "Atribuir",
+     "Vincular",
+     "Encerrar",
+     "Mudar status",
+     "Excluir"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atribuir": {
+    "verbo": "Atribuir",
+    "nota": "Os tickets passam para o atendente escolhido, com o histórico.",
+    "campos": [
+     {
+      "k": "Atendente",
+      "op": [
+       "Sem responsável",
+       "Bianca Torres",
+       "Valmir Dias",
+       "Marina Lopes"
+      ]
+     }
+    ],
+    "fora": [
+     {
+      "st": [
+       "A encerrar"
+      ],
+      "motivo": "já está para encerrar"
+     }
+    ]
+   },
+   "Encerrar": {
+    "verbo": "Encerrar",
+    "avisa": true,
+    "nota": "Encerra os tickets e registra o status de encerramento. O cliente recebe o aviso de encerramento.",
+    "campos": [
+     {
+      "k": "Status de encerramento",
+      "cadastro": "status-de-ticket",
+      "contaComo": [
+       "Fechado"
+      ],
+      "sem": [
+       "Encerrado"
+      ],
+      "op": [
+       "Resolvido",
+       "Cancelado",
+       "Resolvido por telefone"
+      ]
+     }
+    ],
+    "n3": {
+     "palavra": "Encerrar",
+     "efeito": "Os tickets são encerrados com o status de encerramento e cada cliente recebe o aviso de encerramento.",
+     "os": true
+    },
+    "_autonomia": "07/12 PM-AUTONOMIA-ATE (#1207-atendimento-4 (2), liberado em #1207-discovery-22): o status de encerramento do cadastro, uma vez para todos, no lugar do Motivo; «Encerrado» não entra, vem só da saída automática.",
+    "_osAberta": "07/12 ENCERRAR-OS-ABERTA (#1207-atendimento-7, ATE6-E2): o ticket com OS aberta entra, e a confirmação diz quantos têm e lista «A OS N segue aberta e não muda.» (n3.os, 05m). Saiu o «fora» da v142 (tda 587, RESTO-W2), que deixava de fora o ticket com OS em andamento."
+   },
+   "Vincular": {
+    "vincular": {
+     "v1": [
+      "Tarefa"
+     ],
+     "ideal": [
+      "Orçamento",
+      "Contrato",
+      "Fatura",
+      "Parcela",
+      "Equipamento",
+      "Projeto"
+     ]
+    }
+   },
+   "Mudar status": {
+    "verbo": "Mudar status",
+    "nota": "Aplica o status escolhido aos tickets marcados.",
+    "campos": [
+     {
+      "k": "Novo status",
+      "cadastro": "status-de-ticket",
+      "contaComo": [
+       "Aberto",
+       "Pausado"
+      ],
+      "op": [
+       "Aguardando",
+       "Em atendimento",
+       "Pausado",
+       "Encaminhado",
+       "Em análise",
+       "Aguardando peça"
+      ]
+     }
+    ],
+    "pede": {
+     "Pausado": {
+      "k": "Motivo da pausa",
+      "dica": "Um texto curto"
+     }
+    },
+    "fora": [
+     {
+      "se": "Pausado",
+      "st": [
+       "Encaminhado"
+      ],
+      "motivo": "o ticket encaminhado não pausa: ele já está com o campo"
+     }
+    ],
+    "_lote2esc": "04/12 LOTE-2ESC (#1204-discovery-37 (2): «Mudar status» do ticket para «Pausado», com o motivo, é ação de duas escolhas). Escolher «Pausado» na lista abre o painel preso ao botão com «Novo status» e «Motivo da pausa» (texto curto, como o Pausar do ⋮, atendimento.feature «Pausar e retomar o ticket»); os outros status seguem aplicando ao escolher.",
+    "_autonomia": "07/12 PM-AUTONOMIA-ATE (atendimento.feature, «Cancelado no «Mudar status» do lote», #1204-discovery-39 e -44): só os status que contam como Aberto ou Pausado, lidos do cadastro, com os criados pela conta; «op» é a mesma lista no exemplo, e o motor a refaz pelo cadastro. O status da conta que conta como Pausado pede o motivo, como o Pausado."
+   },
+   "Excluir": {
+    "verbo": "Excluir",
+    "so": "Administrador",
+    "semRevisao": true,
+    "n3": {
+     "titulo": "Excluir tickets selecionados?",
+     "efeito": "Os tickets vão para a Lixeira e podem ser restaurados em Configurações › Lixeira.",
+     "palavra": "Excluir",
+     "feito": "{n} {obj} na Lixeira."
+    },
+    "_autonomia": "07/12 PM-AUTONOMIA-ATE (atendimento.feature, «Excluir tickets em lote, só o administrador», #1204-discovery-36): so = o papel da pessoa na conta ativa (15c-conta, CNT.ativa.papel); sem ele, o botão não existe."
+   }
+  },
+  "_conferir": "DECIDIDO pela Maira, #1126-discovery-50, opção (c) (ATE-LOTE; substitui o (a) de #1126-discovery-43 (2)): a ação em lote nos tickets tem Mudar status (o caso do legado, UC-TIC-ATENDER-10 «Mudar o status de vários tickets»), Atribuir responsável (sem os tickets «A encerrar») e Encerrar com motivo e aviso ao cliente. «Mudar status» era o «Alterar status» que veio da PM do Atendimento (os 4 status). O «Vincular» segue pela decisão anterior (#1126-discovery-2, PM-ATE-VINC). O kanban do Atendimento do ramo da PM (pm/atendimento/inicial) traz ação em lote própria: casar na junção (#1125-discovery-55 item 13).",
+  "_pm": "Ramo da PM do Atendimento (pm/atendimento/inicial, Ayumi), opção (a) da Maestro W (#1126-maestro-w-1; o lote dos tickets confirmado pela Maira em #1126-discovery-43 (2)): a barra própria da PM não entra; «Alterar status» (os 4 status do indicadores.quebra; hoje «Mudar status», #1126-discovery-50) e «Sem responsável» no Atribuir vêm para a faixa comum. O Encerrar segue a regra da v142 aprovada (Motivo, aviso, palavra «Encerrar», #1125-discovery-13). PM-ATE-VINC: o «Vincular» em lote da PM entra pela faixa comum (/discovery #1126-discovery-2), com a função e os textos dela e a aparência da aba de ação do DS."
+ },
+ "fluxo-de-caixa": {
+  "objeto": [
+   "conta",
+   "contas"
+  ],
+  "genero": "a",
+  "artigos": {
+   "Parcela a receber": "uma conta a receber",
+   "Serviço a receber": "uma conta a receber",
+   "Compra a pagar": "uma conta a pagar",
+   "Conta fixa a pagar": "uma conta a pagar"
+  },
+  "grupos": [
+   {
+    "se": {
+     "objeto": "receber"
+    },
+    "plural": "contas a receber",
+    "barra": [
+     "Marcar recebido",
+     "Alterar vencimento",
+     "Alterar categoria e centro de custo",
+     "Vincular"
+    ],
+    "acoes": {
+     "Alterar vencimento": {
+      "verbo": "Alterar vencimento",
+      "avisa": true,
+      "nota": "Muda o vencimento de cada conta. O boleto é gerado de novo com a data nova.",
+      "campos": [
+       {
+        "k": "Nova data",
+        "op": [
+         "Daqui a 7 dias",
+         "Daqui a 15 dias",
+         "Escolher outra data"
+        ]
+       },
+       {
+        "k": "Motivo",
+        "op": [
+         "Cliente pediu",
+         "Erro no vencimento",
+         "Outro"
+        ]
+       }
+      ],
+      "fora": [
+       {
+        "st": [
+         "Recebido",
+         "Recebida",
+         "Paga"
+        ],
+        "motivo": "já foi recebida"
+       }
+      ]
+     },
+     "Enviar cobrança por e-mail": {
+      "verbo": "Enviar",
+      "semDesfazer": true,
+      "nota": "Parcelas de fatura e de contrato recebem o e-mail da própria fatura ou do contrato, com o meio de pagamento, enviado aos destinatários da cobrança. Contas avulsas recebem o aviso de cobrança no e-mail de cobrança do cliente. Contas já recebidas não são enviadas.",
+      "_fonte": "contasReceber.js 1336-1351 (frase, explicação e palavra «Enviar»), 1698-1703 (resultado e «Envio sem destinatários»).",
+      "fora": [
+       {
+        "dado": "_fx.recebida",
+        "eq": [
+         "sim"
+        ],
+        "motivo": "já foi recebida"
+       },
+       {
+        "dado": "_fx.semDest",
+        "eq": [
+         "sim"
+        ],
+        "motivo": "sem destinatário da cobrança"
+       }
+      ],
+      "n3": {
+       "titulo": "Prestes a enviar o e-mail de cobrança de {n} {obj}",
+       "efeito": "Parcelas de fatura e de contrato recebem o e-mail da própria fatura ou do contrato, com o meio de pagamento, enviado aos destinatários da cobrança. Contas avulsas recebem o aviso de cobrança no e-mail de cobrança do cliente. Contas já recebidas não são enviadas.",
+       "palavra": "Enviar"
+      }
+     },
+     "Cancelar cobranças": {
+      "verbo": "Cancelar cobranças",
+      "semDesfazer": true,
+      "nota": "Cancela o boleto e o Pix em aberto de cada conta. A conta continua na lista; só a cobrança sai.",
+      "_fonte": "acoesEmMassaFinanceiro.js 248-282 (título, frase, explicação e números), 257-260 (sem cobrança em aberto não abre), 317-320 (resultado). Palavra «Cancelar», a de Faturas (D-26, item 3); a produção pede «Confirmar».",
+      "n3": {
+       "titulo": "Prestes a cancelar as cobranças de {n} {obj}",
+       "efeito": "Os boletos e Pix em aberto deixam de poder ser pagos pelo cliente. Os registros não são excluídos e continuam na lista.",
+       "palavra": "Cancelar"
+      }
+     },
+     "Excluir": {
+      "verbo": "Excluir",
+      "semDesfazer": true,
+      "nota": "Os registros selecionados serão removidos do sistema e a ação não poderá ser revertida. Cadastros e notas fiscais transmitidas são preservados. Antes, o sistema cancela o boleto e o Pix em aberto e apaga o recebimento já lançado.",
+      "_fonte": "acoesEmMassaFinanceiro.js 65-180 (resumo «Antes de excluir, o sistema vai:»), :171 (explicacaoExcluir) e 204-207. 44.2 (D-88, 08/12/2026): a conta excluída não vai para a Lixeira (ServicoDeRestauracaoLixeira.cs:62-63).",
+      "n3": {
+       "titulo": "Confirmação de exclusão: {n} {obj}",
+       "efeito": "Você está prestes a excluir {n} {obj}. A ação não poderá ser revertida.",
+       "palavra": "Excluir"
+      }
+     },
+     "Vincular": {
+      "vincular": {
+       "v1": [
+        "Contrato",
+        "Tarefa",
+        "Fatura"
+       ],
+       "ideal": [
+        "Orçamento",
+        "Ticket",
+        "Equipamento",
+        "Projeto"
+       ]
+      },
+      "_v142": "MIG-LOTE-011 (/ds-codigo, 05/12): «Vincular» em toda faixa de lote, como a v142 (v1-aba-rotas-r133.js:104, V1AR-VINCULAR). Pares v1 = PAR (com V1_VERSAO v1) e JA_V1 da v142 (linhas 67-73); o resto fica Ideal (chip desligado). Mesma aba «Vincular N itens» do Atendimento (PM-ATE-VINC)."
+     }
+    },
+    "mais": [
+     "Enviar cobrança por e-mail",
+     "Cancelar cobranças",
+     "Excluir"
+    ],
+    "_at8499": "D-32 (PM do Financeiro, 03/12/2026), item 4: as ações em massa do Contas a receber da produção que faltavam (contasReceber.js 945-1012, Auvo_Suite origin/master aac36ad338) entram no «Mais ▾» do grupo, sem mexer na barra da v142. Números da confirmação, Excluir para a Lixeira e resultado: motor/08b-financeiro-contas.js."
+   },
+   {
+    "se": {
+     "objeto": "pagar"
+    },
+    "plural": "contas a pagar",
+    "_d102": "D-102 (PM do Financeiro, 09/12/2026; conferência de tela UI-1, padrão 9): «Alterar categoria e centro de custo» fica à vista, na mesma ordem das contas a receber; a faixa mostra até 4 ações e o resto vai ao «Mais ▾» (regras-gerais.feature).",
+    "barra": [
+     "Marcar paga",
+     "Alterar vencimento",
+     "Alterar categoria e centro de custo",
+     "Vincular"
+    ],
+    "mais": [
+     "Excluir"
+    ],
+    "acoes": {
+     "Alterar vencimento": {
+      "verbo": "Alterar vencimento",
+      "nota": "Muda o vencimento de cada conta a pagar.",
+      "campos": [
+       {
+        "k": "Nova data",
+        "op": [
+         "Daqui a 7 dias",
+         "Daqui a 15 dias",
+         "Escolher outra data"
+        ]
+       },
+       {
+        "k": "Motivo",
+        "op": [
+         "Cliente pediu",
+         "Erro no vencimento",
+         "Outro"
+        ]
+       }
+      ],
+      "fora": [
+       {
+        "st": [
+         "Paga",
+         "Pago",
+         "Quitada"
+        ],
+        "motivo": "já foi paga"
+       }
+      ]
+     },
+     "Excluir": {
+      "verbo": "Excluir",
+      "semDesfazer": true,
+      "nota": "Os registros selecionados serão removidos do sistema e a ação não poderá ser revertida. Cadastros e notas fiscais transmitidas são preservados. Antes, o sistema apaga o pagamento já lançado, encerra a recorrência e desfaz a conciliação com o extrato bancário.",
+      "_fonte": "Falta achada depois da entrega do AT-8499 (paridade da D-32). Tela Auvo_Suite origin/master aac36ad338: contasPagar.js 920-975 (o «Excluir» do menu Ações em massa, só com podeExcluir, :965) e 1459 (botaoExcluir chama acoesEmMassaFinanceiro.excluir com CATEGORIA.contasPagar); acoesEmMassaFinanceiro.js 65-180 (resumo «Antes de excluir, o sistema vai:», case contasPagar: pagamento, recorrência e conciliação; sem boleto/Pix). Servidor auvo.internal origin/master 8413526be: SelecaoLimpezaFinanceira.cs 263-272 e 385-398 (nenhuma conta a pagar fica de fora: Itens(..., _ => null)); LimpezaFinanceiraCommandHandler.cs 487-530 (apaga a conta e os pagamentos e desfaz a conciliação; a despesa de colaborador fica). A Lixeira é a regra do 2.0 (#1116-discovery-43). Resumo e aviso: motor/08b-financeiro-contas.js.",
+      "n3": {
+       "titulo": "Confirmação de exclusão: {n} {obj}",
+       "efeito": "Você está prestes a excluir {n} {obj}. A ação não poderá ser revertida.",
+       "palavra": "Excluir"
+      }
+     },
+     "Vincular": {
+      "vincular": {
+       "v1": [],
+       "ideal": [
+        "Orçamento",
+        "Contrato",
+        "Tarefa",
+        "Ticket",
+        "Fatura",
+        "Parcela",
+        "Equipamento",
+        "Projeto"
+       ]
+      },
+      "_v142": "MIG-LOTE-011 (/ds-codigo, 05/12): na v142 a conta a pagar («Compra») não está em TIPOS nem em PAR (v1-aba-rotas-r133.js:67-79), então todo par é Ideal: a aba abre com os chips desligados e sem lista, como lá. Observação à /discovery no mural."
+     }
+    }
+   }
+  ],
+  "acoes": {
+   "Marcar recebido": {
+    "verbo": "Marcar recebido",
+    "nota": "Baixa as contas como recebidas, com a conta bancária e a forma de pagamento que cada uma já tem.",
+    "semRevisao": true,
+    "fora": [
+     {
+      "st": [
+       "Recebido",
+       "Recebida",
+       "Paga"
+      ],
+      "motivo": "já foi recebida"
+     },
+     {
+      "dado": "_fx.recebida",
+      "eq": [
+       "sim"
+      ],
+      "motivo": "já foi recebida"
+     },
+     {
+      "dado": "_fx.cobAberta",
+      "eq": [
+       "sim"
+      ],
+      "motivo": "tem boleto ou Pix ainda não pago"
+     }
+    ],
+    "nenhum": "Nenhuma das marcadas pode ser marcada como recebida: já foram recebidas ou têm boleto ou Pix ainda não pago.",
+    "n3": {
+     "titulo": "Marcar {n} {obj} como recebida{s}?",
+     "palavra": "Receber",
+     "efeito": "A data do recebimento é a do vencimento, na conta vencida, e a de hoje, na que vence depois. O boleto ou Pix não é cancelado: a conta com ele fica de fora.",
+     "rodape": "A baixa volta pelo «Desfazer» do aviso.",
+     "feito": "{n} {obj} marcada{s} como recebida{s}."
+    },
+    "_at8499": "D-32, item 4: a conta já recebida («Paga em» no card, que mantém o status «Em dia») fica de fora pela regra «_fx.recebida»; a confirmação conta as integrais e as recebidas em parte (contasReceber.js 1354-1403). O resto segue a Ação em lote da v142 (#1125-discovery-13): a divergência com a produção é o item 24 do 2º bloco.",
+    "_d33": "04/12 LOTE-2ESC (#1204-discovery-37 (2): «No Marcar recebido do A receber vale a D-33 item 24 do PM (#1204-discovery-36): sem data e sem conta»). D-33 item 24 do PM do Financeiro, literal: «de resto, que eu não pontuei, eu aceito a recomendação. Incluindo o 24.» (fluxo-de-caixa.feature, «Marcar como recebido, em lote, no A receber»). Sem escolha: vai direto à confirmação com a palavra «Receber», como o Remover; não cancela boleto; a conta com cobrança em aberto (_fx.cobAberta, do campo «cob» da conta, o mesmo do «Cancelar cobranças»; 08b-financeiro-contas.js › fxPrep) fica de fora."
+   },
+   "Marcar paga": {
+    "verbo": "Marcar paga",
+    "nota": "Baixa as contas como pagas, na conta escolhida.",
+    "campos": [
+     {
+      "k": "Paga em",
+      "op": [
+       "Hoje, 09/10",
+       "Ontem, 08/10",
+       "Escolher outra data"
+      ]
+     },
+     {
+      "k": "Conta",
+      "op": [
+       "Banco principal",
+       "Conta Pix"
+      ]
+     }
+    ],
+    "n3": {
+     "palavra": "Marcar",
+     "efeito": "As contas passam para Paga, na conta escolhida.",
+     "rodape": "A baixa volta pelo «Desfazer» do resultado."
+    },
+    "fora": [
+     {
+      "st": [
+       "Paga",
+       "Pago",
+       "Quitada"
+      ],
+      "motivo": "já foi paga"
+     },
+     {
+      "st": [
+       "Sem conta a pagar"
+      ],
+      "motivo": "ainda não tem conta a pagar"
+     }
+    ]
+   },
+   "Alterar categoria e centro de custo": {
+    "verbo": "Alterar",
+    "nota": "Muda a categoria e o centro de custo de cada conta. Os relatórios passam a contar no lugar novo.",
+    "campos": [
+     {
+      "k": "Categoria",
+      "op": []
+     },
+     {
+      "k": "Centro de custo",
+      "op": []
+     }
+    ]
+   }
+  },
+  "_v142fora": "tda 595-596 e 603-604 (RESTO-W2, 26/11): os foras da v142; hoje o Fluxo de caixa só lista contas em aberto, então não mudam o resultado (ficam para quando a lista trouxer as quitadas)"
+ },
+ "compras": {
+  "objeto": [
+   "compra",
+   "compras"
+  ],
+  "genero": "a",
+  "grupos": [
+   {
+    "barra": [
+     "Marcar paga"
+    ]
+   }
+  ],
+  "acoes": {
+   "Marcar paga": {
+    "verbo": "Marcar paga",
+    "nota": "Baixa a parcela em aberto de cada compra como paga.",
+    "campos": [
+     {
+      "k": "Paga em",
+      "op": [
+       "Hoje, 09/10",
+       "Ontem, 08/10",
+       "Escolher outra data"
+      ]
+     }
+    ],
+    "fora": [
+     {
+      "st": [
+       "Quitada"
+      ],
+      "motivo": "já foi paga"
+     }
+    ],
+    "n3": {
+     "palavra": "Marcar",
+     "efeito": "As contas passam para Paga, na conta escolhida.",
+     "rodape": "A baixa volta pelo «Desfazer» do resultado."
+    }
+   }
+  }
+ },
+ "colaboradores": {
+  "objeto": [
+   "colaborador",
+   "colaboradores"
+  ],
+  "genero": "o",
+  "grupos": [
+   {
+    "barra": [
+     "Apontar horas",
+     "Definir férias",
+     "Ver performance"
+    ]
+   }
+  ],
+  "acoes": {
+   "Apontar horas": {
+    "abre": "GDE-APONTAR"
+   },
+   "Definir férias": {
+    "abre": "RB-14"
+   },
+   "Ver performance": {
+    "abre": "GDE-PERF"
+   }
+  }
+ },
+ "produtos": {
+  "objeto": [
+   "produto",
+   "produtos"
+  ],
+  "genero": "o",
+  "grupos": [
+   {
+    "barra": [
+     "Ajustar quantidade",
+     "Solicitar orçamento"
+    ]
+   }
+  ],
+  "acoes": {
+   "Ajustar quantidade": {
+    "abre": "RB-154"
+   },
+   "Solicitar orçamento": {
+    "abre": "RB-155"
+   }
+  }
+ },
+ "fornecedores": {
+  "objeto": [
+   "fornecedor",
+   "fornecedores"
+  ],
+  "genero": "o",
+  "grupos": [
+   {
+    "barra": [
+     "Solicitar orçamento",
+     "Remover"
+    ]
+   }
+  ],
+  "acoes": {
+   "Solicitar orçamento": {
+    "abre": "RB-155"
+   },
+   "Remover": {
+    "verbo": "Remover",
+    "semRevisao": true,
+    "_d88": "CF-4 (D-88, PM do Financeiro, 08/12/2026): «Remover», com a palavra; quem tem conta a pagar fica de fora (FOI 9, 23-26; FLJ 135-160, 252). Só Administrador: o lote não tem trava por tipo de usuário (falta no 05c). Volta 1 do LOTE 9c (11/12): o critério é o do «Remover todos» (fn forn.temConta, sob-demanda/fornecedor.js: qualquer conta a pagar, paga ou em aberto, RemoverFornecedorValidator.cs:28-30), a confirmação lista quem fica e, sem ninguém para sair, só a lista, como a produção (fornecedores.js:135-160 e 220-260).",
+    "fora": [
+     {
+      "fn": "forn.temConta",
+     "dado": "aPagar",
+      "re": "^(?!false$|0$).+",
+      "motivo": "tem conta a pagar"
+     }
+    ],
+    "nenhum": "Os seguintes Fornecedores não podem ser removidos: todos os marcados têm conta a pagar.",
+    "n3": {
+     "titulo": "Deseja remover os fornecedores selecionados?",
+     "efeito": "{n} {obj} {serao} {removidas}! Quem sai do cadastro volta pela Lixeira.",
+    "fora": "Os seguintes Fornecedores não podem ser removidos",
+     "palavra": "Remover",
+     "feito": "{n} {obj} {removidas}!"
+    }
+   }
+  },
+  "_v142_excluir": "v1-finadm-r117.js:461-475 (MIG-ACAO-040): nível 3, «Excluir N fornecedores?», a palavra «Excluir», cada um vai para a Lixeira e as contas continuam no Financeiro; o aviso com Desfazer"
+ },
+ "equipamentos": {
+  "objeto": [
+   "equipamento",
+   "equipamentos"
+  ],
+  "genero": "o",
+  "grupos": [
+   {
+    "barra": [
+     "Imprimir etiqueta e QR",
+     "Exportar",
+     "Inativar",
+     "Vincular"
+    ]
+   }
+  ],
+  "acoes": {
+   "Imprimir etiqueta e QR": {
+    "abre": "EQ-008"
+   },
+   "Exportar": {
+    "aviso": "Arquivo equipamentos-selecionados.xlsx gerado com {n} {obj}. Ele fica no sino, em Download."
+   },
+   "Inativar": {
+    "verbo": "Inativar",
+    "semRevisao": true,
+    "n3": {
+     "titulo": "Inativar {n} {obj}?",
+     "efeito": "Os equipamentos saem da lista de ativos e da escolha na tarefa, no PMOC e no contrato. O histórico de tarefas e movimentações de cada um fica.",
+     "palavra": "Inativar",
+     "rodape": "Dá para reativar pelo filtro Inativos."
+    }
+   },
+   "Vincular": {
+    "vincular": {
+     "v1": [
+      "Tarefa"
+     ],
+     "ideal": [
+      "Orçamento",
+      "Contrato",
+      "Ticket",
+      "Fatura",
+      "Parcela",
+      "Projeto"
+     ]
+    },
+    "_v142": "MIG-LOTE-011 (/ds-codigo, 05/12): «Vincular» em toda faixa de lote, como a v142 (v1-aba-rotas-r133.js:104, V1AR-VINCULAR). Pares v1 = PAR (com V1_VERSAO v1) e JA_V1 da v142 (linhas 67-73); o resto fica Ideal (chip desligado). Mesma aba «Vincular N itens» do Atendimento (PM-ATE-VINC)."
+   }
+  }
+ },
+ "conciliacao": {
+  "_v142": "v1-fin-r113.js 152-228: caixa só nas Sugestões; «Conciliar selecionados» concilia as marcadas; aviso «N lançamentos conciliados.» com Desfazer",
+  "objeto": [
+   "lançamento",
+   "lançamentos"
+  ],
+  "dica": "Marque as sugestões que quer conciliar.",
+  "dicaVazia": "Nenhuma sugestão a conciliar nesta conta.",
+  "semMarcar": "Selecione primeiro os itens que deseja conciliar.",
+  "_semMarcar": "OA-56 (D-88, PM do Financeiro, 08/12/2026): conciliacoesPendentes.js:1206-1218. O botão fica ligado sem marcação e o clique mostra o aviso (05b-lote.js).",
+  "grupos": [
+   {
+    "barra": [
+     "Conciliar selecionados"
+    ]
+   }
+  ],
+  "acoes": {
+   "Conciliar selecionados": {
+    "executa": "finConciliaLote",
+    "feito": "{n} {obj} conciliado{s}."
+   }
+  }
+ },
+ "cadastro-centros-de-custo": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «ccusto»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Natureza",
+     "Ativo"
+    ]
+   }
+  }
+ },
+ "cadastro-clientes": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «clientes»)",
+  "ajustes": true,
+  "objeto": [
+   "cliente",
+   "clientes"
+  ],
+  "grupos": [
+   {
+    "barra": [
+     "Definir responsáveis"
+    ]
+   }
+  ],
+  "acoes": {
+   "Definir responsáveis": {
+    "abre": "CL-009"
+   }
+  }
+ },
+ "cadastro-colaboradores": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «colab»)",
+  "ajustes": true,
+  "objeto": [
+   "colaborador",
+   "colaboradores"
+  ],
+  "grupos": [
+   {
+    "barra": [
+     "Inativar"
+    ]
+   }
+  ],
+  "acoes": {
+   "Inativar": {
+    "direto": "{n} inativado{s}. Não entram mais no sistema nem no app; as licenças foram liberadas."
+   }
+  },
+  "_conferir": "Na v142, com o filtro Inativos o lote é «Reativar» («N reativados, com o mesmo e-mail e o histórico de antes.»); o Ajustes do leve ainda não tem o filtro de status (Filtros em migração), então só o Inativar (o filtro padrão, Ativos)."
+ },
+ "cadastro-custos-adicionais": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «custadic»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Valor padrão"
+    ]
+   }
+  }
+ },
+ "cadastro-equipamentos": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «equip»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Modelo",
+     "Cliente",
+     "Local",
+     "Estado de uso",
+     "Equipamento pai",
+     "Número de série",
+     "Garantia do fabricante até",
+     "Garantia do serviço até"
+    ]
+   }
+  }
+ },
+ "cadastro-equipes": {
+  "_v142": "captura da v142 (capturas-corpo/tela-cadastro-equipes.json › «Selecionar Equipe Norte»: «Inativar · Vincular · Limpar»)",
+  "ajustes": true,
+  "objeto": [
+   "equipe",
+   "equipes"
+  ],
+  "grupos": [
+   {
+    "barra": [
+     "Inativar"
+    ]
+   }
+  ],
+  "acoes": {
+   "Inativar": {
+    "direto": "{n} inativado{s}. Não entram mais no sistema nem no app; as licenças foram liberadas."
+   }
+  },
+  "_conferir": "Vale a CAPTURA da v142, não a regra do código: cadastro-config-dados-v2.js 1349 daria «Atualizar em massa», mas a v142 gravada (o que rodava) mostra «Inativar · Vincular» na barra das Equipes. O código local é anterior ao que foi capturado. O texto do Inativar é o único Inativar do cadastro da v142 (A.inativar, linha 1344), sem captura do clique. Vincular fica fora, como nas partes A e B (Revisão W2, #1126-revisao-w2-8 (2))."
+ },
+ "cadastro-etapas-do-atendimento": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «etapasdk»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Posição"
+    ]
+   }
+  }
+ },
+ "cadastro-etapas-do-orcamento": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «etapasorc»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Posição",
+     "Movimenta estoque",
+     "Pode editar",
+     "Avisa por WhatsApp",
+     "Cor"
+    ]
+   }
+  }
+ },
+ "cadastro-ferramentas": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «ferram»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Patrimônio",
+     "Com quem está",
+     "Calibração",
+     "Validade"
+    ]
+   }
+  }
+ },
+ "cadastro-formas-de-pagamento": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «pag»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Gera documento",
+     "Prazo"
+    ]
+   }
+  }
+ },
+ "cadastro-fornecedores": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «fornec»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Solicitar orçamento",
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Solicitar orçamento": {
+    "abre": "RB-155",
+    "_d119": "D-119 (19/12/2026, PM do Financeiro): a mesma ação do lote de Financeiro › Fornecedores (RB-155), também na faixa de Configurações › Cadastro › Fornecedores"
+   },
+   "Atualizar em massa": {
+    "atualizar": [
+     "Contato",
+     "Categoria",
+     "CNPJ",
+     "Compras do fornecedor"
+    ]
+   }
+  }
+ },
+ "cadastro-grupos-de-clientes": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «gruposcli»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Clientes",
+     "Responsáveis"
+    ]
+   }
+  }
+ },
+ "cadastro-modelos-de-contrato": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «contratos»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Cobrança",
+     "Vigência padrão",
+     "Forma de pagamento",
+     "Ativo"
+    ]
+   }
+  }
+ },
+ "cadastro-modelos-de-documento-e-mensagem": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «modelosdoc»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Nome do modelo",
+     "Vale para",
+     "Logo",
+     "Nome no topo",
+     "Cor",
+     "Texto do rodapé",
+     "Texto da proposta",
+     "Padrão da conta"
+    ]
+   }
+  }
+ },
+ "cadastro-modelos-de-relatorio": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «modelosrel»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Nome do modelo",
+     "Tipo de OS",
+     "Padrão da conta",
+     "Fotos",
+     "Questionário",
+     "Assinatura do cliente",
+     "Materiais usados",
+     "Valores",
+     "Logo no cabeçalho",
+     "Nome no topo",
+     "Texto do rodapé"
+    ]
+   }
+  }
+ },
+ "cadastro-motivos": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «motivos»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Uso",
+     "Tipo"
+    ]
+   }
+  }
+ },
+ "cadastro-natureza-de-operacao": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «natop»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Descrição",
+     "Tipo de nota",
+     "CFOP padrão",
+     "Finalidade de emissão",
+     "CST",
+     "Alíquota",
+     "Operação sem cobrança",
+     "Padrão para"
+    ]
+   }
+  }
+ },
+ "cadastro-numeracao-inutilizada-da-nf-e": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «nfinut»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Série",
+     "Faixa",
+     "Justificativa"
+    ]
+   }
+  }
+ },
+ "cadastro-pesquisa-de-satisfacao": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «pesqsat»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Perguntas",
+     "Padrão da conta",
+     "Respostas"
+    ]
+   }
+  }
+ },
+ "cadastro-produtos": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «produtos»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa",
+     "Remover selecionados"
+    ]
+   }
+  ],
+  "acoes": {
+   "Remover selecionados": {
+    "_fonte": "D-146 parte 4: GerenciarProdutos/Index.cshtml:51-54 e gerenciarProdutos.js:219-253; a confirmação e a exclusão estão no motor 10r-produto-lista.js"
+   },
+   "Atualizar em massa": {
+    "atualizar": [
+     "Unidade",
+     "NCM",
+     "Origem",
+     "CSOSN",
+     "Natureza da operação e CFOP"
+    ]
+   }
+  }
+ },
+ "cadastro-questionarios": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «quest»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Tipo de OS",
+     "Perguntas",
+     "Versão",
+     "Mostrar no relatório"
+    ]
+   }
+  }
+ },
+ "cadastro-segmentos": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «segmentos»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Clientes"
+    ]
+   }
+  }
+ },
+ "cadastro-categorias-de-equipamentos": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «catequip»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Modelo de especificação"
+    ]
+   }
+  }
+ },
+ "cadastro-modelos-de-especificacao": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «modespec»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Itens"
+    ]
+   }
+  }
+ },
+ "cadastro-categorias-de-produtos": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «catprod»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Produtos",
+     "Modelo de especificação"
+    ]
+   }
+  }
+ },
+ "cadastro-estoques": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «estoque»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Tipo",
+     "Responsável",
+     "Onde fica",
+     "Cliente"
+    ]
+   }
+  }
+ },
+ "cadastro-servicos-e-produtos-fiscais": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «nfserv»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Descrição no município",
+     "Tipo",
+     "Tributação do ISS",
+     "Ativo"
+    ]
+   }
+  }
+ },
+ "cadastro-servicos": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «servicos»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Tipo",
+     "Preço",
+     "Tipo de OS",
+     "Descrição",
+     "Modelos de observação",
+     "Código do serviço",
+     "Alíquota do ISS"
+    ]
+   }
+  }
+ },
+ "cadastro-status-de-ticket": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «statusdk»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Tipo",
+     "SLA",
+     "Inativo"
+    ]
+   }
+  }
+ },
+ "cadastro-tipos-de-despesas": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «tipodesp»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Categoria financeira"
+    ]
+   }
+  }
+ },
+ "cadastro-tipos-de-solicitacao": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «tiposol»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "SLA de resposta",
+     "SLA de solução"
+    ]
+   }
+  }
+ },
+ "cadastro-tipos-de-tarefas": {
+  "_v142": "cadastro-config-dados-v2.js 1340-1358 (cadastro «tipos»)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Natureza",
+     "Gera cobrança",
+     "Tempo padrão",
+     "Ciclo de repetição",
+     "Exige estar no Local para Iniciar",
+     "Checklist padrão",
+     "Serviços e peças sugeridos"
+    ]
+   }
+  }
+ },
+ "cadastro-automacoes": {
+  "_v142": "captura da v142 (capturas-corpo/tela-cadastro-automacoes.json: «Atualizar em massa · Vincular · Limpar»); campos de cadastro-config-dados-v2.js (automacoes)",
+  "ajustes": true,
+  "grupos": [
+   {
+    "barra": [
+     "Atualizar em massa"
+    ]
+   }
+  ],
+  "acoes": {
+   "Atualizar em massa": {
+    "atualizar": [
+     "Gatilho",
+     "Prazo",
+     "Canal",
+     "Para quem",
+     "Modelo de mensagem",
+     "Estado"
+    ]
+   }
+  },
+  "_conferir": "O código local marca Automações como lista fixa, mas a v142 gravada tem a barra de lote com Atualizar em massa; vale a captura. Vincular fica fora."
+ },
+ "relatorio-tickets": {
+  "_v142": "v1-relatorios-a-r111.js 384 (barra) e 402 (arquivo com a quantidade no nome); a barra é a do DS (#1127-discovery-22), ligada pelo ⋯ (#1112-discovery-14)",
+  "relatorio": true,
+  "objeto": [
+   "ticket",
+   "tickets"
+  ],
+  "genero": "o",
+  "grupos": [
+   {
+    "barra": [
+     "Exportar PDF dos selecionados"
+    ]
+   }
+  ],
+  "acoes": {
+   "Exportar PDF dos selecionados": {
+    "aviso": "Arquivo tickets-selecionados-{n}.pdf gerado. Ele fica no sino, em Download."
+   }
+  }
+ },
+ "relatorio-despesas": {
+  "_v142": "v1-relatorios-b-r111.js 263-275 (barra) e 505-512 (gerar-cp): desligado com 0; só as sem conta; «As despesas selecionadas já têm conta a pagar.»; aviso com Desfazer",
+  "relatorio": true,
+  "objeto": [
+   "despesa",
+   "despesas"
+  ],
+  "genero": "a",
+  "grupos": [
+   {
+    "barra": [
+     "Gerar contas a pagar"
+    ]
+   }
+  ],
+  "acoes": {
+   "Gerar contas a pagar": {
+    "executa": "relGeraCP"
+   }
+  }
+ },
+ "notas-fiscais": {
+  "_d88": "NF-3, NF-4, NF-5 (D-88, PM do Financeiro, 08/12/2026): NotaFiscal/Index.cshtml:1295-1335 (transmitir) e :1400-1440 (excluir), Translate.resx (notaFiscalBtnVerificarTransmissao, notaFiscalTooltipVerificarTransmissao), Auvo_Suite origin/master. Sem o resultado no fim (46.2 não existe na produção).",
+  "objeto": [
+   "nota fiscal",
+   "notas fiscais"
+  ],
+  "genero": "a",
+  "grupos": [
+   {
+    "barra": [
+     "Transmitir notas",
+     "Verificar NFs em transmissão",
+     "Exportar XML",
+     "Excluir"
+    ]
+   }
+  ],
+  "acoes": {
+   "Transmitir notas": {
+    "verbo": "Transmitir notas",
+    "semRevisao": true,
+    "semDesfazer": true,
+    "fora": [
+     {
+      "naoSt": [
+       "Envio pendente"
+      ],
+      "motivo": "só nota com Envio pendente se transmite"
+     }
+    ],
+    "nenhum": "Nenhuma nota fiscal pendente foi selecionada para ser transmitida!",
+    "n3": {
+     "titulo": "Deseja transmitir as notas selecionadas?",
+     "efeito": "{n} notas serão transmitidas! Apenas NFs com status \"Pendentes de envio\" são permitidas serem transmitidas.",
+     "palavra": "Transmitir",
+     "feito": "{n} {obj} em transmissão."
+    }
+   },
+   "Verificar NFs em transmissão": {
+    "verbo": "Verificar NFs em transmissão",
+    "semRevisao": true,
+    "semDesfazer": true,
+    "fora": [
+     {
+      "naoSt": [
+       "Em transmissão"
+      ],
+      "motivo": "não está em transmissão"
+     }
+    ],
+    "nenhum": "Nenhuma nota em transmissão foi selecionada.",
+    "n3": {
+     "titulo": "Verificar NFs em transmissão",
+     "efeito": "Este funcionalidade serve para verificar se as notas fiscais que estão em transmissão já possui alguma resposta da prefeitura ou da Sefaz.",
+     "palavra": "Verificar",
+     "feito": "{n} {obj} verificadas."
+    }
+   },
+   "Excluir": {
+    "verbo": "Excluir",
+    "semRevisao": true,
+    "semDesfazer": true,
+    "fora": [
+     {
+      "naoSt": [
+       "Envio pendente",
+       "Erro"
+      ],
+      "motivo": "só nota com Envio pendente ou Erro se exclui"
+     }
+    ],
+    "nenhum": "Apenas NFs com status \"Pendentes de envio\" ou \"Erro de transmissão\" serão permitidas serem excluídas.",
+    "n3": {
+     "titulo": "Deseja excluir as notas fiscais selecionadas?",
+     "efeito": "{n} notas fiscais serão removidas!",
+     "rodape": "A numeração da nota excluída não volta: a próxima nota segue o número seguinte e fica um pulo na numeração.",
+     "palavra": "Excluir",
+     "feito": "{n} {obj} excluídas.",
+     "um": {
+      "titulo": "Deseja excluir a nota fiscal?",
+      "efeito": "1 nota fiscal será removida!",
+      "feito": "1 nota fiscal excluída."
+     }
+    }
+   },
+   "Exportar XML": {
+    "aviso": "Gerando o arquivo ZIP com o XML de {n} {obj}. O download começa em instantes."
+   }
+  }
+ },
+ "faturas": {
+  "_leia": "FIN-1 (D-25, PM do Financeiro, 02/12/2026; paridade 22, 23, 25, 27 e 28; Faturas › Ações em massa da produção, faturas.js 975-1000). Sem «grupos»: a ordem dos botões é a de telas/faturas.json › fin.lote.botoes, e o 08-financeiro.js chama MOTOR_EXT.loteAbre(rótulo) para as ações abaixo. «Emitir nota» tem aba própria (08-financeiro.js), «Vincular» segue para o FIN-3; o «Juntar numa cobrança» saiu do v1 com a D-122 (19/12/2026). Regras «fora» leem dados.json › financeiro.faturas: destinatarios (vazio = sem destinatários da cobrança), temPagamento, temBoleto (dados de exemplo); _envio.paga e _envio.invalido são calculados pelo 08-financeiro.js ao abrir o Enviar (finEnvPrep), e _gerar.cheia ao abrir o Gerar boleto (finBolPrep), não são dado de exemplo. D-27 (PM do Financeiro, 03/12/2026): Enviar igual à produção, um e-mail por endereço com as faturas dele, e ficam de fora, nesta ordem, a paga, a sem destinatário e a com e-mail inválido (FaturasController.cs 964-1006 e 1955-2005); a linha de cada uma no resultado é a do servidor (08-financeiro.js, finEnvErro). D-26 (PM do Financeiro, 03/12/2026): Excluir não deixa mais nada de fora (o resumo de boletos e recebimentos é montado pelo 08-financeiro.js antes de abrir o diálogo, em n3.efeito); Cancelar cobranças pede a palavra «Cancelar»; Enviar em lote é só por e-mail. Depois de Cancelar cobranças a fatura vai para «Sem cobrança» (08-financeiro.js, finLoteCancelou).",
+  "objeto": [
+   "fatura",
+   "faturas"
+  ],
+  "genero": "a",
+  "acoes": {
+   "Enviar": {
+    "verbo": "Enviar",
+    "semDesfazer": true,
+    "nota": "Envia só por e-mail, aos destinatários da cobrança de cada fatura. Cada endereço recebe um único e-mail, com todas as faturas dele. O WhatsApp fica na janela Enviar de cada fatura.",
+    "fora": [
+     {
+      "dado": "_envio.paga",
+      "eq": [
+       "true"
+      ],
+      "motivo": "já paga"
+     },
+     {
+      "dado": "destinatarios",
+      "re": "^$",
+      "motivo": "sem destinatários da cobrança"
+     },
+     {
+      "dado": "_envio.invalido",
+      "re": ".",
+      "motivo": "e-mail inválido"
+     }
+    ],
+    "n3": {
+     "titulo": "Prestes a enviar o e-mail de cobrança de {n} {obj}",
+     "palavra": "Enviar",
+     "efeito": "A cobrança de cada fatura será enviada aos destinatários dela. Não são enviadas as faturas pagas, sem destinatário da cobrança ou com e-mail inválido. As faturas enviadas passam a contar como enviadas, e os produtos delas saem do estoque. O envio não pode ser desfeito."
+    }
+   },
+   "Gerar boleto": {
+    "verbo": "Gerar boleto",
+    "nota": "Gera o boleto e o Pix das parcelas em aberto que ainda não têm boleto nem Pix, inclusive na fatura que já tem parcela paga: a parcela paga não muda. O envio ao cliente é outra ação.",
+    "_conferencia": "Conferência de 03/12 (avisos da entrega do FIN-1), igual à produção: sai a regra «fora» «já tem pagamento»; a fatura com parcela paga entra e só a parcela em aberto sem boleto ganha documento (auvo.internal origin/master 8413526be, FaturaCommandHandler.cs 736-753; Auvo_Suite origin/master aac36ad338, faturas.js 1858-1871 e 1958-1971, sem filtro na tela). «Já tem boleto» conta por parcela: _gerar.cheia é calculado pelo 08-financeiro.js ao abrir a ação (finBolPrep), não é dado de exemplo.",
+    "fora": [
+     {
+      "dado": "_gerar.cheia",
+      "eq": [
+       "true"
+      ],
+      "motivo": "já tem boleto"
+     }
+    ],
+    "n3": {
+     "titulo": "Prestes a gerar documentos de cobranças de {n} {obj}",
+     "palavra": "Gerar",
+     "efeito": "Os documentos de cobranças serão gerados para os recebimentos em aberto que ainda não possuam boletos/Pix associados até a data escolhida. Boleto registrado não se desfaz: só se cancela, um a um."
+    }
+   },
+   "Baixar PDF": {
+    "aviso": "Gerando arquivo para download"
+   },
+   "Cancelar cobranças": {
+    "verbo": "Cancelar cobranças",
+    "semDesfazer": true,
+    "nota": "Cancela o boleto e o Pix em aberto de cada fatura, também da que já tem parcela paga: o que está pago fica. A fatura continua; só a cobrança sai.",
+    "_d29": "D-29, item 11 (PM do Financeiro, 03/12/2026): sai a regra «fora» «já tem pagamento»; a fatura com parcela paga entra e só o boleto e o Pix das parcelas em aberto se cancelam, igual à produção (auvo.internal origin/master 8413526be: CobrancaLimpezaFinanceira.cs 96-153, documento pago fica e os abertos vão para cancelamento; CobrancasEmMassaCommandHandler.cs 205-265, a fatura conta pelas contas a receber dela; Auvo_Suite origin/master aac36ad338: acoesEmMassaFinanceiro.js 248-282 e faturas.js 991-995 e 1978-1980, sem filtro de fatura paga). A fatura com parcela paga mantém o status (08-financeiro.js).",
+    "_conferencia": "Conferência de 03/12 (avisos da entrega do FIN-1), igual à produção: a fatura que entra sem boleto ou Pix em aberto não muda de status (CobrancaLimpezaFinanceira.cs 96-101; CobrancasEmMassaCommandHandler.cs 103-160 e 238-263, auvo.internal origin/master 8413526be), e a que fica de fora por «Sem cobrança» só conta em «sem cobrança ativa (nada a fazer)», sem aparecer como recusada no resultado (handler 99-101 e 142-156; Auvo_Suite origin/master aac36ad338, acoesEmMassaFinanceiro.js 286-322 e 407-423). Os dois no 08-financeiro.js.",
+    "fora": [
+     {
+      "st": [
+       "Sem cobrança"
+      ],
+      "motivo": "não tem cobrança"
+     }
+    ],
+    "n3": {
+     "titulo": "Prestes a cancelar as cobranças de {n} {obj}",
+     "efeito": "Os boletos e Pix em aberto deixam de ser pagáveis pelo cliente. Os registros não são excluídos e continuam na lista. A fatura com boleto ou Pix em aberto passa para «Sem cobrança», exceto a que tem parcela paga, que mantém o status. A fatura sem boleto nem Pix em aberto não muda.",
+     "palavra": "Cancelar"
+    }
+   },
+   "Excluir": {
+    "verbo": "Excluir",
+    "nota": "Exclui também a fatura com boleto ou pagamento: o boleto é cancelado e o recebimento é apagado. A exclusão em lote não pode ser desfeita.",
+    "fora": [
+    ],
+    "n3": {
+     "titulo": "Confirmação de exclusão: {n} {obj}",
+     "efeito": "As faturas escolhidas são excluídas.",
+     "palavra": "Excluir"
+    },
+    "semDesfazer": true
+   }
+  }
+ },
+ "cobrancas-recorrentes": {
+  "_leia": "12/12/2026 (2ª passada da conferência, volta 25; PM do Financeiro, D-44): as Ações em massa da lista de cobranças recorrentes (o contrato da produção: Auvo_Suite contratos.js:688-760 e 1043-1110; acoesEmMassaFinanceiro.js:65-330). Confirmação direta, sem revisão, como a produção. Os números do resumo, o campo de cada ação, a validação e o resultado vêm de json/sob-demanda/cobranca-recorrente-1.js (crrLote), chamado pelo 08-financeiro.js (MOTOR_EXT.finLote). Cancelar cobranças pede a palavra «Cancelar», como em Faturas (D-26, item 3).",
+  "objeto": [
+   "cobrança recorrente",
+   "cobranças recorrentes"
+  ],
+  "genero": "a",
+  "acoes": {
+   "Enviar cobrança por e-mail": {
+    "verbo": "Enviar cobrança por e-mail",
+    "semRevisao": true,
+    "semDesfazer": true,
+    "n3": {
+     "titulo": "Prestes a enviar o e-mail de cobrança de {n} {obj}",
+     "palavra": "Enviar",
+     "efeito": "A cobrança será enviada para os destinatários da cobrança de cada cobrança recorrente, com as parcelas vencidas em aberto e a próxima parcela a vencer. Cobranças recorrentes sem destinatários da cobrança não são enviadas."
+    }
+   },
+   "Gerar nota fiscal": {
+    "verbo": "Gerar nota fiscal",
+    "semRevisao": true,
+    "semDesfazer": true,
+    "n3": {
+     "titulo": "Prestes a gerar notas fiscais para {n} {obj}",
+     "palavra": "Gerar",
+     "efeito": "Por segurança, defina abaixo para quais cobranças recorrentes as notas fiscais serão geradas. Depois da confirmação, as notas fiscais são criadas com os dados já cadastrados do cliente, do serviço e do recebimento do mês vigente de cada cobrança recorrente, e transmitidas. O status de autorização fica na tela de Notas fiscais."
+    }
+   },
+   "Gerar documentos de cobrança": {
+    "verbo": "Gerar documentos de cobrança",
+    "semRevisao": true,
+    "semDesfazer": true,
+    "n3": {
+     "titulo": "Prestes a gerar documentos de cobranças de {n} {obj}",
+     "palavra": "Gerar",
+     "efeito": "Os documentos de cobranças serão gerados para os recebimentos em aberto que ainda não possuam boletos/Pix associados até a data escolhida abaixo."
+    }
+   },
+   "Cancelar cobranças": {
+    "verbo": "Cancelar cobranças",
+    "semRevisao": true,
+    "semDesfazer": true,
+    "n3": {
+     "titulo": "Prestes a cancelar as cobranças de {n} {obj}",
+     "palavra": "Cancelar",
+     "efeito": "Os boletos e Pix em aberto deixam de ser pagáveis pelo cliente. Os registros não são excluídos e continuam na lista."
+    }
+   },
+   "Excluir": {
+    "verbo": "Excluir",
+    "semRevisao": true,
+    "semDesfazer": true,
+    "n3": {
+     "titulo": "Confirmação de exclusão: {n} {obj}",
+     "palavra": "Excluir",
+     "efeito": "Os registros selecionados serão removidos do sistema e a ação não poderá ser revertida. Cadastros e notas fiscais transmitidas são preservados."
+    }
+   }
+  }
+ }
+}

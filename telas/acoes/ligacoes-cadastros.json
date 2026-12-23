@@ -1,0 +1,154 @@
+[
+ {
+  "tela": "clientes",
+  "obj": "Cliente",
+  "rotulo": "Vincular",
+  "id": "V1AR-VINCULAR"
+ },
+ {
+  "tela": "orcamentos",
+  "obj": "Orçamento",
+  "rotulo": "Criar tarefa",
+  "id": "AG-005"
+ },
+ {
+  "tela": "orcamentos",
+  "obj": "Orçamento",
+  "rotulo": "Enviar",
+  "id": "V1AR-ENVIAR"
+ },
+ {
+  "tela": "orcamentos",
+  "obj": "Orçamento",
+  "rotulo": "Reenviar",
+  "id": "V1AR-ENVIAR"
+ },
+ {
+  "tela": "atendimento",
+  "obj": "Ticket",
+  "rotulo": "Criar tarefa",
+  "id": "AG-005"
+ },
+ {
+  "tela": "produtos",
+  "obj": "Produto",
+  "rotulo": "Movimentar",
+  "id": "PS-006"
+ },
+ {
+  "tela": "equipamentos",
+  "obj": "Equipamento",
+  "rotulo": "Entregar",
+  "id": "RB-150"
+ },
+ {
+  "tela": "detalhe",
+  "obj": "Cliente",
+  "rotulo": "Vincular",
+  "id": "V1AR-VINCULAR"
+ },
+ {
+  "tela": "detalhe",
+  "obj": "Orçamento",
+  "rotulo": "Vincular",
+  "id": "V1AR-VINCULAR"
+ },
+ {
+  "tela": "detalhe",
+  "obj": "Contrato",
+  "rotulo": "Vincular",
+  "id": "V1AR-VINCULAR"
+ },
+ {
+  "tela": "detalhe",
+  "obj": "Ticket",
+  "rotulo": "Vincular",
+  "id": "V1AR-VINCULAR"
+ },
+ {
+  "tela": "detalhe",
+  "obj": "Produto",
+  "rotulo": "Vincular",
+  "id": "V1AR-VINCULAR"
+ },
+ {
+  "tela": "detalhe",
+  "obj": "Equipamento",
+  "rotulo": "Vincular",
+  "id": "V1AR-VINCULAR"
+ },
+ {
+  "tela": "detalhe",
+  "obj": "Colaborador",
+  "rotulo": "Vincular",
+  "id": "V1AR-VINCULAR"
+ },
+ {
+  "tela": "detalhe",
+  "obj": "Fornecedor",
+  "rotulo": "Vincular",
+  "id": "V1AR-VINCULAR"
+ },
+ {
+  "tela": "detalhe",
+  "obj": "Compra",
+  "rotulo": "Vincular",
+  "id": "V1AR-VINCULAR"
+ },
+ {
+  "tela": "detalhe",
+  "obj": "Orçamento",
+  "rotulo": "Criar tarefa",
+  "id": "AG-005"
+ },
+ {
+  "tela": "detalhe",
+  "obj": "Ticket",
+  "rotulo": "Criar tarefa",
+  "id": "AG-005"
+ },
+ {
+  "tela": "detalhe",
+  "obj": "Produto",
+  "rotulo": "Movimentar",
+  "id": "PS-006"
+ },
+ {
+  "tela": "planejamento",
+  "obj": "*",
+  "rotulo": "Nova manutenção preventiva",
+  "id": "CT-002"
+ },
+ {
+  "tela": "detalhe",
+  "obj": "Tarefa",
+  "rotulo": "Gerar as tarefas do PMOC",
+  "id": "EQ-018",
+  "plano": "9853",
+  "exemplo": "a distribuição, a conferência de carga (técnicos, meses e horas), o resultado do lote e os avisos"
+ },
+ {
+  "tela": "detalhe",
+  "obj": "Tarefa",
+  "rotulo": "Associar questionário em massa",
+  "id": "EQ-016",
+  "plano": "9851",
+  "exemplo": "os equipamentos, o questionário de cada um, a descrição, o responsável técnico e os avisos"
+ },
+ {
+  "tela": "detalhe",
+  "obj": "Tarefa",
+  "rotulo": "Gerar relatório do PMOC",
+  "id": "EQ-020",
+  "plano": "9851",
+  "exemplo": "o período, o modelo, a tabela de OS, as assinaturas e os avisos"
+ },
+ {
+  "tela": "detalhe",
+  "obj": "Tarefa",
+  "rotulo": "Duplicar para renovar",
+  "id": "EQ-017",
+  "plano": "9851",
+  "exemplo": "o nome, as datas sugeridas e o que copiar"
+ }
+]

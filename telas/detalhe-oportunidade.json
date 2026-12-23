@@ -1,0 +1,97 @@
+{
+ "id": "detalhe-oportunidade",
+ "objeto": "Oportunidade",
+ "nome": "Oportunidade {titulo|tira: · refazer$}",
+ "buscaEm": [
+  "oportunidades"
+ ],
+ "cartao": {
+  "grade": "44px 136px 0px minmax(0,1fr) 224px"
+ },
+ "abas": [
+  "Resumo",
+  "Anexos",
+  "Atividades"
+ ],
+ "resumo": {
+  "principal": [
+   {
+    "tipo": "aviso",
+    "se": {
+     "pag.alerta": {
+      "vazio": false
+     }
+    },
+    "linhas": [
+     "{pag.alerta.0}",
+     "{pag.alerta.1}"
+    ]
+   },
+   {
+    "tipo": "vinculos",
+    "itens": [
+     {
+      "r": "Cliente",
+      "v": "{cli}"
+     }
+    ]
+   },
+   {
+    "tipo": "campos",
+    "titulo": "Cadastro da oportunidade",
+    "colunas": 3,
+    "campos": [
+     {
+      "r": "Título",
+      "v": "{titulo}"
+     },
+     {
+      "r": "Cliente",
+      "v": "{cli}"
+     },
+     {
+      "r": "Último serviço",
+      "v": "{ultimo}"
+     }
+    ]
+   }
+  ],
+  "apoio": [
+   {
+    "tipo": "pares",
+    "titulo": "Situação e números",
+    "itens": [],
+    "de": "pag.pares"
+   },
+   {
+    "tipo": "contato",
+    "titulo": "Contato",
+    "r": "{cli|de:detalhe.contatos:0}",
+    "v": "{cli|de:detalhe.contatos:1}"
+   },
+   {
+    "tipo": "atividades",
+    "titulo": "Últimas atividades",
+    "link": "Ver todas as atividades",
+    "itens": []
+   }
+  ]
+ },
+ "conteudo": {
+  "Anexos": [
+   {
+    "tipo": "lista",
+    "titulo": "Anexos",
+    "botao": "+ Anexar arquivo",
+    "itens": []
+   }
+  ],
+  "Atividades": [
+   {
+    "tipo": "atividades",
+    "titulo": "Atividades",
+    "itens": []
+   }
+  ]
+ }
+}

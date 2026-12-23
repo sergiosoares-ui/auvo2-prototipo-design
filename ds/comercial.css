@@ -1,0 +1,80 @@
+/* ===== comercial ===== (Clientes, Comercial › Orçamentos, Contratos, Oportunidades; (inteiro em dd01c11fe) */
+/* Clientes: a etiqueta do alerta («Parcela vencida há N dias») é a do organismo da v142 ([data-ds-zona="alerta"][data-tag]) */
+article[data-objeto="Cliente"] [data-v1-org] [data-ds-zona="alertas"] .mt-et { display: inline-block; border: 0; font-size: var(--texto-tamanho-11); font-weight: 700; line-height: 16px; height: 16px; padding: 0 var(--md-sys-space-8); border-radius: var(--md-sys-shape-corner-extra-small); background: var(--fundo-sutil); color: var(--texto-principal); box-shadow: inset 0 0 0 1px var(--borda-sutil); white-space: nowrap }
+/* SVC-1216-260: ver a regra e o mural */
+[data-crs-orc] [data-cm-grupo] { gap: var(--md-sys-space-16) !important; padding: 24px !important; border-radius: var(--canto-card) !important; border: 1px solid var(--borda-linha) !important; box-shadow: var(--sombra-1) !important }
+[data-crs-orc] [data-cm-grupo] > div, [data-crs-orc] [data-cm-grupo] label { gap: var(--md-sys-space-8) !important }
+[data-crs-orc] [data-cm-tit] { margin: 0; font-size: var(--md-sys-typescale-title-medium-size); font-weight: 700; line-height: 1.3; color: var(--texto-principal) }
+[data-crs-orc] [data-cm-rot] { font-size: var(--md-sys-typescale-label-medium-size) !important; font-weight: 600 !important; color: var(--texto-principal) !important }
+[data-crs-orc] details label > span:first-child { font-weight: 600 !important } /* os rótulos das sanfonas (Condições, Observações) no mesmo peso dos de cima: um desenho de rótulo na página toda */
+[data-crs-orc] i.req { color: var(--risco-texto); font-style: normal }
+/* duas colunas: Responsável e Etapa (só no Editar) em cima, Data da solicitação e Código externo embaixo; a data é curta, como a da aba Agendar (ds/agendar.css) */
+[data-crs-orc] [data-cm-linha] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: var(--md-sys-space-16) !important; row-gap: var(--md-sys-space-16) !important }
+[data-crs-orc] [data-cm-linha] > [data-cm-nova] { grid-column: 1 }
+[data-crs-orc] [data-cm-linha] [data-ore-data] { align-self: flex-start; width: 100%; max-width: 240px }
+/* o rodapé: o que falta em cinza escuro com o ícone de atenção, como a Nova OS (o texto em ouro sobre branco dava 2,1:1) */
+[data-crs-orc] .cr-rod :is(.r137z-motivo, [data-r137z-motivo]) { color: var(--texto-secundario) !important; font-size: var(--md-sys-typescale-body-small-size) !important }
+[data-crs-orc] .cr-rod :is(.r137z-motivo, [data-r137z-motivo])::before { content: "warning"; font-family: "Material Symbols Rounded"; font-weight: 400; font-size: var(--md-sys-typescale-title-medium-size); line-height: 1; letter-spacing: 0; text-transform: none; color: var(--atencao-texto); vertical-align: -3px; margin-right: var(--md-sys-space-4) }
+[data-crs-orc] .cr-rod :is(.r137z-motivo, [data-r137z-motivo]):is([data-r137z-ok], .ok)::before { content: "check_circle"; color: var(--sucesso-texto) }
+/* o alto: o título da página no tamanho do título da Nova OS, sem caixa alta (DS, aba-09: o cabeçalho é o título do objeto que se cria) */
+[data-crs-orc][data-ds-candidato="Tela focada"] > [data-r137d-topo] { padding-top: var(--md-sys-space-12) !important; padding-bottom: var(--md-sys-space-12) !important }
+[data-crs-orc][data-ds-candidato="Tela focada"] > [data-r137d-topo] > [data-r137d-verbo] { font-size: var(--md-sys-typescale-title-medium-size) !important; font-weight: 700 !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--texto-sobre-acao) !important; line-height: 1.3 !important }
+/* ===== fim design do Comercial ===== */
+/* SVC-1216-480: ver a regra e o mural */
+/* 1 · as tabelas de Itens e Parcelas da página do orçamento: cabeçalho claro, linhas com respiro, números à direita, o Total embaixo e em destaque */
+.det-pag[data-det-pagina="Orçamento"] .cm-tab { width: 100%; border-collapse: collapse; font-size: var(--texto-tamanho-14); line-height: 20px; color: var(--texto-principal); font-variant-numeric: tabular-nums }
+.det-pag[data-det-pagina="Orçamento"] .cm-tab th { text-align: left; padding: var(--espaco-8) var(--espaco-12); background: var(--fundo-sutil); color: var(--texto-secundario); font-size: var(--texto-tamanho-13); font-weight: 500; white-space: nowrap }
+.det-pag[data-det-pagina="Orçamento"] .cm-tab th:first-child { border-radius: var(--canto-campo) 0 0 var(--canto-campo) }
+.det-pag[data-det-pagina="Orçamento"] .cm-tab th:last-child { border-radius: 0 var(--canto-campo) var(--canto-campo) 0 }
+.det-pag[data-det-pagina="Orçamento"] .cm-tab td { padding: var(--espaco-12); border-bottom: 1px solid var(--borda-linha); vertical-align: top }
+.det-pag[data-det-pagina="Orçamento"] .cm-tab .n { text-align: right; white-space: nowrap }
+.det-pag[data-det-pagina="Orçamento"] .cm-tab .cm-it { display: block; font-weight: 500; overflow-wrap: anywhere }
+.det-pag[data-det-pagina="Orçamento"] .cm-tab .cm-tp { display: block; margin-top: var(--espaco-2); font-size: var(--texto-tamanho-13); color: var(--texto-secundario) }
+.det-pag[data-det-pagina="Orçamento"] .cm-tab tfoot td { border-bottom: 0; padding-top: var(--espaco-8); padding-bottom: 0; color: var(--texto-secundario); text-align: right }
+.det-pag[data-det-pagina="Orçamento"] .cm-tab tfoot td.n { color: var(--texto-principal) }
+.det-pag[data-det-pagina="Orçamento"] .cm-tab tfoot tr:first-child td { padding-top: var(--espaco-16) }
+.det-pag[data-det-pagina="Orçamento"] .cm-tab tfoot tr.cm-tot td { padding-top: var(--espaco-12); font-size: var(--texto-tamanho-16); line-height: 24px; font-weight: 600; color: var(--texto-principal) }
+.det-pag[data-det-pagina="Orçamento"] .cm-tab tbody tr:last-child td { border-bottom-color: var(--borda-linha) }
+/* 2 · o Cadastro do orçamento: grade de duas colunas (três em página larga), o Cliente e o Título primeiro, o Valor em destaque, a observação na largura toda */
+.det-pag[data-det-pagina="Orçamento"] [data-cm-bloco="cadastro"] .det-cg { grid-template-columns: repeat(2, minmax(0, 1fr)) !important } /* o espaço entre as células e o par rótulo/valor são os da linguagem comum (ds/linguagem.css, .det-cg) */
+@media (min-width: 1600px) { .det-pag[data-det-pagina="Orçamento"] [data-cm-bloco="cadastro"] .det-cg { grid-template-columns: repeat(3, minmax(0, 1fr)) !important } }
+.det-pag[data-det-pagina="Orçamento"] [data-cm-bloco="cadastro"] .det-cg > div { grid-column: auto; min-width: 0 }
+.det-pag[data-det-pagina="Orçamento"] [data-cm-campo="Cliente"] { order: 1 }
+.det-pag[data-det-pagina="Orçamento"] [data-cm-campo="Título"] { order: 2 }
+.det-pag[data-det-pagina="Orçamento"] [data-cm-campo="Valor"] { order: 3 }
+.det-pag[data-det-pagina="Orçamento"] [data-cm-campo="Validade"] { order: 4 }
+.det-pag[data-det-pagina="Orçamento"] [data-cm-campo="Responsável"] { order: 5 }
+.det-pag[data-det-pagina="Orçamento"] [data-cm-campo="Etapa"] { order: 6 }
+.det-pag[data-det-pagina="Orçamento"] [data-cm-campo="Código externo"] { order: 7 }
+.det-pag[data-det-pagina="Orçamento"] [data-cm-campo="Nota interna"] { order: 8 }
+.det-pag[data-det-pagina="Orçamento"] [data-cm-bloco="cadastro"] .det-cg > [data-cm-campo="Observação para o cliente"] { order: 9; grid-column: 1 / -1 }
+.det-pag[data-det-pagina="Orçamento"] [data-cm-campo="Valor"] > .det-cv { font-size: var(--texto-tamanho-16); line-height: 24px; font-weight: 600 }
+.det-pag[data-det-pagina="Orçamento"] [data-cm-campo="Cliente"] .det-link { text-align: left }
+/* 3 · a oportunidade: o aviso do alto como destaque (título 16/600 e a explicação embaixo), sobre o fundo de atenção, com a faixa de atenção à esquerda */
+.det-pag[data-det-pagina="Oportunidade"] section.det-bl[data-cm-aviso] { background: var(--atencao-fundo); border: 1px solid var(--borda-linha); border-left: 4px solid var(--atencao-solido); border-left-color: var(--atencao-solido); /* o seletor com .det-bl ganha da cor de borda da linguagem comum (.det-pag:not([data-det-os]) .det-bl) */ border-radius: var(--canto-card); padding: var(--espaco-16) var(--espaco-24); display: flex; flex-direction: column; gap: var(--espaco-4) }
+.det-pag[data-det-pagina="Oportunidade"] [data-cm-aviso] > .det-p { margin: 0; font-size: var(--texto-tamanho-14); line-height: 20px; color: var(--texto-principal) }
+.det-pag[data-det-pagina="Oportunidade"] [data-cm-aviso] > .det-p:first-of-type { font-size: var(--texto-tamanho-16); line-height: 24px; font-weight: 600 }
+/* 4 · SVC-1216-481, SVC-1216-261: ver a regra */
+[data-crs-orc] [data-cm-tit] { font-weight: 600 !important; line-height: 24px !important }
+[data-crs-orc] [data-cm-rot], [data-crs-orc] details label > span:first-child { font-size: var(--texto-tamanho-13) !important; font-weight: 500 !important; color: var(--texto-secundario) !important }
+[data-crs-orc] details > summary b { font-weight: 600 !important }
+/* o rodapé: o total no desenho do rodapé da «Faturar» (ds/acoes-faturar.css, .fat-rod-tot): «Total» pequeno em cima e o valor grande embaixo, ao lado do botão final */
+[data-crs-orc] .cr-rod span:has(> [data-foco-total]) { display: inline-flex; flex-direction: column; align-items: flex-end; text-align: right; width: auto !important; font-size: var(--texto-tamanho-12); line-height: 16px; font-weight: 600; color: var(--texto-secundario) }
+[data-crs-orc] .cr-rod [data-foco-total] { font-size: var(--texto-tamanho-20); line-height: 24px; font-weight: 700; color: var(--texto-principal); font-variant-numeric: tabular-nums }
+/* o cliente escolhido como cartão com «Trocar» (o campo de busca fica embaixo, no mesmo lugar) */
+[data-crs-orc] [data-cm-cli-cx] { position: relative }
+[data-crs-orc] [data-cm-cli] { position: absolute; z-index: 1; box-sizing: border-box; display: flex; align-items: center; gap: var(--espaco-12); padding: 0 var(--espaco-4) 0 var(--espaco-12); background: var(--fundo-superficie); border: 1px solid var(--borda-campo); border-radius: var(--canto-campo); cursor: pointer }
+[data-crs-orc] [data-cm-cli][hidden] { display: none }
+[data-crs-orc] [data-cm-cli] > .ms { font-family: "Material Symbols Rounded"; font-size: 20px; line-height: 1; color: var(--texto-secundario) }
+[data-crs-orc] [data-cm-cli] > b { flex: 1; min-width: 0; font-size: var(--texto-tamanho-14); line-height: 20px; font-weight: 600; color: var(--texto-principal); overflow-wrap: anywhere }
+[data-crs-orc] [data-cm-cli] > button { flex: none; border: 0; background: none; padding: var(--espaco-4) var(--espaco-8); border-radius: var(--canto-botao); font: inherit; font-size: var(--texto-tamanho-14); font-weight: 600; color: var(--acao-primaria); cursor: pointer }
+[data-crs-orc] [data-cm-cli] > button:hover { background: var(--acao-secundaria-hover) }
+[data-crs-orc] [data-cm-cli] > button:focus-visible { outline: 2px solid var(--borda-foco); outline-offset: 2px }
+/* ===== fim onda do Comercial ===== */
+/* SVC-1216-742: ver a regra e o mural */
+[data-crs-orc] [data-cm-grupo] > label { max-width: 100% }
+[data-crs-orc] [data-ore-cod] { width: 100%; max-width: 280px }
+[data-crs-orc] label:has(> [data-ore-data]) { position: relative; max-width: 240px }
+[data-crs-orc] label:has(> [data-ore-data])::after { content: "calendar_today"; font-family: "Material Symbols Rounded"; font-weight: 400; position: absolute; right: 12px; bottom: 9px; font-size: 18px; line-height: 18px; letter-spacing: 0; text-transform: none; color: var(--texto-secundario); pointer-events: none }
+[data-crs-orc] [data-cm-cli] > b { font-weight: 400 } /* o cartão de valor: o nome em 14/400, «Trocar» terciário 14/500 */
+[data-crs-orc] [data-cm-cli] > button { font-weight: 500 }

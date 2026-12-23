@@ -1,0 +1,48 @@
+{
+ "id": "config-canal-de-e-mail",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Cadastro",
+  "Atendimento"
+ ],
+ "fonte": "v142: Ajustes › Configurações › Atendimento › Canal de e-mail (r137j: migalha, título = grupo, abas)",
+ "ajustes": {
+  "lado": "Cadastro",
+  "grupo": "Atendimento",
+  "item": "Canal de e-mail",
+  "indice": "ajustes-cadastro",
+  "abas": [
+   {
+    "t": "SLA da empresa",
+    "n": "3",
+    "tela": "config-sla-da-empresa"
+   },
+   {
+    "t": "Atendimento",
+    "n": "10",
+    "tela": "config-atendimento"
+   },
+   {
+    "t": "Canal do WhatsApp",
+    "n": "1",
+    "tela": "config-canal-do-whatsapp"
+   },
+   {
+    "t": "Canal de e-mail",
+    "n": "2",
+    "tela": "config-canal-de-e-mail"
+   }
+  ],
+  "topo": [],
+  "tipo": "config",
+  "de": "ajustes.config.canal-de-e-mail",
+  "avisoChave": [
+   "Resposta do cliente volta ao mesmo ticket"
+  ],
+  "abre": {
+   "Caixa de entrada dos tickets": "acao:S122-EMAIL"
+  }
+ }
+}

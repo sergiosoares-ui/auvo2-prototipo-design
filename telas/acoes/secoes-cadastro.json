@@ -1,0 +1,7 @@
+{
+ "_leia": "MIG-AJUSTES-12 (/ds-codigo, 06/12): abas do «Editar» capturado dos cadastros que a captura não trouxe. Na v142 eram seções do formulário (V1_CAD_SEC, v1-novas-ajustes.js:515-530; cadastro-config-dados-v2.js:929 e 1000-1001) com uma nota e o botão que abre a aba da função. Chave: «<tela>|<aba>». nota e botao: o texto da v142 (V1_CAD_SEC; no equipamento, o título das abas EQ-004 e EQ-005, que não têm V1_CAD_SEC); id: a aba capturada que o botão abre (acoes-*.json).",
+ "cadastro-equipamentos|Histórico": { "nota": "Ver histórico de tarefas e movimentações do equipamento.", "botao": "Ver histórico", "id": "EQ-004" },
+ "cadastro-equipamentos|Anexos": { "nota": "Anexar e ver anexos do equipamento.", "botao": "Ver anexos", "id": "EQ-005" },
+ "cadastro-assinatura-da-auvo|Plano": { "nota": "Plano atual, mudança de plano e reativação de conta cancelada.", "botao": "Mudar plano ou reativar", "id": "CF-018" },
+ "cadastro-contas-bancarias|Auvobank": { "nota": "Conta digital da Auvo: boleto, Pix e repasses caem aqui e entram na conciliação.", "botao": "Abrir o Auvobank", "id": "IN-006" }
+}

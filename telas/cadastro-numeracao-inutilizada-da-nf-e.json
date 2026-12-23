@@ -1,0 +1,78 @@
+{
+ "id": "cadastro-numeracao-inutilizada-da-nf-e",
+ "titulo": "Configurações",
+ "item": "Cadastro",
+ "menu": [
+  "Configurações",
+  "Configurações",
+  "Financeiro"
+ ],
+ "fonte": "v142: Ajustes › Cadastro › Financeiro › Numeração inutilizada da NF-e (r137j: migalha, título = grupo, abas) · 27/11 NUM-INUT (Maira, #1127-discovery-18): sai de Cadastro › Financeiro e abre pela lista de Configurações › Nota fiscal",
+ "ajustes": {
+  "lado": "Nota fiscal",
+  "grupo": "Numeração inutilizada da NF-e",
+  "item": "Numeração inutilizada da NF-e",
+  "indice": "config-nota-fiscal",
+  "abas": [],
+  "topo": [
+   {
+    "t": "?",
+    "tipo": "ajuda"
+   },
+   {
+    "t": "Configurações",
+    "tipo": "sec"
+   },
+   {
+    "t": "+ Nova inutilização",
+    "tipo": "pri"
+   },
+   {
+    "t": "⋮",
+    "tipo": "mais"
+   }
+  ],
+  "tipo": "lista",
+  "barra": {
+   "busca": "Buscar",
+   "filtros": true,
+   "ordenar": [
+    "Ordenar: padrão",
+    "Nome A–Z",
+    "Nome Z–A"
+   ]
+  },
+  "antes": [],
+  "criado": {"t": "{Série}", "s": "{Número inicial} a {Número final}", "d": ["{Justificativa}"], "noAlto": true, "aviso": "Numeração inutilizada com sucesso"},
+  "de": "ajustes.cadastros.numeracao-inutilizada-da-nf-e",
+  "depois": [],
+  "soVer": {
+   "acao": "Ver",
+   "titulo": "Série {t} · {s}",
+   "campos": [
+    [
+     "Série",
+     "{t}"
+    ],
+    [
+     "Faixa",
+     "{s}"
+    ],
+    [
+     "Justificativa",
+     "{d0}"
+    ],
+    [
+     "Ambiente",
+     "Produção"
+    ],
+    [
+     "Protocolo da Sefaz",
+     "—"
+    ]
+   ],
+   "motivo": "Inutilização enviada à Sefaz não se desfaz.",
+   "nota": "27/11 NUM-INUT (Maira, #1127-discovery-21 (1), literal: «a numeraçao inutilizada deixe o botao como ver por enquanto»): o botão da faixa diz «Ver» e abre a mesma janela só de leitura; fecha o RG-cadastro-numeracao-inutilizada-da-nf-e-bc5861"
+  }
+ }
+}
