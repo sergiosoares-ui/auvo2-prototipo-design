@@ -494,9 +494,10 @@ article[data-ds-estado="aberto"] [data-v1-org] [data-ds-zona="alertas"] .mt-et[d
 .ob-bt-card-h small{display:block;font-size:11px;font-weight:600;color:var(--texto-terciario);text-transform:uppercase;letter-spacing:.03em}
 .ob-bt-card p{margin:0;font-size:12.5px;line-height:1.45;color:var(--texto-secundario)}
 .ob-bt-dest{align-self:flex-start;margin-top:auto}
+.ob-bts-mais{display:flex;justify-content:center;padding-top:4px}
 
 /* Chips numerados dentro do cartao de Tour */
-.ob-tour-pins{display:flex;flex-direction:column;gap:5px;max-height:158px;overflow-y:auto;margin:0 0 12px;padding-right:2px}
+.ob-tour-pins{display:flex;flex-direction:column;gap:5px;max-height:178px;overflow-y:auto;margin:0 0 12px;padding-right:3px;scrollbar-width:thin;scrollbar-color:#CBD5E1 transparent}
 .ob-pin-chip{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:flex-start;gap:9px;width:100%;padding:7px 10px;border-radius:9px;background:#F8FAFC;border:1px solid var(--borda-sutil);text-align:left;transition:background-color .14s,border-color .14s}
 .ob-pin-chip:hover,.ob-pin-chip.on{background:var(--fundo-selecionado);border-color:var(--acao-primaria)}
 .ob-pin-chip.on .ob-pin-chip-n{background:#059669}
@@ -552,5 +553,5 @@ article[data-ds-estado="aberto"] [data-v1-org] [data-ds-zona="alertas"] .mt-et[d
 .ob-kbd-item{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--texto-secundario)}
 .ob-hub button:focus-visible,.ob-dock button:focus-visible,.ob-tour-card button:focus-visible,#ob-rx-wrap button:focus-visible,.ob-hero-pnl button:focus-visible,#topo .ob-topo-bt:focus-visible{outline:2px solid var(--borda-foco);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.ob-pin-box.on,.ob-rx-pin,.ob-pulso-dot,.ob-spot-ring,.ob-fl-linha,.ob-mini-seta::after{animation:none!important}}
-@media (max-height:800px){.ob-tour-card{padding:15px 18px 14px}.ob-tour-pins{max-height:118px;margin-bottom:9px}.ob-tour-p{margin-bottom:8px}.ob-tour-dica{padding:8px 10px;margin-bottom:10px}.ob-tour-dots{margin-bottom:10px}}
+@media (max-height:800px){.ob-tour-card{padding:14px 18px 13px}.ob-tour-pins{max-height:148px;margin-bottom:9px}.ob-tour-p{margin-bottom:8px}.ob-tour-dica{padding:8px 10px;margin-bottom:9px}.ob-tour-dots{margin-bottom:9px}}
 @media (max-width:960px){.ob-ctx-grid,.ob-partes-grid,.ob-mod-grid,.ob-fl-io,.ob-bts-grid,.ob-kbd-grid{grid-template-columns:1fr}.ob-rx-bar > span:not(.ob-pulso-dot){display:none}.ob-faq-a{padding-left:16px}}

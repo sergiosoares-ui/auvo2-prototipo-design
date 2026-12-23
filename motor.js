@@ -19051,6 +19051,7 @@
     faqBusca: '',
     faqCat: 'todas',
     faqAberto: 0,
+    btsTodos: false,
     perfil: 'operacao',
     boasVindas: false,
     dockAberto: false,
@@ -19491,10 +19492,10 @@
         '<h2>Do cliente cadastrado ao pagamento no caixa, em um só fluxo</h2>' +
         '<p>Entenda em 2 minutos como cada área do sistema se conecta — ou abra o guia detalhado da tela em que você está.</p>' +
         '<div class="ob-hero-bts">' +
-          '<button type="button" class="ob-bt-pri" data-ob-tour-ini=""><span class="ms" aria-hidden="true">auto_awesome</span><span>Tour geral (7 áreas)</span></button>' +
-          '<button type="button" class="ob-bt-sec" data-ob-tour-pag=""><span class="ms" aria-hidden="true">visibility</span><span>Tour desta página</span></button>' +
-          '<button type="button" class="ob-bt-sec" data-ob-raiox="0"><span class="ms" aria-hidden="true">search</span><span>Raio-X dos botões</span></button>' +
-          '<button type="button" class="ob-bt-ghost" data-ob-abre="guias"><span class="ms" aria-hidden="true">help</span><span>Guias</span></button>' +
+          '<button type="button" class="ob-bt-pri" data-ob-tour-ini=""><span class="ms" aria-hidden="true">auto_awesome</span><span>Tour guiado (7 áreas)</span></button>' +
+          '<button type="button" class="ob-bt-sec" data-ob-tour-pag=""><span class="ms" aria-hidden="true">visibility</span><span>Tour desta tela</span></button>' +
+          '<button type="button" class="ob-bt-sec" data-ob-raiox="0"><span class="ms" aria-hidden="true">search</span><span>Raio-X</span></button>' +
+          '<button type="button" class="ob-bt-ghost" data-ob-abre="guias"><span class="ms" aria-hidden="true">help</span><span>Central de Guias</span></button>' +
         '</div>' +
       '</div>' +
       '<div class="ob-hero-pnl-dir">' +
@@ -19526,9 +19527,9 @@
         '<h2>Tour guiado ao vivo & Central de Guias por módulo</h2>' +
         '<p>Prefere aprender navegando? Faça o tour interativo com destaque em tela ou consulte os guias ilustrados de cada parte do Auvo 2.0.</p>' +
         '<div class="ob-hero-bts">' +
-          '<button type="button" class="ob-bt-pri" data-ob-tour-ini=""><span class="ms" aria-hidden="true">auto_awesome</span><span>Tour geral (7 áreas)</span></button>' +
-          '<button type="button" class="ob-bt-sec" data-ob-tour-pag=""><span class="ms" aria-hidden="true">visibility</span><span>Tour desta página</span></button>' +
-          '<button type="button" class="ob-bt-sec" data-ob-raiox="0"><span class="ms" aria-hidden="true">search</span><span>Raio-X dos botões</span></button>' +
+          '<button type="button" class="ob-bt-pri" data-ob-tour-ini=""><span class="ms" aria-hidden="true">auto_awesome</span><span>Tour guiado (7 áreas)</span></button>' +
+          '<button type="button" class="ob-bt-sec" data-ob-tour-pag=""><span class="ms" aria-hidden="true">visibility</span><span>Tour desta tela</span></button>' +
+          '<button type="button" class="ob-bt-sec" data-ob-raiox="0"><span class="ms" aria-hidden="true">search</span><span>Raio-X</span></button>' +
           '<button type="button" class="ob-bt-ghost" data-ob-abre="guias"><span class="ms" aria-hidden="true">help</span><span>Central de Guias</span></button>' +
         '</div>' +
       '</div>' +
@@ -19571,9 +19572,9 @@
         '</li>';
       }).join('') + '</ul>' +
       '<div class="ob-dock-rod">' +
-        '<button type="button" class="ob-bt-pri ob-bt-sm" data-ob-tour-pag=""><span class="ms" aria-hidden="true">auto_awesome</span><span>Tour desta página</span></button>' +
+        '<button type="button" class="ob-bt-pri ob-bt-sm" data-ob-tour-pag=""><span class="ms" aria-hidden="true">auto_awesome</span><span>Tour da tela</span></button>' +
         '<button type="button" class="ob-bt-sec ob-bt-sm" data-ob-raiox="0"><span class="ms" aria-hidden="true">visibility</span><span>Raio-X</span></button>' +
-        '<button type="button" class="ob-bt-ghost ob-bt-sm" data-ob-abre="tela"><span class="ms" aria-hidden="true">help</span><span>Guia</span></button>' +
+        '<button type="button" class="ob-bt-ghost ob-bt-sm" data-ob-abre="tela"><span class="ms" aria-hidden="true">help</span><span>Guias</span></button>' +
       '</div></div>';
   }
 
@@ -19586,11 +19587,10 @@
         '<div class="ob-ctx-top">' +
           '<span class="ob-mod-ic" data-cor="' + m.cor + '"><span class="ms" aria-hidden="true">' + m.ic + '</span></span>' +
           '<div class="ob-ctx-t"><span class="ob-ctx-tag">Você está vendo agora</span><h3>' + esc(tituloAtual) + '</h3><p>' + esc(m.resumo) + '</p></div>' +
-          '<div class="ob-ctx-acs"><button type="button" class="ob-bt-pri ob-bt-sm" data-ob-tour-pag=""><span class="ms" aria-hidden="true">auto_awesome</span><span>Tour desta página</span></button>' +
-          '<button type="button" class="ob-bt-sec ob-bt-sm" data-ob-raiox="0"><span class="ms" aria-hidden="true">visibility</span><span>Raio-X dos botões</span></button></div>' +
+          '<div class="ob-ctx-acs"><button type="button" class="ob-bt-pri ob-bt-sm" data-ob-tour-pag=""><span class="ms" aria-hidden="true">auto_awesome</span><span>Tour desta tela</span></button>' +
+          '<button type="button" class="ob-bt-sec ob-bt-sm" data-ob-raiox="0"><span class="ms" aria-hidden="true">visibility</span><span>Raio-X</span></button></div>' +
         '</div>' +
       '</div>' +
-      (typeof obHtmlBotoesReais === 'function' ? obHtmlBotoesReais() : '') +
       '<div class="ob-ctx-grid">' +
         '<section class="ob-card-info"><h4><span class="ms" aria-hidden="true">visibility</span>Para que serve esta área</h4><p>' + esc(m.paraQue) + '</p>' +
           '<div class="ob-callout"><span class="ms" aria-hidden="true">schedule</span><div><b>Quando usar:</b> ' + esc(m.quando) + '</div></div>' +
@@ -19599,13 +19599,14 @@
           m.passos.map(function (s, i) { return '<li><span>' + (i + 1) + '</span><p>' + esc(s) + '</p></li>'; }).join('') +
         '</ol></section>' +
       '</div>' +
+      (typeof obHtmlBotoesReais === 'function' ? obHtmlBotoesReais() : '') +
       '<section class="ob-card-info ob-sec-esp"><h4><span class="ms" aria-hidden="true">layers</span>Entenda cada parte desta tela</h4>' +
         '<div class="ob-partes-grid">' + m.partes.map(function (pt) {
           return '<div class="ob-parte"><b>' + esc(pt[0]) + '</b><p>' + esc(pt[1]) + '</p></div>';
         }).join('') + '</div>' +
       '</section>' +
       '<div class="ob-ctx-rod">' +
-        '<div class="ob-dica-box"><span class="ms" aria-hidden="true">star</span><span><b>Dica de especialista:</b> ' + esc(m.dica) + '</span></div>' +
+        '<div class="ob-dica-box"><span class="ms" aria-hidden="true">star</span><span><b>Dica prática:</b> ' + esc(m.dica) + '</span></div>' +
         '<div class="ob-conecta"><span>Conecta com:</span>' + m.conecta.map(function (c) {
           return '<button type="button" class="ob-chip-lk" data-ob-mod-abre="' + esc(c[1]) + '">' + esc(c[0]) + ' →</button>';
         }).join('') + '</div>' +
@@ -19698,8 +19699,8 @@
           '<p>Cada missão leva você direto à tela real para praticar e marca o progresso automaticamente.</p></div>' +
         '</div>' +
         '<div class="ob-onb-bts">' +
-          '<button type="button" class="ob-bt-pri ob-bt-sm" data-ob-tour-pag=""><span class="ms" aria-hidden="true">visibility</span><span>Tour desta página</span></button>' +
-          '<button type="button" class="ob-bt-sec ob-bt-sm" data-ob-tour-ini=""><span class="ms" aria-hidden="true">auto_awesome</span><span>Tour geral (7 áreas)</span></button>' +
+          '<button type="button" class="ob-bt-pri ob-bt-sm" data-ob-tour-pag=""><span class="ms" aria-hidden="true">visibility</span><span>Tour desta tela</span></button>' +
+          '<button type="button" class="ob-bt-sec ob-bt-sm" data-ob-tour-ini=""><span class="ms" aria-hidden="true">auto_awesome</span><span>Tour guiado (7 áreas)</span></button>' +
           (p.feitos > 0 ? '<button type="button" class="ob-bt-ghost ob-bt-sm" data-ob-reset="">Reiniciar progresso</button>' : '') +
         '</div>' +
       '</div>' +
@@ -19854,21 +19855,34 @@
       '</div>';
 
     var cw = card.offsetWidth || 440, ch = card.offsetHeight || 320, minL = W > 960 ? 240 : 16;
-    var left = st.pos === 'right' && r.left + r.width + cw + 24 < W ? r.left + r.width + 18 :
-      st.pos === 'left' && r.left - cw - 24 > minL ? r.left - cw - 18 :
-      Math.max(minL, Math.min(W - cw - 16, r.left + (r.width - cw) / 2));
-    var top;
-    if (st.pos === 'right' || st.pos === 'left') top = Math.max(72, Math.min(H - ch - 14, r.top));
-    else if (st.pos === 'top' && r.top - ch - 16 >= 66) top = r.top - ch - 16;
-    else if (r.top + r.height + ch + 16 <= H) top = r.top + r.height + 14;
-    else if (r.top - ch - 16 >= 66) top = r.top - ch - 16;
-    else {
-      top = Math.max(72, H - ch - 14);
-      var pinMediaX = pinsRes.length ? pinsRes.reduce(function (acc, p) { return acc + (p.rect ? p.rect.left + p.rect.width / 2 : W / 2); }, 0) / pinsRes.length : W / 2;
-      left = pinMediaX > W * 0.52 ? minL : Math.max(minL, W - cw - 24);
-    }
-    card.style.left = Math.round(left) + 'px';
-    card.style.top = Math.round(top) + 'px';
+    var clampX = function (x) { return Math.max(minL, Math.min(W - cw - 16, x)); };
+    var clampY = function (y) { return Math.max(68, Math.min(H - ch - 14, y)); };
+    var cxAlvo = clampX(r.left + (r.width - cw) / 2);
+    var cands = [];
+    if (st.pos === 'right' && r.left + r.width + cw + 24 < W) cands.push([r.left + r.width + 18, clampY(r.top), 0]);
+    if (st.pos === 'left' && r.left - cw - 24 > minL) cands.push([r.left - cw - 18, clampY(r.top), 0]);
+    if (r.top + r.height + ch + 18 <= H) cands.push([cxAlvo, r.top + r.height + 14, 1]);
+    if (r.top - ch - 18 >= 66) cands.push([cxAlvo, r.top - ch - 14, 2]);
+    cands.push([W - cw - 20, clampY(H - ch - 14), 3]);
+    cands.push([minL, clampY(H - ch - 14), 4]);
+    cands.push([W - cw - 20, 72, 5]);
+    cands.push([minL, 72, 6]);
+    var area = function (ax, ay, aw, ah, bx, by, bw, bh) {
+      var ox = Math.max(0, Math.min(ax + aw, bx + bw) - Math.max(ax, bx));
+      var oy = Math.max(0, Math.min(ay + ah, by + bh) - Math.max(ay, by));
+      return ox * oy;
+    };
+    var melhor = cands[0], melhorScore = Infinity;
+    cands.forEach(function (c) {
+      var lx = clampX(c[0]), ty = clampY(c[1]), sc = c[2] * 40;
+      pinsRes.forEach(function (p) {
+        if (p.rect) sc += area(lx, ty, cw, ch, p.rect.left - 14, p.rect.top - 14, p.rect.width + 28, p.rect.height + 28) * 12;
+      });
+      sc += area(lx, ty, cw, ch, r.left, r.top, r.width, r.height) * 0.15;
+      if (sc < melhorScore) { melhorScore = sc; melhor = [lx, ty]; }
+    });
+    card.style.left = Math.round(melhor[0]) + 'px';
+    card.style.top = Math.round(melhor[1]) + 'px';
   }
 
   function obRenderOverlay() { obRenderHub(); obRenderDock(); }
@@ -19900,9 +19914,10 @@
     var t = e.target && e.target.closest ? e.target : null; if (!t) return;
     var b;
     if ((b = t.closest('[data-ob-abre]'))) {
-      e.preventDefault(); OB.aba = b.getAttribute('data-ob-abre') || 'tela'; OB.modAberto = null; OB.hub = true; OB.dockAberto = false; OB.dockOculto = false; obSalva(); obRenderOverlay();
+      e.preventDefault(); OB.aba = b.getAttribute('data-ob-abre') || 'tela'; OB.modAberto = null; OB.btsTodos = false; OB.hub = true; OB.dockAberto = false; OB.dockOculto = false; obSalva(); obRenderOverlay();
       return;
     }
+    if (t.closest('[data-ob-bts-tg]')) { e.preventDefault(); OB.btsTodos = !OB.btsTodos; obRenderHub(); return; }
     if (t.closest('[data-ob-fecha]')) { e.preventDefault(); OB.hub = false; obRenderOverlay(); return; }
     if ((b = t.closest('[data-ob-aba]'))) { e.preventDefault(); OB.aba = b.getAttribute('data-ob-aba'); OB.modAberto = null; obRenderHub(); return; }
     if ((b = t.closest('[data-ob-mod-abre]'))) { e.preventDefault(); OB.aba = 'guias'; OB.modAberto = b.getAttribute('data-ob-mod-abre'); obRenderHub(); return; }
@@ -19983,7 +19998,7 @@
       alvo: '#topo .meio',
       titulo: 'Busca instantânea (Ctrl K), + Novo e Jonas IA',
       oQue: 'A barra superior acompanha você em qualquer tela do sistema para acelerar as ações do dia a dia.',
-      pratica: 'Clique ou passe o mouse sobre qualquer botão numerado abaixo para vê-lo pulsar no topo.',
+      pratica: 'Passe o mouse ou clique em qualquer item numerado acima para vê-lo pulsar no topo.',
       pins: [
         { sel: '#topo .busca', rot: 'Buscar (Ctrl K)', d: 'Encontra qualquer OS, cliente, orçamento ou configuração' },
         { sel: '#topo .novo', rot: '+ Novo', d: 'Cria OS, Orçamento, Cliente, Ticket ou Fatura de qualquer tela' },
@@ -20127,10 +20142,21 @@
     if (/restaurar/.test(s)) return ['Restaurar da Lixeira', 'Recupera o item excluído devolvendo-o ao módulo de origem com todo o histórico.'];
     if (/voltar/.test(s)) return ['Voltar para a tela anterior', 'Retorna à lista ou registro de origem mantendo o contexto e os filtros da sua navegação.'];
     if (/eventos que aparecem/.test(s)) return ['Filtrar eventos do app', 'Escolhe quais tipos de registro de campo (check-in, GPS, pausa, bateria, internet) aparecem na linha do tempo do dia.'];
+    if (/busca nesta tela/.test(s)) return ['Busca nesta tela', 'Filtra em tempo real os registros, cadastros ou itens exibidos nesta página.'];
+    if (/filtro de categoria/.test(s)) return ['Filtro de categoria', 'Recorta os itens exibidos nesta página por tipo, área ou grupo.'];
+    if (/open finance/.test(s)) return ['Conectar Open Finance', 'Vincula sua conta bancária para importar o extrato automaticamente na conciliação.'];
+    if (/nova conta bancária/.test(s)) return ['Nova conta bancária', 'Cadastra uma conta corrente ou caixa interno para acompanhar saldo e conciliar lançamentos.'];
+    if (/^conciliar$/.test(s)) return ['Conciliar extrato', 'Abre a conferência entre o extrato bancário e os lançamentos registrados no Auvo.'];
+    if (/ver detalhes/.test(s)) return ['Ver detalhes do recurso', 'Exibe vantagens, funcionamento e opções de ativação deste módulo no Marketplace.'];
+    if (/passo a passo|primeiros passos/.test(s)) return [rot, 'Abre o checklist guiado com os itens essenciais de configuração inicial da conta.'];
+    if (/exportar/.test(s)) return ['Exportar dados', 'Baixa os dados filtrados desta tela em planilha ou documento para compartilhamento.'];
+    if (/imprimir/.test(s)) return ['Imprimir documento', 'Prepara uma versão limpa desta página para impressão ou salvamento em PDF.'];
+    if (/duplicar/.test(s)) return ['Duplicar registro', 'Cria uma cópia com os mesmos itens e configurações para agilizar o lançamento.'];
+    if (/^(nova os|novo orçamento|novo contrato|novo cliente|novo produto|novo colaborador|novo equipamento|nova fatura)/.test(s)) return [rot, 'Abre o formulário de criação rápida diretamente para este tipo de cadastro.'];
     if (/lista|calendário|mapa|kanban|agora|sistema|financeiro/.test(s) && el && el.closest && el.closest('#topo .modo')) {
       return ['Alternar modo de visualização', 'Troca instantaneamente a forma de enxergar os mesmos dados (ex.: Lista × Calendário × Mapa, Lista × Kanban, ou Agora × Sistema × Financeiro).'];
     }
-    return [rot || 'Controle interativo', 'Executa a ação «' + (rot || 'deste controle') + '» diretamente no contexto desta tela.'];
+    return [rot || 'Controle interativo', 'Aciona «' + (rot || 'este controle') + '» diretamente no contexto desta tela.'];
   }
 
   function obTrazParaVista(el) {
@@ -20311,7 +20337,7 @@
           ic: 'auto_awesome', alvo: '#conteudo .det-cab .det-acoes', pos: 'bottom',
           titulo: 'Ações principais deste registro',
           oQue: vezEl ? 'O botão violeta «' + obLimpaTx(vezEl) + '» destaca a ação mais provável para este status; «Mais opções» guarda as demais ações.' : 'O menu «Mais opções» concentra todas as ações permitidas para este registro no status atual.',
-          pratica: 'Clique nos pinos abaixo para ver onde cada botão está destacado no cabeçalho.',
+          pratica: 'Passe o mouse ou clique em um item numerado acima para vê-lo destacado no cabeçalho.',
           pins: acPins
         });
       }
@@ -20342,9 +20368,9 @@
         poe({
           ic: 'build', alvo: '#conteudo .det-corpo', pos: 'bottom',
           titulo: 'Botões ativos nesta aba',
-          oQue: 'Estes são os controles reais disponíveis na aba aberta agora para editar, vincular, conversar ou criar itens ligados.',
-          pratica: 'Clique ou passe o mouse em qualquer botão numerado abaixo para vê-lo pulsar na tela.',
-          pins: btsCorpo.map(function (b) { var tx = obLimpaTx(b); return { el: b, rot: tx, d: obDescBotao(tx, b)[1] }; })
+          oQue: 'Controles reais disponíveis na aba aberta agora para editar, vincular, conversar ou criar itens ligados.',
+          pratica: 'Passe o mouse ou clique em um item numerado acima para destacá-lo na tela.',
+          pins: btsCorpo.map(function (b) { var tx = obLimpaTx(b), inf = obDescBotao(tx, b); return { el: b, rot: inf[0], d: inf[1] }; })
         });
       }
       if (obQ('#conteudo .det-apoio')) {
@@ -20407,7 +20433,10 @@
         if (bo) bp.push({ el: bo, rot: 'Ordenar', d: obDescBotao('Ordenar', bo)[1] });
         obQA('button', barraEl).forEach(function (x) {
           var tx = obLimpaTx(x);
-          if (/^(Meus|Da equipe|Todos|\?)$/.test(tx) && bp.length < 6) bp.push({ el: x, rot: tx, d: obDescBotao(tx, x)[1] });
+          if (/^(Meus|Da equipe|Todos|\?)$/.test(tx) && bp.length < 6) {
+            var inf = obDescBotao(tx, x);
+            bp.push({ el: x, rot: inf[0], d: inf[1] });
+          }
         });
         poe({
           ic: 'filter_alt', alvo: '#conteudo .mt-barra', pos: 'bottom',
@@ -20488,11 +20517,12 @@
         poe({
           ic: 'build', el: ajCorpoBts[0].closest('.aj-pagc, .aj-pag, section') || ajCorpoBts[0], pos: 'bottom',
           titulo: 'Controles ativos em ' + titPag,
-          oQue: 'Estes são os botões e campos reais disponíveis diretamente no corpo de ' + titPag + '.',
-          pratica: 'Passe o mouse ou clique em qualquer item numerado abaixo para vê-lo destacado na tela.',
+          oQue: 'Botões e campos reais disponíveis diretamente no corpo de ' + titPag + '.',
+          pratica: 'Passe o mouse ou clique em um item numerado acima para destacá-lo na tela.',
           pins: ajCorpoBts.map(function (b) {
             var tx = b.classList.contains('aj-b') ? 'Busca nesta tela' : (b.tagName === 'SELECT' ? 'Filtro de categoria' : obLimpaTx(b));
-            return { el: b, rot: tx, d: obDescBotao(tx, b)[1] };
+            var inf = obDescBotao(tx, b);
+            return { el: b, rot: inf[0], d: inf[1] };
           })
         });
       }
@@ -20587,16 +20617,20 @@
   function obHtmlBotoesReais() {
     var itens = obEscaneiaPagina();
     if (!itens.length) return '';
+    var mostra = OB.btsTodos || itens.length <= 6 ? itens : itens.slice(0, 6);
     return '<section class="ob-card-info ob-sec-esp ob-bts-sec">' +
       '<div class="ob-bts-cab"><h4><span class="ms" aria-hidden="true">auto_awesome</span>Botões e controles reais desta tela (' + itens.length + ')</h4>' +
-      '<button type="button" class="ob-bt-sec ob-bt-sm" data-ob-raiox="0"><span class="ms" aria-hidden="true">visibility</span><span>Ativar Raio-X em todos</span></button></div>' +
-      '<div class="ob-bts-grid">' + itens.map(function (it, i) {
+      '<button type="button" class="ob-bt-sec ob-bt-sm" data-ob-raiox="0"><span class="ms" aria-hidden="true">visibility</span><span>Ativar Raio-X</span></button></div>' +
+      '<div class="ob-bts-grid">' + mostra.map(function (it, i) {
         return '<div class="ob-bt-card">' +
           '<div class="ob-bt-card-h"><span class="ob-bt-num">' + (i + 1) + '</span><div><b>' + esc(it.nome) + '</b><small>' + esc(it.cat) + '</small></div></div>' +
           '<p>' + esc(it.desc) + '</p>' +
           '<button type="button" class="ob-chip-lk ob-bt-dest" data-ob-raiox="' + i + '">Destacar na tela →</button>' +
         '</div>';
-      }).join('') + '</div></section>';
+      }).join('') + '</div>' +
+      (itens.length > 6 ? '<div class="ob-bts-mais"><button type="button" class="ob-bt-ghost ob-bt-sm" data-ob-bts-tg="">' +
+        (OB.btsTodos ? 'Mostrar menos controles' : 'Mostrar todos os ' + itens.length + ' controles desta tela ↓') + '</button></div>' : '') +
+      '</section>';
   }
 
   var RX = { ativo: false, itens: [], sel: 0 };
@@ -20630,22 +20664,33 @@
     obTrazParaVista(cur.el);
     var cr = cur.el.getBoundingClientRect();
 
+    var postos = [];
     var beacons = RX.itens.map(function (it, i) {
       var r = it.el.getBoundingClientRect(), on = i === RX.sel;
-      var bx = Math.max(6, Math.min(W - 30, r.right - 10)), by = Math.max(6, Math.min(H - 30, r.top - 10));
+      var bx = r.width > 180 ? Math.max(8, Math.min(W - 32, r.left + 8)) : Math.max(8, Math.min(W - 32, r.right - 12));
+      var by = Math.max(6, Math.min(H - 86, r.top - 10));
+      for (var t = 0; t < 4; t++) {
+        var colide = postos.some(function (p) { return Math.abs(p[0] - bx) < 26 && Math.abs(p[1] - by) < 24; });
+        if (!colide) break;
+        if (by + 24 < H - 86 && t % 2 === 0) by += 24;
+        else bx = Math.max(8, Math.min(W - 32, bx + (t % 2 ? 26 : -26)));
+      }
+      postos.push([bx, by]);
       return (on ? '<div class="ob-rx-halo" style="left:' + Math.round(r.left - 5) + 'px;top:' + Math.round(r.top - 5) + 'px;width:' + Math.round(r.width + 10) + 'px;height:' + Math.round(r.height + 10) + 'px"></div>' : '') +
         '<button type="button" class="ob-rx-pin' + (on ? ' on' : '') + '" data-ob-rx-sel="' + i + '" style="left:' + Math.round(bx) + 'px;top:' + Math.round(by) + 'px" aria-label="Inspecionar ' + esc(it.nome) + '" title="' + esc(it.nome) + '">' + (i + 1) + '</button>';
     }).join('');
 
-    var pw = 370, ph = 224;
-    var px = Math.max(16, Math.min(W - pw - 16, cr.left + cr.width / 2 - pw / 2));
-    var py = cr.bottom + ph + 92 < H ? cr.bottom + 16 : Math.max(72, Math.min(H - ph - 86, cr.top - ph - 16));
+    var pw = 370, ph = 220, minL = W > 960 ? 240 : 16;
+    var px = Math.max(minL, Math.min(W - pw - 16, cr.left + cr.width / 2 - pw / 2));
+    var py = cr.bottom + ph + 94 < H ? cr.bottom + 16 :
+      cr.top - ph - 16 >= 68 ? cr.top - ph - 16 :
+      Math.max(68, H - ph - 86);
 
     w.innerHTML = '<div class="ob-rx-bar" role="region" aria-label="Modo Raio-X ativo">' +
         '<span class="ob-pulso-dot" aria-hidden="true"></span>' +
         '<b>Raio-X · ' + esc(tit) + '</b>' +
         '<span>' + RX.itens.length + ' botões destacados — clique nos números</span>' +
-        '<button type="button" class="ob-bt-pri ob-bt-sm" data-ob-tour-pag=""><span class="ms" aria-hidden="true">auto_awesome</span><span>Tour desta página</span></button>' +
+        '<button type="button" class="ob-bt-pri ob-bt-sm" data-ob-tour-pag=""><span class="ms" aria-hidden="true">auto_awesome</span><span>Tour desta tela</span></button>' +
         '<button type="button" class="ob-bt-sec ob-bt-sm" data-ob-rx-sai="">Fechar Raio-X</button>' +
       '</div>' +
       beacons +
@@ -21077,8 +21122,8 @@
             '<p>' + esc(f.a) + '</p>' +
             '<div class="ob-faq-cam"><span class="ms" aria-hidden="true">route</span><span><b>Caminho rápido:</b> ' + esc(f.passos) + '</span></div>' +
             '<div class="ob-faq-rod">' +
-              '<button type="button" class="ob-bt-pri ob-bt-sm" data-ob-ir-tour="' + esc(f.tela) + '"' + (f.aba ? ' data-ob-ir-aba="' + esc(f.aba) + '"' : '') + '><span class="ms" aria-hidden="true">auto_awesome</span><span>' + esc(f.cta) + ' + Tour</span></button>' +
-              '<button type="button" class="ob-bt-sec ob-bt-sm" data-ob-ir="' + esc(f.tela) + '"><span>Só abrir tela</span></button>' +
+              '<button type="button" class="ob-bt-pri ob-bt-sm" data-ob-ir-tour="' + esc(f.tela) + '"' + (f.aba ? ' data-ob-ir-aba="' + esc(f.aba) + '"' : '') + '><span class="ms" aria-hidden="true">auto_awesome</span><span>' + esc(f.cta) + ' com tour</span></button>' +
+              '<button type="button" class="ob-bt-sec ob-bt-sm" data-ob-ir="' + esc(f.tela) + '"><span>Abrir tela</span></button>' +
             '</div>' +
           '</div>' : '') +
         '</article>';
